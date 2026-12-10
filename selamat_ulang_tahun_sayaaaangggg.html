@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Ulang Tahun ke-23, Annisa Nur Azizah</title>
+  <style>
+    :root {
+      /* Palet Cokelat Bumi (Mid-tone Earthy Brown: tidak terlalu gelap, tidak terlalu terang) */
+      --earth-bg-center: #845F47;
+      --earth-bg-mid: #6F4E37;
+      --earth-bg-edge: #583D2B;
+      --earth-surface: rgba(94, 65, 46, 0.72);
+      --earth-card: rgba(248, 238, 226, 0.12);
+      --earth-card-border: rgba(246, 229, 209, 0.28);
+
+      /* Aksen Hangat */
+      --cream: #FDF5EC;
+      --cream-soft: #EFE0CE;
+      --gold: #F2C97D;
+      --gold-deep: #D9A14A;
+      --terracotta: #C97B59;
+      --mocha: #4E3524;
+
+      /* Kue */
+      --cake-cream: #F6EAD8;
+      --cake-cream-shadow: #E4D0B5;
+      --cake-drip: #9C6644;
+      --cake-drip-dark: #7F4F24;
+      --cake-sponge: #C68B59;
+      --plate-top: #F8EFE4;
+      --plate-shadow: #D7C2AA;
+
+      /* Animasi tiupan dinamis dari JS */
+      --blow-tilt: 0deg;
+      --blow-scale: 1;
+      --blow-squash: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--cream);
+      background: radial-gradient(circle at 50% 42%, var(--earth-bg-center) 0%, var(--earth-bg-mid) 56%, var(--earth-bg-edge) 100%);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Tekstur halus latar belakang */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(253, 245, 236, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(242, 201, 125, 0.06) 1px, transparent 1px);
+      background-size: 38px 38px, 64px 64px;
+      background-position: 0 0, 18px 24px;
+      z-index: 0;
+    }
+
+    /* Canvas Kembang Api & Konfeti */
+    #celebrationCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Cahaya hangat dari 23 lilin */
+    .ambient-glow {
+      position: fixed;
+      top: 38%;
+      left: 50%;
+      width: min(90vw, 560px);
+      height: min(90vw, 560px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 205, 110, 0.32) 0%, rgba(242, 165, 80, 0.12) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+      animation: ambientPulse 3.2s ease-in-out infinite alternate;
+    }
+
+    body.celebrating .ambient-glow {
+      opacity: 0.15;
+      transform: translate(-50%, -50%) scale(0.75);
+    }
+
+    @keyframes ambientPulse {
+      0% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.96); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    /* Struktur Halaman (SPA Single File) */
+    .page {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2rem);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .page.hidden {
+      display: none;
+    }
+
+    .page.fade-out {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .page.fade-in {
+      animation: pageEnter 0.85s ease forwards;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Header Halaman 1 */
+    .hero-header {
+      text-align: center;
+      max-width: 640px;
+      margin-bottom: clamp(0.5rem, 2vh, 1.25rem);
+      z-index: 25;
+      transition: transform 0.6s ease;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(242, 201, 125, 0.16);
+      border: 1px solid rgba(242, 201, 125, 0.38);
+      color: var(--gold);
+      font-size: clamp(0.75rem, 2vw, 0.88rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 4.8vw, 2.55rem);
+      line-height: 1.25;
+      font-weight: 700;
+      color: var(--cream);
+      text-shadow: 0 3px 16px rgba(45, 28, 17, 0.45);
+    }
+
+    /* Banner Ucapan Saat Perayaan */
+    .celebration-banner {
+      display: none;
+      text-align: center;
+      max-width: 660px;
+      margin-bottom: clamp(0.5rem, 2vh, 1rem);
+      z-index: 25;
+      animation: popIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    body.celebrating .hero-header {
+      display: none;
+    }
+
+    body.celebrating .celebration-banner {
+      display: block;
+    }
+
+    .celebration-banner h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 5.5vw, 3rem);
+      line-height: 1.18;
+      color: var(--gold);
+      text-shadow: 0 4px 22px rgba(40, 22, 10, 0.55);
+      margin-bottom: 0.5rem;
+    }
+
+    .celebration-banner p {
+      font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+      color: var(--cream);
+      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.86) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Panggung Kue Responsif */
+    .cake-stage {
+      position: relative;
+      width: min(94vw, 440px);
+      aspect-ratio: 440 / 340;
+      margin: clamp(0.25rem, 1.5vh, 0.75rem) auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 15;
+    }
+
+    .cake-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 18px 26px rgba(42, 24, 13, 0.42));
+    }
+
+    /* Lapisan 23 Lilin */
+    .candles-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .candle {
+      position: absolute;
+      width: 2.3%;
+      height: 14.5%;
+      transform: translate(-50%, -100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candle.back-row {
+      z-index: 2;
+      filter: brightness(0.92);
+    }
+
+    .candle.front-row {
+      z-index: 4;
+    }
+
+    .candle-body {
+      width: 100%;
+      height: 100%;
+      border-radius: 3px 3px 2px 2px;
+      position: relative;
+      box-shadow: inset -2px 0 3px rgba(56, 33, 18, 0.25), 0 2px 4px rgba(40, 22, 11, 0.25);
+      background-image: repeating-linear-gradient(
+        -35deg,
+        rgba(255, 255, 255, 0.32) 0px,
+        rgba(255, 255, 255, 0.32) 3px,
+        transparent 3px,
+        transparent 7px
+      );
+    }
+
+    .candle-wick {
+      width: 2px;
+      height: 5px;
+      background: #2C1E16;
+      border-radius: 1px;
+      margin-bottom: -1px;
+      z-index: 2;
+    }
+
+    /* Api Lilin */
+    .flame-wrap {
+      position: relative;
+      width: 12px;
+      height: 22px;
+      margin-bottom: -2px;
+      transform-origin: 50% 95%;
+      transform: rotate(var(--blow-tilt)) scaleX(var(--blow-squash)) scaleY(var(--blow-scale));
+      transition: transform 0.08s linear, opacity 0.28s ease;
+      z-index: 5;
+    }
+
+    .flame-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 28px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 102, 0.55) 0%, rgba(255, 145, 50, 0.16) 50%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .flame-outer {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 10px;
+      height: 20px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 72%, #FFF7C2 0%, #FFD166 40%, #FF8C32 82%, #E85D04 100%);
+      box-shadow: 0 0 10px rgba(255, 180, 70, 0.8);
+      animation: flameFlicker var(--flicker-dur, 0.42s) ease-in-out infinite alternate;
+      animation-delay: var(--flicker-delay, 0s);
+    }
+
+    .flame-inner {
+      position: absolute;
+      left: 50%;
+      bottom: 2px;
+      width: 4.5px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+      background: rgba(255, 253, 240, 0.95);
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: translateX(-50%) scale(0.94, 1.04) skewX(-2deg); }
+      50% { transform: translateX(-50%) scale(1.03, 0.95) skewX(2.5deg); }
+      100% { transform: translateX(-50%) scale(0.97, 1.06) skewX(-1.5deg); }
+    }
+
+    /* Lilin Padam & Asap */
+    .candle.blown .flame-wrap {
+      opacity: 0;
+      transform: scale(0.15) translateY(-4px);
+    }
+
+    .smoke-puff {
+      position: absolute;
+      bottom: 102%;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(242, 232, 222, 0.65);
+      filter: blur(2.5px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle.blown .smoke-puff.s1 {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    .candle.blown .smoke-puff.s2 {
+      animation: smokeRise 1.9s ease-out 0.18s forwards;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0.75;
+        transform: translate(-50%, 0) scale(0.6);
+      }
+      50% {
+        opacity: 0.45;
+        transform: translate(calc(-50% + var(--smoke-drift, 6px)), -26px) scale(1.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% - var(--smoke-drift, 6px)), -56px) scale(2.4);
+      }
+    }
+
+    /* Panel Status Mikrofon */
+    .controls-panel {
+      width: min(92vw, 440px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.7rem;
+      margin-top: 0.35rem;
+      z-index: 25;
+    }
+
+    .retry-mic-btn {
+      width: 100%;
+      max-width: 280px;
+      padding: 0.8rem 1.3rem;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+      color: var(--mocha);
+      font-size: clamp(0.92rem, 2.4vw, 1rem);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 24px rgba(45, 25, 12, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .retry-mic-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(45, 25, 12, 0.42);
+      filter: brightness(1.04);
+    }
+
+    .retry-mic-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .retry-mic-btn.hidden {
+      display: none;
+    }
+
+    /* Indikator Tiupan Mikrofon */
+    .mic-status-card {
+      width: 100%;
+      max-width: 330px;
+      padding: 0.75rem 1.05rem;
+      border-radius: 18px;
+      background: var(--earth-card);
+      border: 1px solid var(--earth-card-border);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      display: none;
+    }
+
+    .mic-status-card.visible {
+      display: block;
+    }
+
+    .mic-status-text {
+      font-size: 0.88rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .mic-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #8CE99A;
+      box-shadow: 0 0 8px #8CE99A;
+      animation: micBlink 1.3s ease-in-out infinite;
+    }
+
+    .mic-dot.waiting {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    @keyframes micBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(45, 28, 17, 0.45);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, #FF9F43 100%);
+      transition: width 0.07s linear;
+    }
+
+    /* Panel Hitung Mundur 5 Detik Saat Perayaan */
+    .countdown-box {
+      display: none;
+      width: min(90vw, 340px);
+      padding: 0.85rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(72, 48, 33, 0.65);
+      border: 1px solid rgba(242, 201, 125, 0.35);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      z-index: 25;
+      margin-top: 0.35rem;
+    }
+
+    body.celebrating .controls-panel {
+      display: none;
+    }
+
+    body.celebrating .countdown-box {
+      display: block;
+      animation: popIn 0.6s ease forwards;
+    }
+
+    .countdown-label {
+      font-size: 0.88rem;
+      color: var(--cream-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .countdown-label strong {
+      color: var(--gold);
+    }
+
+    .countdown-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(253, 245, 236, 0.16);
+      overflow: hidden;
+    }
+
+    .countdown-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold) 0%, #FFE5A3 100%);
+    }
+
+    /* Halaman 2 (Kerangka Konten Selanjutnya) */
+    .next-card {
+      width: min(92vw, 540px);
+      padding: clamp(1.75rem, 5vw, 2.75rem);
+      border-radius: 28px;
+      background: rgba(253, 245, 236, 0.1);
+      border: 1px solid var(--earth-card-border);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(38, 22, 12, 0.38);
+    }
+
+    .next-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.1rem;
+      border-radius: 20px;
+      background: rgba(242, 201, 125, 0.16);
+      border: 1px solid rgba(242, 201, 125, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+    }
+
+    .next-card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 4.2vw, 2.1rem);
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+    }
+
+    .next-card p {
+      font-size: clamp(0.92rem, 2.5vw, 1.04rem);
+      color: var(--cream-soft);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .outline-btn {
+      padding: 0.8rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 201, 125, 0.55);
+      background: rgba(242, 201, 125, 0.12);
+      color: var(--cream);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .outline-btn:hover {
+      background: rgba(242, 201, 125, 0.24);
+      transform: translateY(-1px);
+    }
+
+    /* Penyesuaian layar kecil / landscape */
+    @media (max-height: 680px) {
+      .cake-stage {
+        width: min(74vw, 340px);
+      }
+      .hero-header {
+        margin-bottom: 0.35rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .flame-outer {
+        width: 8px;
+        height: 16px;
+      }
+      .flame-inner {
+        width: 3.5px;
+        height: 8px;
+      }
+      .flame-wrap {
+        width: 10px;
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- HALAMAN 1: KUE, 23 LILIN & SELEBRASI -->
+  <main id="pageOne" class="page">
+    <header class="hero-header">
+      <div class="badge">23 Tahun · Hari Istimewamu</div>
+      <h1 class="hero-title">Buat Permohonannya ya, Sayaaaangggg 🤍✨</h1>
+    </header>
+
+    <section class="celebration-banner" aria-live="polite">
+      <div class="badge">Selamat Ulang Tahun ke-23</div>
+      <h1>Annisa Nur Azizah</h1>
+      <p>Semoga setiap langkah di usia ke-23 ini dipenuhi kebahagiaan, kesehatan, dan semua hal baik yang kamu semogakan.</p>
+    </section>
+
+    <div class="cake-stage" role="img" aria-label="Kue ulang tahun dengan 23 lilin menyala untuk Annisa Nur Azizah">
+      <!-- Lapisan 23 Lilin (dibuat dinamis oleh JS) -->
+      <div class="candles-layer" id="candlesLayer"></div>
+
+      <!-- Ilustrasi Kue Ulang Tahun Pure SVG -->
+      <svg class="cake-svg" viewBox="0 0 440 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="plateGrad" x1="220" y1="286" x2="220" y2="332" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FAF2E8"/>
+            <stop offset="100%" stop-color="#D4BEA6"/>
+          </linearGradient>
+          <linearGradient id="bottomTier" x1="75" y1="215" x2="365" y2="295" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8EFE2"/>
+            <stop offset="55%" stop-color="#EFE0CC"/>
+            <stop offset="100%" stop-color="#DEC6A9"/>
+          </linearGradient>
+          <linearGradient id="topTier" x1="108" y1="145" x2="332" y2="225" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FBF3E8"/>
+            <stop offset="60%" stop-color="#F1E2CE"/>
+            <stop offset="100%" stop-color="#DFC8AD"/>
+          </linearGradient>
+          <linearGradient id="chocoDrip" x1="220" y1="138" x2="220" y2="210" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A87049"/>
+            <stop offset="100%" stop-color="#7B4D31"/>
+          </linearGradient>
+          <linearGradient id="goldBand" x1="80" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D9A14A"/>
+            <stop offset="50%" stop-color="#F5D38E"/>
+            <stop offset="100%" stop-color="#C98E3A"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Bayangan Piring -->
+        <ellipse cx="220" cy="316" rx="178" ry="18" fill="#3B2518" fill-opacity="0.35"/>
+
+        <!-- Kaki Cake Stand -->
+        <path d="M188 296H252L264 316H176L188 296Z" fill="#D5BFA7"/>
+        <ellipse cx="220" cy="316" rx="46" ry="8" fill="#E9D8C4"/>
+
+        <!-- Piring Atas -->
+        <ellipse cx="220" cy="292" rx="168" ry="22" fill="url(#plateGrad)"/>
+        <ellipse cx="220" cy="288" rx="156" ry="17" fill="#FDF7EF"/>
+
+        <!-- Tier Bawah -->
+        <path d="M84 212C84 212 84 274 84 276C84 291 145 302 220 302C295 302 356 291 356 276C356 274 356 212 356 212H84Z" fill="url(#bottomTier)"/>
+        <!-- Pita Emas Tier Bawah -->
+        <path d="M84 263C84 278 145 289 220 289C295 289 356 278 356 263V272C356 287 295 298 220 298C145 298 84 287 84 272V263Z" fill="url(#goldBand)"/>
+        <!-- Permukaan Atas Tier Bawah -->
+        <ellipse cx="220" cy="212" rx="136" ry="20" fill="#EBD7BE"/>
+
+        <!-- Lelehan Karamel Tier Bawah -->
+        <path d="M84 214C94 228 106 238 114 238C124 238 126 222 136 222C146 222 148 248 160 248C172 248 174 226 186 226C198 226 202 244 214 244C226 244 232 224 244 224C256 224 260 249 273 249C286 249 288 226 300 226C312 226 316 240 328 240C338 240 348 228 356 214C344 224 288 232 220 232C152 232 96 224 84 214Z" fill="url(#chocoDrip)"/>
+
+        <!-- Tier Atas -->
+        <path d="M108 144C108 144 108 206 108 208C108 221 158 231 220 231C282 231 332 221 332 208C332 206 332 144 332 144H108Z" fill="url(#topTier)"/>
+        <!-- Permukaan Atas Tier Atas (Tempat 23 Lilin Berdiri) -->
+        <ellipse cx="220" cy="144" rx="112" ry="22" fill="#FFF8EF"/>
+        <ellipse cx="220" cy="144" rx="106" ry="18" fill="#F2DEC5"/>
+
+        <!-- Lelehan Cokelat Karamel Tier Atas -->
+        <path d="M108 145C118 158 124 176 134 176C144 176 146 158 156 158C166 158 168 186 180 186C192 186 196 162 208 162C220 162 224 182 236 182C248 182 252 161 264 161C276 161 280 184 292 184C304 184 308 162 318 162C324 162 328 154 332 145C322 157 276 165 220 165C164 165 118 157 108 145Z" fill="url(#chocoDrip)"/>
+
+        <!-- Aksen Mutiara Krim di Keliling Kue -->
+        <g fill="#FDF6EC" fill-opacity="0.95">
+          <circle cx="118" cy="216" r="5"/>
+          <circle cx="138" cy="222" r="5"/>
+          <circle cx="160" cy="226" r="5"/>
+          <circle cx="184" cy="229" r="5"/>
+          <circle cx="208" cy="230" r="5"/>
+          <circle cx="232" cy="230" r="5"/>
+          <circle cx="256" cy="229" r="5"/>
+          <circle cx="280" cy="226" r="5"/>
+          <circle cx="302" cy="222" r="5"/>
+          <circle cx="322" cy="216" r="5"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Status Mikrofon Otomatis -->
+    <div class="controls-panel" id="controlsPanel">
+      <div class="mic-status-card" id="micStatusCard">
+        <div class="mic-status-text">
+          <span class="mic-dot waiting" id="micDot"></span>
+          <span id="micPromptText">Menyiapkan mikrofon...</span>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" id="blowMeterFill"></div>
+        </div>
+      </div>
+
+      <button type="button" class="retry-mic-btn hidden" id="retryMicBtn">
+        <span>🎙️</span>
+        <span>Izinkan Mikrofon</span>
+      </button>
+    </div>
+
+    <!-- Indikator 5 Detik Menuju Halaman Selanjutnya -->
+    <div class="countdown-box" id="countdownBox" aria-live="polite">
+      <div class="countdown-label">
+        Menuju halaman selanjutnya dalam <strong id="countdownSeconds">5</strong> detik...
+      </div>
+      <div class="countdown-track">
+        <div class="countdown-bar" id="countdownBar"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- HALAMAN 2: TEMPAT KONTEN SELANJUTNYA -->
+  <section id="pageTwo" class="page hidden" aria-label="Halaman selanjutnya">
+    <div class="next-card">
+      <div class="next-icon" aria-hidden="true">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12v10H4V12"/>
+          <path d="M2 7h20v5H2z"/>
+          <path d="M12 22V7"/>
+          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+        </svg>
+      </div>
+      <h2>Halaman Selanjutnya</h2>
+      <p>
+        Selamat datang di bagian berikutnya untuk <strong>Annisa Nur Azizah</strong>.
+        Area ini sudah siap diisi ucapan panjang, galeri kenangan, atau kejutan spesial lainnya nanti.
+      </p>
+      <button type="button" class="outline-btn" id="replayBtn">Ulangi Tiup Lilin</button>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const CANDLE_COUNT = 23;
+      const TRANSITION_DELAY_MS = 5000;
+
+      const candlesLayer = document.getElementById("candlesLayer");
+      const retryMicBtn = document.getElementById("retryMicBtn");
+      const micStatusCard = document.getElementById("micStatusCard");
+      const micDot = document.getElementById("micDot");
+      const micPromptText = document.getElementById("micPromptText");
+      const blowMeterFill = document.getElementById("blowMeterFill");
+      const countdownSeconds = document.getElementById("countdownSeconds");
+      const countdownBar = document.getElementById("countdownBar");
+      const pageOne = document.getElementById("pageOne");
+      const pageTwo = document.getElementById("pageTwo");
+      const replayBtn = document.getElementById("replayBtn");
+      const canvas = document.getElementById("celebrationCanvas");
+      const ctx = canvas.getContext("2d");
+
+      let candlesBlown = false;
+      let blowProgress = 0;
+
+      // Audio / Mic state
+      let audioCtx = null;
+      let micStream = null;
+      let analyser = null;
+      let micRafId = null;
+      let baselineNoise = 18;
+      let calibrationFrames = 0;
+      let isStartingMic = false;
+
+      // Celebration & Timer state
+      let fireworkRafId = null;
+      let countdownIntervalId = null;
+      let transitionTimeoutId = null;
+      let rockets = [];
+      let particles = [];
+      let confetti = [];
+      let lastRocketTime = 0;
+
+      const candleColors = [
+        "#F5E4CF", // krem hangat
+        "#D89C7A", // terakota lembut
+        "#EBC278", // emas hangat
+        "#C88A6B", // cokelat karamel muda
+        "#EED7BE"  // gading
+      ];
+
+      /* =========================================================
+         1. RENDER 23 LILIN (11 BARIS BELAKANG + 12 BARIS DEPAN)
+         ========================================================= */
+      function buildCandles() {
+        candlesLayer.innerHTML = "";
+        const backCount = 11;
+        const frontCount = 12;
+
+        // Posisi elips mengikuti permukaan atas tier kue (cx=50%, cy=42.35%, rx=21.5%, ry=3.8%)
+        for (let i = 0; i < backCount; i++) {
+          const t = i / (backCount - 1); // 0..1
+          const angle = Math.PI + t * Math.PI; // lengkung belakang
+          const x = 50 + Math.cos(angle) * 20.5;
+          const y = 41.2 + Math.sin(angle) * 3.1;
+          createCandleEl(i, x, y, "back-row");
+        }
+
+        for (let j = 0; j < frontCount; j++) {
+          const t = j / (frontCount - 1);
+          const angle = t * Math.PI; // lengkung depan
+          const x = 50 - Math.cos(angle) * 21.8;
+          const y = 43.2 + Math.sin(angle) * 3.4;
+          createCandleEl(backCount + j, x, y, "front-row");
+        }
+      }
+
+      function createCandleEl(index, xPercent, yPercent, rowClass) {
+        const el = document.createElement("div");
+        el.className = "candle " + rowClass;
+        el.style.left = xPercent.toFixed(2) + "%";
+        el.style.top = yPercent.toFixed(2) + "%";
+
+        const color = candleColors[index % candleColors.length];
+        const flickerDur = (0.34 + (index % 5) * 0.06).toFixed(2) + "s";
+        const flickerDelay = ((index % 7) * 0.07).toFixed(2) + "s";
+        const smokeDrift = ((index % 2 === 0 ? 1 : -1) * (5 + (index % 4) * 3)) + "px";
+
+        el.style.setProperty("--flicker-dur", flickerDur);
+        el.style.setProperty("--flicker-delay", flickerDelay);
+        el.style.setProperty("--smoke-drift", smokeDrift);
+
+        el.innerHTML =
+          '<div class="flame-wrap">' +
+            '<div class="flame-glow"></div>' +
+            '<div class="flame-outer"></div>' +
+            '<div class="flame-inner"></div>' +
+          '</div>' +
+          '<div class="smoke-puff s1"></div>' +
+          '<div class="smoke-puff s2"></div>' +
+          '<div class="candle-wick"></div>' +
+          '<div class="candle-body" style="background-color:' + color + ';"></div>';
+
+        candlesLayer.appendChild(el);
+      }
+
+      /* =========================================================
+         2. EFEK VISUAL TIUPAN PADA API LILIN
+         ========================================================= */
+      function updateFlameReaction(intensity0to1) {
+        const clamped = Math.max(0, Math.min(1, intensity0to1));
+        const tilt = (clamped * 34).toFixed(1) + "deg";
+        const scaleY = (1 - clamped * 0.42).toFixed(2);
+        const squashX = (1 + clamped * 0.18).toFixed(2);
+
+        document.documentElement.style.setProperty("--blow-tilt", tilt);
+        document.documentElement.style.setProperty("--blow-scale", scaleY);
+        document.documentElement.style.setProperty("--blow-squash", squashX);
+        blowMeterFill.style.width = Math.min(100, Math.round(blowProgress)) + "%";
+      }
+
+      /* =========================================================
+         3. DETEKSI TIUPAN VIA MIKROFON OTOMATIS (WEB AUDIO API)
+         ========================================================= */
+      function bindAudioUnlockOnGesture() {
+        function unlockAudio() {
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().then(function () {
+              if (!candlesBlown && analyser) {
+                micDot.classList.remove("waiting");
+                micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+              }
+            }).catch(function () {});
+          }
+          window.removeEventListener("pointerdown", unlockAudio);
+          window.removeEventListener("touchstart", unlockAudio);
+          window.removeEventListener("keydown", unlockAudio);
+        }
+        window.addEventListener("pointerdown", unlockAudio, { passive: true });
+        window.addEventListener("touchstart", unlockAudio, { passive: true });
+        window.addEventListener("keydown", unlockAudio, { passive: true });
+      }
+
+      function showMicButton() {
+        micStatusCard.classList.remove("visible");
+        retryMicBtn.classList.remove("hidden");
+      }
+
+      async function requestMicStream() {
+        try {
+          return await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: { ideal: false },
+              noiseSuppression: { ideal: false },
+              autoGainControl: { ideal: false }
+            }
+          });
+        } catch (constraintErr) {
+          if (constraintErr && (constraintErr.name === "OverconstrainedError" || constraintErr.name === "TypeError")) {
+            return await navigator.mediaDevices.getUserMedia({ audio: true });
+          }
+          throw constraintErr;
+        }
+      }
+
+      async function startMicrophone(fromUserGesture) {
+        if (candlesBlown || isStartingMic || analyser) return;
+        isStartingMic = true;
+        retryMicBtn.classList.add("hidden");
+        micStatusCard.classList.add("visible");
+        micDot.classList.add("waiting");
+        micPromptText.textContent = "Mengaktifkan mikrofon...";
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+
+        // Pada browser HP (iOS Safari / Chrome Mobile), buat & resume AudioContext
+        // secara sinkron di dalam event klik sebelum await getUserMedia.
+        if (fromUserGesture && AudioContextClass) {
+          try {
+            audioCtx = audioCtx || new AudioContextClass();
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume().catch(function () {});
+            }
+          } catch (e) {}
+        }
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          isStartingMic = false;
+          showMicButton();
+          return;
+        }
+
+        try {
+          micStream = await requestMicStream();
+
+          if (AudioContextClass) {
+            audioCtx = audioCtx || new AudioContextClass();
+            if (audioCtx.state === "suspended") {
+              try {
+                await audioCtx.resume();
+              } catch (resumeErr) {
+                // Beberapa browser mobile menunggu 1 sentuhan untuk membuka AudioContext
+              }
+            }
+          }
+
+          const source = audioCtx.createMediaStreamSource(micStream);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 512;
+          analyser.smoothingTimeConstant = 0.55;
+          source.connect(analyser);
+
+          retryMicBtn.classList.add("hidden");
+          micStatusCard.classList.add("visible");
+
+          if (audioCtx.state === "running") {
+            micDot.classList.remove("waiting");
+            micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+          } else {
+            micDot.classList.add("waiting");
+            micPromptText.textContent = "Sentuh layar sekali agar mikrofon aktif";
+            bindAudioUnlockOnGesture();
+          }
+
+          baselineNoise = 18;
+          calibrationFrames = 0;
+          isStartingMic = false;
+          monitorBlow();
+        } catch (err) {
+          isStartingMic = false;
+          showMicButton();
+        }
+      }
+
+      async function autoInitMicrophone() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showMicButton();
+          return;
+        }
+
+        // Cek status izin jika didukung browser agar tidak memicu penolakan berulang
+        if (navigator.permissions && navigator.permissions.query) {
+          try {
+            const status = await navigator.permissions.query({ name: "microphone" });
+            if (status.state === "denied") {
+              showMicButton();
+              return;
+            }
+          } catch (e) {
+            // Safari / sebagian browser tidak mendukung query("microphone"), lanjut coba langsung
+          }
+        }
+
+        startMicrophone(false);
+      }
+
+      function monitorBlow() {
+        if (candlesBlown || !analyser) return;
+
+        // Tunggu sampai AudioContext benar-benar aktif sebelum kalibrasi & deteksi tiupan
+        if (audioCtx && audioCtx.state !== "running") {
+          micRafId = requestAnimationFrame(monitorBlow);
+          return;
+        }
+
+        if (micDot.classList.contains("waiting")) {
+          micDot.classList.remove("waiting");
+          micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+        }
+
+        const freqData = new Uint8Array(analyser.frequencyBinCount);
+        const timeData = new Uint8Array(analyser.fftSize);
+        analyser.getByteFrequencyData(freqData);
+        analyser.getByteTimeDomainData(timeData);
+
+        // Hitung energi frekuensi rendah-menengah (area dominan hembusan angin)
+        let lowMidSum = 0;
+        const lowMidBins = Math.min(48, freqData.length);
+        for (let i = 1; i < lowMidBins; i++) {
+          lowMidSum += freqData[i];
+        }
+        const lowMidAvg = lowMidSum / (lowMidBins - 1);
+
+        // Hitung amplitudo RMS dari sinyal waktu
+        let rmsSum = 0;
+        for (let i = 0; i < timeData.length; i++) {
+          const normalized = (timeData[i] - 128) / 128;
+          rmsSum += normalized * normalized;
+        }
+        const rms = Math.sqrt(rmsSum / timeData.length) * 180;
+
+        const combinedLevel = lowMidAvg * 0.65 + rms * 0.35;
+
+        // Kalibrasi kebisingan ruangan selama ~25 frame pertama (hindari klik awal mikrofon)
+        if (calibrationFrames < 25) {
+          if (calibrationFrames === 0) {
+            baselineNoise = combinedLevel;
+          } else {
+            baselineNoise = baselineNoise * 0.85 + combinedLevel * 0.15;
+          }
+          calibrationFrames++;
+          micRafId = requestAnimationFrame(monitorBlow);
+          return;
+        } else if (combinedLevel < baselineNoise + 12) {
+          baselineNoise = baselineNoise * 0.985 + combinedLevel * 0.015;
+        }
+
+        const threshold = Math.max(26, baselineNoise + 15);
+
+        if (combinedLevel > threshold) {
+          const excess = Math.min(1, (combinedLevel - threshold) / 42);
+          blowProgress = Math.min(100, blowProgress + 3.2 + excess * 4.5);
+          micPromptText.textContent = "Terus tiup sedikit lagi...";
+          updateFlameReaction(0.35 + excess * 0.65);
+        } else {
+          blowProgress = Math.max(0, blowProgress - 2.4);
+          if (blowProgress < 10 && audioCtx && audioCtx.state === "running") {
+            micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+          }
+          updateFlameReaction(blowProgress / 140);
+        }
+
+        if (blowProgress >= 100) {
+          extinguishCandles();
+          return;
+        }
+
+        micRafId = requestAnimationFrame(monitorBlow);
+      }
+
+      function stopMicrophone() {
+        if (micRafId) {
+          cancelAnimationFrame(micRafId);
+          micRafId = null;
+        }
+        if (micStream) {
+          micStream.getTracks().forEach(function (track) {
+            track.stop();
+          });
+          micStream = null;
+        }
+        analyser = null;
+        isStartingMic = false;
+      }
+
+      /* =========================================================
+         4. PADAMKAN 23 LILIN + SELEBRASI + TIMER 5 DETIK
+         ========================================================= */
+      function extinguishCandles() {
+        if (candlesBlown) return;
+        candlesBlown = true;
+        stopMicrophone();
+
+        const allCandles = candlesLayer.querySelectorAll(".candle");
+        allCandles.forEach(function (candle) {
+          const delay = Math.floor(Math.random() * 220);
+          setTimeout(function () {
+            candle.classList.add("blown");
+          }, delay);
+        });
+
+        setTimeout(function () {
+          document.body.classList.add("celebrating");
+          playCelebrationChime();
+          startFireworks();
+          startFiveSecondTransition();
+        }, 280);
+      }
+
+      function startFiveSecondTransition() {
+        let remaining = 5;
+        countdownSeconds.textContent = String(remaining);
+
+        // Reset & jalankan animasi progress bar 5 detik
+        countdownBar.style.transition = "none";
+        countdownBar.style.width = "0%";
+        void countdownBar.offsetWidth;
+        countdownBar.style.transition = "width " + TRANSITION_DELAY_MS + "ms linear";
+        countdownBar.style.width = "100%";
+
+        if (countdownIntervalId) clearInterval(countdownIntervalId);
+        countdownIntervalId = setInterval(function () {
+          remaining = Math.max(0, remaining - 1);
+          countdownSeconds.textContent = String(remaining);
+          if (remaining <= 0) {
+            clearInterval(countdownIntervalId);
+            countdownIntervalId = null;
+          }
+        }, 1000);
+
+        if (transitionTimeoutId) clearTimeout(transitionTimeoutId);
+        transitionTimeoutId = setTimeout(function () {
+          goToNextPage();
+        }, TRANSITION_DELAY_MS);
+      }
+
+      function goToNextPage() {
+        pageOne.classList.add("fade-out");
+        setTimeout(function () {
+          pageOne.classList.add("hidden");
+          pageOne.classList.remove("fade-out");
+          pageTwo.classList.remove("hidden");
+          pageTwo.classList.add("fade-in");
+        }, 820);
+      }
+
+      /* =========================================================
+         5. MELODI ULANG TAHUN RINGAN (PURE WEB AUDIO API)
+         ========================================================= */
+      function playCelebrationChime() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = audioCtx || new AudioContextClass();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+
+          // Potongan melodi "Happy Birthday" lembut dengan nada lonceng hangat
+          const notes = [
+            { f: 392.00, t: 0.00, d: 0.22 }, // G4
+            { f: 392.00, t: 0.24, d: 0.22 }, // G4
+            { f: 440.00, t: 0.48, d: 0.42 }, // A4
+            { f: 392.00, t: 0.94, d: 0.42 }, // G4
+            { f: 523.25, t: 1.40, d: 0.42 }, // C5
+            { f: 493.88, t: 1.86, d: 0.78 }, // B4
+            { f: 392.00, t: 2.75, d: 0.22 }, // G4
+            { f: 392.00, t: 2.99, d: 0.22 }, // G4
+            { f: 440.00, t: 3.23, d: 0.42 }, // A4
+            { f: 392.00, t: 3.69, d: 0.42 }, // G4
+            { f: 587.33, t: 4.15, d: 0.42 }, // D5
+            { f: 523.25, t: 4.61, d: 0.85 }  // C5
+          ];
+
+          const now = audioCtx.currentTime + 0.05;
+          notes.forEach(function (n) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+
+            gain.gain.setValueAtTime(0.0001, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + n.t + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.04);
+          });
+        } catch (err) {
+          // Abaikan jika audio diblokir oleh kebijakan browser
+        }
+      }
+
+      /* =========================================================
+         6. KEMBANG API & KONFETI (HTML5 CANVAS PURE JS)
+         ========================================================= */
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const fireworkPalette = [
+        "#FFD166", // emas cerah
+        "#FFF3D1", // champagne
+        "#FF9F68", // persik hangat
+        "#F4845F", // koral
+        "#F7B2BD", // mawar lembut
+        "#FFE08A"  // kuning bintang
+      ];
+
+      function launchRocket() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        rockets.push({
+          x: w * (0.15 + Math.random() * 0.7),
+          y: h + 10,
+          vx: (Math.random() - 0.5) * 2.2,
+          vy: -(h * (0.013 + Math.random() * 0.006)),
+          targetY: h * (0.14 + Math.random() * 0.34),
+          color: fireworkPalette[Math.floor(Math.random() * fireworkPalette.length)]
+        });
+      }
+
+      function explodeRocket(x, y, baseColor) {
+        const count = 44 + Math.floor(Math.random() * 26);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+          const speed = 1.6 + Math.random() * 4.4;
+          particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.012,
+            size: 1.8 + Math.random() * 2.4,
+            color: Math.random() > 0.25 ? baseColor : "#FFF8E7"
+          });
+        }
+      }
+
+      function spawnConfettiBurst() {
+        const w = window.innerWidth;
+        for (let i = 0; i < 65; i++) {
+          confetti.push({
+            x: Math.random() * w,
+            y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: 1.6 + Math.random() * 2.4,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 0.14,
+            color: fireworkPalette[Math.floor(Math.random() * fireworkPalette.length)],
+            alpha: 0.92
+          });
+        }
+      }
+
+      function startFireworks() {
+        if (fireworkRafId) cancelAnimationFrame(fireworkRafId);
+        rockets = [];
+        particles = [];
+        confetti = [];
+        lastRocketTime = 0;
+
+        spawnConfettiBurst();
+        // Ledakan awal langsung meriah
+        explodeRocket(window.innerWidth * 0.28, window.innerHeight * 0.28, "#FFD166");
+        explodeRocket(window.innerWidth * 0.72, window.innerHeight * 0.25, "#FF9F68");
+
+        function loop(ts) {
+          ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+          // Luncurkan roket baru secara berkala selama masih di halaman perayaan
+          if (candlesBlown && pageTwo.classList.contains("hidden") && ts - lastRocketTime > 520) {
+            launchRocket();
+            lastRocketTime = ts;
+          }
+
+          // Update & gambar roket
+          for (let i = rockets.length - 1; i >= 0; i--) {
+            const r = rockets[i];
+            r.x += r.vx;
+            r.y += r.vy;
+            r.vy += 0.14;
+
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+            ctx.fillStyle = r.color;
+            ctx.fill();
+
+            if (r.y <= r.targetY || r.vy >= -0.5) {
+              explodeRocket(r.x, r.y, r.color);
+              rockets.splice(i, 1);
+            }
+          }
+
+          // Update & gambar percikan kembang api
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.985;
+            p.vy = p.vy * 0.985 + 0.055;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = p.color;
+            ctx.fill();
+          }
+
+          // Update & gambar konfeti
+          for (let i = confetti.length - 1; i >= 0; i--) {
+            const c = confetti[i];
+            c.x += c.vx + Math.sin(c.y * 0.03) * 0.5;
+            c.y += c.vy;
+            c.rot += c.rotSpeed;
+
+            if (c.y > window.innerHeight + 20) {
+              confetti.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = c.alpha;
+            ctx.translate(c.x, c.y);
+            ctx.rotate(c.rot);
+            ctx.fillStyle = c.color;
+            ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            ctx.restore();
+          }
+
+          ctx.globalAlpha = 1;
+
+          if (rockets.length > 0 || particles.length > 0 || confetti.length > 0 || (candlesBlown && pageTwo.classList.contains("hidden"))) {
+            fireworkRafId = requestAnimationFrame(loop);
+          } else {
+            fireworkRafId = null;
+          }
+        }
+
+        fireworkRafId = requestAnimationFrame(loop);
+      }
+
+      /* =========================================================
+         7. RESET / ULANGI PENGALAMAN TIUP LILIN
+         ========================================================= */
+      function resetExperience() {
+        stopMicrophone();
+        if (fireworkRafId) {
+          cancelAnimationFrame(fireworkRafId);
+          fireworkRafId = null;
+        }
+        if (countdownIntervalId) {
+          clearInterval(countdownIntervalId);
+          countdownIntervalId = null;
+        }
+        if (transitionTimeoutId) {
+          clearTimeout(transitionTimeoutId);
+          transitionTimeoutId = null;
+        }
+
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        rockets = [];
+        particles = [];
+        confetti = [];
+
+        candlesBlown = false;
+        blowProgress = 0;
+
+        document.body.classList.remove("celebrating");
+        updateFlameReaction(0);
+        buildCandles();
+
+        retryMicBtn.classList.add("hidden");
+
+        pageTwo.classList.add("hidden");
+        pageTwo.classList.remove("fade-in");
+        pageOne.classList.remove("hidden", "fade-out");
+        pageOne.classList.add("fade-in");
+
+        autoInitMicrophone();
+      }
+
+      /* =========================================================
+         8. EVENT LISTENERS & INISIALISASI
+         ========================================================= */
+      retryMicBtn.addEventListener("click", function () {
+        startMicrophone(true);
+      });
+      replayBtn.addEventListener("click", resetExperience);
+      window.addEventListener("resize", resizeCanvas);
+
+      // Inisialisasi awal: langsung bangun 23 lilin & coba aktifkan mikrofon otomatis
+      resizeCanvas();
+      buildCandles();
+      autoInitMicrophone();
+    })();
+  </script>
+</body>
+</html>
