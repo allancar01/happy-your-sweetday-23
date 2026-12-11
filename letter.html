@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Letter for You — Annisa's 23rd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      /* Palet Taman Senja & Surat Pusaka (selaras dengan Kue & Taman Bunga) */
+      --dusk-top: #321D25;
+      --dusk-mid: #4B2C35;
+      --dusk-warm: #5D393B;
+      --dusk-deep: #25151C;
+
+      /* Kertas Surat Katun Hangat */
+      --paper-top: #FFFDF9;
+      --paper-mid: #FBF3E7;
+      --paper-edge: #F2E3CE;
+      --ink-deep: #372019;
+      --ink-body: #462B22;
+      --ink-soft: #755346;
+
+      /* Aksen Mawar & Emas */
+      --rose-velvet: #8E2C47;
+      --rose-blush: #D97E96;
+      --rose-petal: #F7D4DF;
+      --gold: #C89346;
+      --gold-bright: #F2CC82;
+      --gold-hairline: rgba(200, 147, 70, 0.36);
+      --sage: #58745B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: clip;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(236, 178, 152, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 14% 55%, rgba(196, 108, 130, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 86% 62%, rgba(232, 186, 118, 0.14) 0%, transparent 46%),
+        linear-gradient(180deg, var(--dusk-top) 0%, var(--dusk-mid) 36%, var(--dusk-warm) 68%, var(--dusk-deep) 100%);
+      color: var(--ink-body);
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body:not(.letter-open) {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Garis tipis progres baca keemasan di tepi paling atas */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose-blush), var(--gold-bright), #FFF5D8);
+      box-shadow: 0 0 10px rgba(242, 204, 130, 0.65);
+      z-index: 90;
+      pointer-events: none;
+      transition: width 0.08s linear;
+    }
+
+    /* Kanvas Taman Bunga Lukis di Latar Belakang & Kelopak Mengambang */
+    #floralBackdropCanvas,
+    #petalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #floralBackdropCanvas {
+      z-index: 1;
+    }
+
+    #petalsCanvas {
+      z-index: 35;
+    }
+
+    /* =========================================================
+       TAHAP 1: AMPLOP BERSEGEL LILIN MAWAR (INTERAKTIF)
+       ========================================================= */
+    .envelope-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.opening {
+      pointer-events: none;
+    }
+
+    .envelope-stage.dismissed {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .envelope-heading {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.45rem, 4.5vw, 2.25rem);
+      font-style: italic;
+      font-weight: 500;
+      color: #FDF3E7;
+      text-shadow: 0 4px 20px rgba(22, 9, 14, 0.65);
+      letter-spacing: 0.03em;
+      margin-bottom: clamp(1.3rem, 3.5vh, 2.2rem);
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-stage.opening .envelope-heading {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: min(88vw, 390px);
+      aspect-ratio: 390 / 264;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      perspective: 1100px;
+      outline: none;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: envelopeFloat 3.6s ease-in-out infinite;
+    }
+
+    .envelope-btn:hover {
+      transform: translateY(-5px) scale(1.018);
+    }
+
+    .envelope-stage.opening .envelope-btn {
+      animation: none;
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Ranting mawar & eucalyptus terselip manis di belakang amplop */
+    .env-floral-sprig {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 8px 16px rgba(22, 8, 12, 0.38));
+      transition: transform 0.7s ease, opacity 0.6s ease;
+    }
+
+    .env-floral-sprig.left {
+      width: clamp(120px, 32vw, 175px);
+      left: -46px;
+      top: -42px;
+      transform: rotate(-14deg);
+    }
+
+    .env-floral-sprig.right {
+      width: clamp(120px, 32vw, 175px);
+      right: -46px;
+      bottom: -36px;
+      transform: rotate(164deg);
+    }
+
+    .envelope-stage.opening .env-floral-sprig.left {
+      transform: rotate(-22deg) translate(-18px, -14px);
+    }
+
+    .envelope-stage.opening .env-floral-sprig.right {
+      transform: rotate(172deg) translate(-18px, -14px);
+    }
+
+    /* Badan amplop linen krem hangat */
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: linear-gradient(155deg, #FBF3E6 0%, #EFE0CB 100%);
+      border: 1px solid rgba(212, 165, 96, 0.65);
+      box-shadow:
+        0 28px 64px rgba(14, 5, 9, 0.56),
+        0 0 42px rgba(242, 204, 130, 0.16),
+        inset 0 0 0 7px rgba(255, 253, 249, 0.55),
+        inset 0 0 0 8px rgba(200, 147, 70, 0.22);
+      z-index: 2;
+      overflow: visible;
+    }
+
+    /* Kertas surat yang meluncur naik keluar saat amplop dibuka */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 12%;
+      bottom: 10%;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F9EFE0 100%);
+      border: 1px solid rgba(200, 147, 70, 0.42);
+      box-shadow: 0 8px 20px rgba(45, 22, 16, 0.18);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 18px;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-letter-peek::before {
+      content: "";
+      width: 44%;
+      height: 2px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, rgba(200, 147, 70, 0.65), transparent);
+      margin-bottom: 12px;
+    }
+
+    .peek-line {
+      width: 68%;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(117, 83, 70, 0.18);
+      margin-bottom: 8px;
+    }
+
+    .peek-line.short {
+      width: 46%;
+    }
+
+    .envelope-stage.opening .envelope-letter-peek {
+      transform: translateY(-48%);
+    }
+
+    /* Saku depan amplop (lipatan V kiri-kanan-bawah) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-pocket svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Tutup segitiga atas amplop yang terbuka dalam 3D */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      transform-origin: 50% 0%;
+      transform: rotateX(0deg);
+      z-index: 4;
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.26s;
+      filter: drop-shadow(0 6px 10px rgba(48, 22, 18, 0.16));
+    }
+
+    .envelope-flap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .envelope-stage.opening .envelope-flap {
+      transform: rotateX(-178deg);
+      z-index: 1;
+    }
+
+    /* Segel Lilin Mawar Burgundy-Emas di tengah amplop */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      width: 68px;
+      height: 68px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 6;
+      background:
+        radial-gradient(circle at 32% 28%, #C4526D 0%, #8E2540 52%, #5D1428 100%);
+      box-shadow:
+        0 8px 20px rgba(34, 8, 16, 0.48),
+        0 0 0 3px rgba(154, 48, 76, 0.55),
+        inset 0 2px 5px rgba(255, 212, 222, 0.35),
+        inset 0 -3px 7px rgba(42, 6, 16, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(244, 206, 134, 0.58);
+      box-shadow: inset 0 1px 4px rgba(40, 8, 16, 0.45);
+    }
+
+    .wax-seal-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #FCE2AC;
+      text-shadow: 0 1px 3px rgba(42, 8, 16, 0.65);
+      letter-spacing: 0.04em;
+    }
+
+    .envelope-btn:hover .wax-seal {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow:
+        0 10px 26px rgba(34, 8, 16, 0.54),
+        0 0 22px rgba(242, 204, 130, 0.45),
+        0 0 0 3px rgba(164, 58, 86, 0.65),
+        inset 0 2px 5px rgba(255, 212, 222, 0.42);
+    }
+
+    .envelope-stage.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(1.3);
+      opacity: 0;
+    }
+
+    .envelope-hint {
+      margin-top: 1.45rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.98rem;
+      font-style: italic;
+      letter-spacing: 0.08em;
+      color: rgba(252, 232, 208, 0.84);
+      animation: hintPulse 2.4s ease-in-out infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-stage.opening .envelope-hint {
+      opacity: 0;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.58; }
+      50% { opacity: 0.96; }
+    }
+
+    /* =========================================================
+       TAHAP 2: HALAMAN SURAT BOTANIS (FOKUS PENUH PADA TULISAN)
+       ========================================================= */
+    .letter-stage {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(2.4rem, 7vh, 5.2rem) clamp(0.95rem, 4vw, 2.2rem) clamp(3.5rem, 9vh, 6.2rem);
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.letter-open .letter-stage {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Pembungkus kertas berlapis (tumpukan 2 lembar kertas pusaka di belakang surat utama) */
+    .stationery-stack {
+      position: relative;
+      width: min(100%, 760px);
+    }
+
+    .stationery-stack::before,
+    .stationery-stack::after {
+      content: "";
+      position: absolute;
+      inset: 8px -6px -8px 6px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #F6E9D7 0%, #EAD6BC 100%);
+      border: 1px solid rgba(212, 165, 96, 0.34);
+      pointer-events: none;
+    }
+
+    .stationery-stack::before {
+      transform: rotate(-1.15deg);
+      opacity: 0.62;
+      z-index: 0;
+    }
+
+    .stationery-stack::after {
+      inset: 5px 6px -6px -6px;
+      transform: rotate(0.95deg);
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    /* Rangkaian bunga SVG kaya warna yang memeluk sudut luar surat */
+    .sheet-corner-flower {
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 8px 14px rgba(42, 16, 22, 0.24));
+    }
+
+    .sheet-corner-flower.top-left {
+      top: -34px;
+      left: -30px;
+      width: clamp(118px, 24vw, 192px);
+    }
+
+    .sheet-corner-flower.top-right {
+      top: -30px;
+      right: -28px;
+      width: clamp(112px, 22vw, 178px);
+      transform: scaleX(-1) rotate(5deg);
+    }
+
+    .sheet-corner-flower.bottom-left {
+      bottom: -30px;
+      left: -26px;
+      width: clamp(112px, 22vw, 178px);
+      transform: scaleY(-1) rotate(-4deg);
+    }
+
+    .sheet-corner-flower.bottom-right {
+      bottom: -34px;
+      right: -28px;
+      width: clamp(120px, 24vw, 192px);
+      transform: scale(-1, -1);
+    }
+
+    /* Lembar Surat Utama (Krem Linen Terang & Sangat Nyaman Dibaca) */
+    .letter-sheet {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: clamp(2.8rem, 7vw, 4.7rem) clamp(1.5rem, 6vw, 4.4rem) clamp(2.8rem, 7vw, 4.5rem);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(248, 212, 223, 0.26) 0%, transparent 40%),
+        radial-gradient(circle at 12% 88%, rgba(242, 204, 130, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 88% 78%, rgba(236, 178, 194, 0.16) 0%, transparent 44%),
+        linear-gradient(175deg, var(--paper-top) 0%, var(--paper-mid) 58%, var(--paper-edge) 100%);
+      border: 1px solid rgba(212, 165, 96, 0.65);
+      box-shadow:
+        0 32px 76px rgba(14, 5, 9, 0.56),
+        0 0 60px rgba(246, 204, 152, 0.14),
+        inset 0 0 0 10px rgba(255, 253, 249, 0.72),
+        inset 0 0 0 11px rgba(200, 147, 70, 0.28);
+      overflow: hidden;
+    }
+
+    /* Watermark bunga mawar sangat halus di tengah kertas */
+    .paper-watermark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(76%, 430px);
+      transform: translate(-50%, -50%);
+      opacity: 0.045;
+      color: var(--rose-velvet);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Bagian Tajuk & Kalimat Pengantar */
+    .letter-header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: clamp(2rem, 4.5vh, 2.9rem);
+    }
+
+    .crest-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .crest-line {
+      width: clamp(36px, 10vw, 76px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .crest-flower {
+      width: 34px;
+      height: 34px;
+      color: var(--rose-velvet);
+      opacity: 0.9;
+    }
+
+    .letter-kicker {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--rose-velvet);
+      line-height: 1.2;
+      margin-bottom: 0.7rem;
+    }
+
+    .letter-dedication {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.32rem, 3.5vw, 1.82rem);
+      font-style: italic;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink-deep);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .header-divider {
+      width: min(210px, 56%);
+      height: 18px;
+      margin: clamp(1.35rem, 3vh, 1.9rem) auto 0;
+      display: block;
+      color: var(--gold);
+    }
+
+    /* Isi 5 Paragraf Surat */
+    .letter-body {
+      position: relative;
+      z-index: 2;
+      max-width: 60ch;
+      margin: 0 auto;
+    }
+
+    .letter-para {
+      font-size: clamp(0.98rem, 2.25vw, 1.12rem);
+      line-height: 1.96;
+      color: var(--ink-body);
+      text-align: left;
+      letter-spacing: 0.005em;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-para.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-para.instant {
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Huruf awal iluminasi lembut pada paragraf pertama */
+    .letter-para.first::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3.3rem, 7vw, 4.1rem);
+      font-weight: 600;
+      line-height: 0.82;
+      padding-top: 0.14em;
+      padding-right: 0.18em;
+      padding-bottom: 0.04em;
+      color: var(--rose-velvet);
+      text-shadow: 0 2px 8px rgba(142, 44, 71, 0.15);
+    }
+
+    /* Pemisah ranting bunga mikro antar paragraf (menjaga irama baca tanpa mengganggu teks) */
+    .para-floral-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: clamp(1.35rem, 3.2vh, 2rem) 0;
+      color: var(--gold);
+      opacity: 0.72;
+    }
+
+    .para-floral-divider svg {
+      width: clamp(92px, 24vw, 132px);
+      height: 18px;
+      display: block;
+    }
+
+    /* Paragraf Penutup (Paragraf 5) diberi bingkai hangat yang menyentuh hati */
+    .letter-closing-box {
+      position: relative;
+      margin-top: clamp(1.5rem, 3.4vh, 2.1rem);
+      padding: clamp(1.4rem, 3.8vw, 2.15rem) clamp(1.25rem, 3.6vw, 2rem);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(247, 212, 223, 0.34) 0%, transparent 65%),
+        linear-gradient(160deg, rgba(255, 253, 249, 0.88) 0%, rgba(248, 232, 214, 0.62) 100%);
+      border: 1px solid rgba(200, 147, 70, 0.36);
+      box-shadow: inset 0 0 0 4px rgba(255, 253, 249, 0.65);
+    }
+
+    .letter-closing-box .letter-para {
+      color: var(--ink-deep);
+      font-weight: 500;
+    }
+
+    /* Cap segel lilin mini & ranting mawar di bagian paling bawah surat */
+    .letter-signoff {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(2rem, 4.5vh, 2.8rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .signoff-seal-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .mini-seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #C4526D 0%, #8E2540 55%, #5D1428 100%);
+      box-shadow:
+        0 6px 14px rgba(56, 14, 24, 0.32),
+        inset 0 1px 4px rgba(255, 215, 226, 0.35),
+        inset 0 -2px 5px rgba(38, 6, 14, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .mini-seal::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 206, 134, 0.58);
+    }
+
+    .mini-seal span {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FCE2AC;
+    }
+
+    .signoff-branch {
+      width: clamp(58px, 14vw, 94px);
+      height: 22px;
+      color: var(--sage);
+      opacity: 0.85;
+    }
+
+    .signoff-branch.right {
+      transform: scaleX(-1);
+    }
+
+    /* Percikan kilau emas saat segel lilin dibuka */
+    .seal-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 80;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF8DE 0%, #F2CC82 55%, transparent 100%);
+      animation: sparkleBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparkleBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--sx, 0px)), calc(-50% + var(--sy, 0px))) scale(1.3);
+      }
+    }
+
+    /* Penyesuaian Responsif HP */
+    @media (max-width: 600px) {
+      .letter-stage {
+        padding: 1.9rem 0.72rem 3rem;
+      }
+
+      .letter-sheet {
+        padding: 2.35rem 1.25rem 2.35rem;
+        border-radius: 18px;
+        box-shadow:
+          0 24px 56px rgba(14, 5, 9, 0.52),
+          inset 0 0 0 6px rgba(255, 253, 249, 0.72),
+          inset 0 0 0 7px rgba(200, 147, 70, 0.28);
+      }
+
+      .stationery-stack::before,
+      .stationery-stack::after {
+        display: none;
+      }
+
+      .sheet-corner-flower.top-left {
+        top: -22px;
+        left: -16px;
+        width: 102px;
+      }
+
+      .sheet-corner-flower.top-right {
+        top: -20px;
+        right: -14px;
+        width: 96px;
+      }
+
+      .sheet-corner-flower.bottom-left {
+        bottom: -20px;
+        left: -14px;
+        width: 96px;
+      }
+
+      .sheet-corner-flower.bottom-right {
+        bottom: -22px;
+        right: -16px;
+        width: 102px;
+      }
+
+      .letter-para {
+        line-height: 1.9;
+      }
+
+      .env-floral-sprig.left {
+        left: -26px;
+        top: -32px;
+      }
+
+      .env-floral-sprig.right {
+        right: -26px;
+        bottom: -28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+  <canvas id="floralBackdropCanvas" aria-hidden="true"></canvas>
+  <canvas id="petalsCanvas" aria-hidden="true"></canvas>
+
+  <!-- DEFINISI ASSET BUNGA BOTANIS SVG BERLAPIS (REUSABLE) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Rangkaian Mawar, Peony, Eucalyptus & Baby's Breath untuk Sudut Surat & Amplop -->
+      <g id="cornerBouquetAsset">
+        <!-- Ranting & daun eucalyptus sage -->
+        <path d="M18 136 C36 96, 62 60, 118 28" stroke="#4D6E55" stroke-width="2.4" fill="none" stroke-linecap="round" />
+        <path d="M44 106 C30 82, 26 56, 36 28" stroke="#57785E" stroke-width="1.8" fill="none" stroke-linecap="round" />
+        <path d="M72 68 C96 58, 122 52, 152 54" stroke="#57785E" stroke-width="1.8" fill="none" stroke-linecap="round" />
+        <!-- Daun-daun lembut -->
+        <ellipse cx="32" cy="54" rx="13" ry="6.5" transform="rotate(-68 32 54)" fill="#6C8D73" />
+        <ellipse cx="42" cy="36" rx="11" ry="5.5" transform="rotate(-48 42 36)" fill="#7FA085" />
+        <ellipse cx="26" cy="82" rx="14" ry="6.5" transform="rotate(-82 26 82)" fill="#55755C" />
+        <ellipse cx="98" cy="40" rx="14" ry="6.5" transform="rotate(-24 98 40)" fill="#6F9076" />
+        <ellipse cx="128" cy="46" rx="13" ry="6" transform="rotate(8 128 46)" fill="#84A48A" />
+        <ellipse cx="148" cy="56" rx="10" ry="5" transform="rotate(20 148 56)" fill="#65866C" />
+        <ellipse cx="52" cy="118" rx="13" ry="6" transform="rotate(-38 52 118)" fill="#527158" />
+        <ellipse cx="38" cy="144" rx="10" ry="4.8" transform="rotate(-70 38 144)" fill="#729379" />
+
+        <!-- Ranting emas baby's breath -->
+        <path d="M58 72 C74 44, 86 26, 94 14" stroke="#C89346" stroke-width="1.1" fill="none" opacity="0.7" />
+        <path d="M84 82 C110 74, 134 70, 154 76" stroke="#C89346" stroke-width="1.1" fill="none" opacity="0.7" />
+        <circle cx="94" cy="14" r="3.4" fill="#FFFDF8" stroke="#E5C07B" stroke-width="0.8" />
+        <circle cx="82" cy="24" r="2.8" fill="#FFFDF8" stroke="#E5C07B" stroke-width="0.7" />
+        <circle cx="106" cy="22" r="2.6" fill="#FFFDF8" stroke="#E5C07B" stroke-width="0.7" />
+        <circle cx="154" cy="76" r="3.2" fill="#FFFDF8" stroke="#E5C07B" stroke-width="0.8" />
+        <circle cx="138" cy="72" r="2.5" fill="#FFFDF8" stroke="#E5C07B" stroke-width="0.7" />
+        <circle cx="24" cy="116" r="2.9" fill="#FFFDF8" stroke="#E5C07B" stroke-width="0.7" />
+
+        <!-- Bunga Mawar Utama (Blush-Crimson Berlapis) -->
+        <g transform="translate(64 64)">
+          <circle r="27" fill="#D5738D" opacity="0.22" />
+          <ellipse cx="-12" cy="-8" rx="16" ry="12" transform="rotate(-30 -12 -8)" fill="#E696AC" />
+          <ellipse cx="12" cy="-9" rx="16" ry="12" transform="rotate(28 12 -9)" fill="#ECA3B7" />
+          <ellipse cx="14" cy="10" rx="16" ry="12" transform="rotate(82 14 10)" fill="#DC849C" />
+          <ellipse cx="-11" cy="12" rx="16" ry="12" transform="rotate(-76 -11 12)" fill="#D2728C" />
+          <ellipse cx="0" cy="-14" rx="14" ry="10" fill="#F4BDCB" />
+          <ellipse cx="-8" cy="-2" rx="12" ry="9.5" transform="rotate(-20 -8 -2)" fill="#C85E7A" />
+          <ellipse cx="9" cy="1" rx="12" ry="9.5" transform="rotate(22 9 1)" fill="#D46E89" />
+          <ellipse cx="0" cy="8" rx="12" ry="9" fill="#BC516D" />
+          <circle r="9.5" fill="#A53A57" />
+          <path d="M-5 -2 C-2 -7, 5 -6, 6 -1 C7 4, 1 7, -3 4 C-6 2, -4 -3, 0 -3" stroke="#F8D2DC" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        </g>
+
+        <!-- Mawar Sekunder Krem-Persik (di sebelah kanan atas) -->
+        <g transform="translate(108 38) scale(0.76)">
+          <ellipse cx="-11" cy="-7" rx="15" ry="11" transform="rotate(-25 -11 -7)" fill="#F9DEC9" />
+          <ellipse cx="11" cy="-7" rx="15" ry="11" transform="rotate(25 11 -7)" fill="#FCEAD8" />
+          <ellipse cx="11" cy="9" rx="14" ry="11" transform="rotate(75 11 9)" fill="#F2C9AE" />
+          <ellipse cx="-10" cy="10" rx="14" ry="11" transform="rotate(-75 -10 10)" fill="#EBB99A" />
+          <circle r="10.5" fill="#DD9776" />
+          <path d="M-5 -1 C-2 -6, 5 -5, 5 0 C5 5, -1 6, -3 3" stroke="#FFF6EC" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        </g>
+
+        <!-- Kuncup Mawar & Chamomile Kecil (di kiri bawah) -->
+        <g transform="translate(36 104) scale(0.68)">
+          <ellipse cx="0" cy="-12" rx="6" ry="12" fill="#FFFDF8" />
+          <ellipse cx="0" cy="12" rx="6" ry="12" fill="#FFFDF8" />
+          <ellipse cx="-12" cy="0" rx="12" ry="6" fill="#FFFDF8" />
+          <ellipse cx="12" cy="0" rx="12" ry="6" fill="#FFFDF8" />
+          <ellipse cx="-9" cy="-9" rx="10" ry="5.5" transform="rotate(45 -9 -9)" fill="#FCF4EA" />
+          <ellipse cx="9" cy="-9" rx="10" ry="5.5" transform="rotate(-45 9 -9)" fill="#FCF4EA" />
+          <ellipse cx="-9" cy="9" rx="10" ry="5.5" transform="rotate(-45 -9 9)" fill="#FCF4EA" />
+          <ellipse cx="9" cy="9" rx="10" ry="5.5" transform="rotate(45 9 9)" fill="#FCF4EA" />
+          <circle r="7.5" fill="#E8B24B" />
+          <circle cx="-1.5" cy="-1.5" r="3" fill="#FFF2BA" opacity="0.7" />
+        </g>
+
+        <!-- Kuncup Mawar Koral Kecil -->
+        <g transform="translate(88 86) scale(0.55)">
+          <path d="M0 -14 C10 -12, 12 2, 0 12 C-12 2, -10 -12, 0 -14 Z" fill="#D96B84" />
+          <path d="M-4 -10 C2 -13, 8 -5, 2 6" stroke="#FCE0E8" stroke-width="1.5" fill="none" stroke-linecap="round" />
+          <path d="M-6 8 C-2 12, 2 12, 6 8 L0 16 Z" fill="#58765E" />
+        </g>
+      </g>
+
+      <!-- Pemisah Ranting Bunga Mikro Halus Antar Paragraf -->
+      <g id="microFloralDivider">
+        <path d="M6 9 C24 9, 36 9, 48 9" stroke="currentColor" stroke-width="0.9" opacity="0.55" stroke-linecap="round" />
+        <path d="M72 9 C84 9, 96 9, 114 9" stroke="currentColor" stroke-width="0.9" opacity="0.55" stroke-linecap="round" />
+        <path d="M44 9 C48 4, 54 4, 58 9 C54 14, 48 14, 44 9 Z" fill="currentColor" opacity="0.32" />
+        <path d="M62 9 C66 4, 72 4, 76 9 C72 14, 66 14, 62 9 Z" fill="currentColor" opacity="0.32" />
+        <circle cx="60" cy="9" r="3.1" fill="#A63F5B" opacity="0.78" />
+        <circle cx="60" cy="9" r="1.1" fill="#FBE1A8" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       TAHAP 1: AMPLOP BERSEGEL LILIN (KETUK UNTUK MEMBUKA SURAT)
+       ========================================================= -->
+  <section class="envelope-stage" id="envelopeStage" aria-label="Amplop surat ulang tahun">
+    <h1 class="envelope-heading">A Letter for You</h1>
+
+    <button type="button" class="envelope-btn" id="openEnvelopeBtn" aria-label="Buka amplop surat">
+      <!-- Rangkaian bunga terselip di sudut amplop -->
+      <svg class="env-floral-sprig left" viewBox="0 0 180 180" aria-hidden="true">
+        <use href="#cornerBouquetAsset" />
+      </svg>
+      <svg class="env-floral-sprig right" viewBox="0 0 180 180" aria-hidden="true">
+        <use href="#cornerBouquetAsset" />
+      </svg>
+
+      <div class="envelope-body">
+        <!-- Intipan lembar surat yang meluncur keluar saat dibuka -->
+        <div class="envelope-letter-peek" aria-hidden="true">
+          <div class="peek-line"></div>
+          <div class="peek-line short"></div>
+          <div class="peek-line"></div>
+        </div>
+
+        <!-- Lipatan depan amplop -->
+        <div class="envelope-pocket" aria-hidden="true">
+          <svg viewBox="0 0 390 264" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="envLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F7ECDC" />
+                <stop offset="100%" stop-color="#EAD8BE" />
+              </linearGradient>
+              <linearGradient id="envBottom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FBF3E7" />
+                <stop offset="100%" stop-color="#E7D3B7" />
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 198,136 0,264" fill="url(#envLeft)" stroke="rgba(186,140,86,0.28)" stroke-width="1" />
+            <polygon points="390,0 192,136 390,264" fill="url(#envLeft)" stroke="rgba(186,140,86,0.28)" stroke-width="1" />
+            <polygon points="0,264 195,126 390,264" fill="url(#envBottom)" stroke="rgba(186,140,86,0.34)" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <!-- Tutup segitiga amplop -->
+        <div class="envelope-flap" aria-hidden="true">
+          <svg viewBox="0 0 390 154" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFBF4" />
+                <stop offset="100%" stop-color="#EEDDC6" />
+              </linearGradient>
+            </defs>
+            <path d="M0,12 Q0,0 12,0 L378,0 Q390,0 390,12 L203,144 Q195,150 187,144 Z" fill="url(#envFlap)" stroke="rgba(200,147,70,0.48)" stroke-width="1.2" />
+          </svg>
+        </div>
+
+        <!-- Segel Lilin Mawar 23 -->
+        <div class="wax-seal" id="waxSeal" aria-hidden="true">
+          <span class="wax-seal-num">23</span>
+        </div>
+      </div>
+    </button>
+
+    <p class="envelope-hint">Ketuk segel lilin untuk membuka surat</p>
+  </section>
+
+  <!-- =========================================================
+       TAHAP 2: LEMBAR SURAT BOTANIS (FOKUS UTAMA PADA 5 PARAGRAF)
+       ========================================================= -->
+  <main class="letter-stage" id="letterStage" aria-label="Isi surat A Letter for You">
+    <div class="stationery-stack">
+      <!-- 4 Rangkaian Bunga Kaya Detail Memeluk Sudut Surat -->
+      <svg class="sheet-corner-flower top-left" viewBox="0 0 180 180" aria-hidden="true">
+        <use href="#cornerBouquetAsset" />
+      </svg>
+      <svg class="sheet-corner-flower top-right" viewBox="0 0 180 180" aria-hidden="true">
+        <use href="#cornerBouquetAsset" />
+      </svg>
+      <svg class="sheet-corner-flower bottom-left" viewBox="0 0 180 180" aria-hidden="true">
+        <use href="#cornerBouquetAsset" />
+      </svg>
+      <svg class="sheet-corner-flower bottom-right" viewBox="0 0 180 180" aria-hidden="true">
+        <use href="#cornerBouquetAsset" />
+      </svg>
+
+      <article class="letter-sheet">
+        <!-- Watermark Mawar Halus di Belakang Teks -->
+        <svg class="paper-watermark" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+          <circle cx="100" cy="100" r="78" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" />
+          <path d="M100 32 C122 52, 134 76, 100 100 C66 76, 78 52, 100 32 Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M100 168 C78 148, 66 124, 100 100 C134 124, 122 148, 100 168 Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M32 100 C52 78, 76 66, 100 100 C76 134, 52 122, 32 100 Z" stroke="currentColor" stroke-width="1.2" />
+          <path d="M168 100 C148 122, 124 134, 100 100 C124 66, 148 78, 168 100 Z" stroke="currentColor" stroke-width="1.2" />
+          <circle cx="100" cy="100" r="14" stroke="currentColor" stroke-width="1.2" />
+        </svg>
+
+        <!-- Kepala Surat & Kalimat Pengantar Paling Atas -->
+        <header class="letter-header">
+          <div class="crest-wrap" aria-hidden="true">
+            <span class="crest-line"></span>
+            <svg class="crest-flower" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="14" stroke="#C89346" stroke-width="0.9" opacity="0.65" />
+              <path d="M20 8 C24 13, 25 17, 20 20 C15 17, 16 13, 20 8 Z" fill="currentColor" opacity="0.72" />
+              <path d="M20 32 C16 27, 15 23, 20 20 C25 23, 24 27, 20 32 Z" fill="currentColor" opacity="0.72" />
+              <path d="M8 20 C13 16, 17 15, 20 20 C17 25, 13 24, 8 20 Z" fill="currentColor" opacity="0.58" />
+              <path d="M32 20 C27 24, 23 25, 20 20 C23 15, 27 16, 32 20 Z" fill="currentColor" opacity="0.58" />
+              <circle cx="20" cy="20" r="3.2" fill="#F2CC82" />
+            </svg>
+            <span class="crest-line"></span>
+          </div>
+
+          <div class="letter-kicker">A Letter for You</div>
+
+          <p class="letter-dedication">
+            “Untuk seseorang yang kehadirannya selalu ingin kusyukuri.”
+          </p>
+
+          <svg class="header-divider" viewBox="0 0 210 18" fill="none" aria-hidden="true">
+            <path d="M6 9 L82 9" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
+            <path d="M128 9 L204 9" stroke="currentColor" stroke-width="0.9" opacity="0.6" />
+            <path d="M88 9 C93 3, 100 3, 105 9 C100 15, 93 15, 88 9 Z" fill="#A63F5B" opacity="0.32" />
+            <path d="M105 9 C110 3, 117 3, 122 9 C117 15, 110 15, 105 9 Z" fill="#A63F5B" opacity="0.32" />
+            <circle cx="105" cy="9" r="2.8" fill="currentColor" />
+          </svg>
+        </header>
+
+        <!-- 5 PARAGRAF PESAN UTUH (VERBATIM) -->
+        <div class="letter-body">
+          <!-- Paragraf Pertama -->
+          <p class="letter-para first">
+            Ada begitu banyak hal yang ingin kusampaikan kepada kamu, tetapi terkadang kata-kata terasa terlalu sederhana untuk menggambarkan betapa berharganya kamu sayaangg. Aku berharap, di usia kamu yang ke-23 ini, dunia tidak terlalu keras memperlakukanmu. Semoga hari-harimu dipenuhi hal-hal baik, langkahmu selalu menemukan arah, dan segala sesuatu yang selama ini kamu harapkan perlahan menemukan jalannya untuk menjadi nyata. Jika suatu hari hidup terasa begitu riuh, semoga kamu tidak lupa bahwa dirimu tetap layak mendapatkan ketenangan, bahkan ketika belum semua hal berhasil kamu menangkan.
+          </p>
+
+          <div class="para-floral-divider" aria-hidden="true">
+            <svg viewBox="0 0 120 18"><use href="#microFloralDivider" /></svg>
+          </div>
+
+          <!-- Paragraf Kedua -->
+          <p class="letter-para">
+            Aku tahu, menjadi dirimu sendiri tidak selalu mudah. Ada hari-hari ketika senyuman kamu menyimpan lelah yang tidak sempat kamu ceritakan, ketika pikiranmu terlalu penuh oleh hal-hal yang bahkan belum tentu terjadi. Ada mimpi yang ingin kamu kejar, ketakutan yang harus kamu hadapi, dan perjalanan panjang yang terkadang membuatmu bertanya apakah kamu sudah berjalan sejauh yang seharusnya. Namun, jika boleh aku meminta satu hal, jangan terlalu keras kepada dirimu sendiri. Kamu tidak harus selalu kuat sayaaangg, tidak harus selalu tahu arah, dan tidak perlu terburu-buru menjadi seseorang yang menurut dunia lebih baik. Sebab, bagiku, bahkan dalam segala ketidaksempurnaanmu, kamu tetap seseorang yang begitu pantas dicintai.
+          </p>
+
+          <div class="para-floral-divider" aria-hidden="true">
+            <svg viewBox="0 0 120 18"><use href="#microFloralDivider" /></svg>
+          </div>
+
+          <!-- Paragraf Ketiga -->
+          <p class="letter-para">
+            Aku ingin mengenalmu dalam segala musim. Bukan hanya ketika matamu berbinar menceritakan hal-hal yang membuatmu bahagia, tetapi juga ketika mendung datang dan kamu kehilangan alasan untuk tersenyum. Aku ingin memahami bagian-bagian dirimu yang mungkin tidak mudah dimengerti orang lain, mendengarkan cerita yang berulang kali kau ceritakan, bahkan menemani diam yang tidak membutuhkan jawaban. Aku tidak ingin menjadi seseorang yang hanya hadir ketika langitmu cerah. Jika hidup sesekali menjatuhkan hujan, biarkan aku menjadi tempatmu berteduh, bukan untuk menghentikan hujan itu, melainkan agar kamu tahu bahwa kamu tidak harus melewatinya sendirian.
+          </p>
+
+          <div class="para-floral-divider" aria-hidden="true">
+            <svg viewBox="0 0 120 18"><use href="#microFloralDivider" /></svg>
+          </div>
+
+          <!-- Paragraf Keempat -->
+          <p class="letter-para">
+            Andai waktu memberiku kesempatan untuk mengulang banyak hal, aku tetap ingin dipertemukan denganmu, dalam segala kebetulan yang mungkin pernah dianggap sederhana oleh semesta. Sebab, ada sesuatu yang begitu indah dari mengenal seseorang yang perlahan menjadi bagian dari doa-doa kita. Aku tidak tahu berapa banyak halaman yang masih tersisa dalam perjalanan ini, juga tidak tahu kejutan apa yang telah disiapkan hari esok. Namun, aku berharap kita masih diberi kesempatan untuk mengumpulkan lebih banyak cerita, menertawakan hal-hal kecil, mengunjungi tempat-tempat baru, dan menyaksikan satu sama lain tumbuh menjadi pribadi yang lebih bahagia. Semoga kelak, ketika kita menoleh ke belakang, ada begitu banyak kenangan yang membuat kita tersenyum dan berkata bahwa perjalanan ini sungguh layak untuk disyukuri.
+          </p>
+
+          <!-- Paragraf Kelima & Kalimat Terakhir -->
+          <div class="letter-closing-box">
+            <p class="letter-para">
+              Selamat bertambah usia, sayaaangg. Jika dunia terlalu sibuk menuntutmu menjadi segalanya, semoga kamu selalu ingat bahwa bagiku, menjadi dirimu sendiri sudah lebih dari cukup. Teruslah tumbuh, tanpa harus kehilangan dirimu. Dan izinkan aku tetap mencintaimu, dalam setiap musim yang akan kita lalui.
+            </p>
+          </div>
+        </div>
+
+        <!-- Penutup Cap Lilin Mini & Ranting Botanis -->
+        <footer class="letter-signoff" aria-hidden="true">
+          <div class="signoff-seal-row">
+            <svg class="signoff-branch" viewBox="0 0 96 22" fill="none">
+              <path d="M6 16 C28 15, 56 12, 90 11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              <ellipse cx="32" cy="11" rx="8" ry="3.5" transform="rotate(-22 32 11)" fill="currentColor" opacity="0.65" />
+              <ellipse cx="54" cy="15" rx="7.5" ry="3.2" transform="rotate(18 54 15)" fill="currentColor" opacity="0.58" />
+              <ellipse cx="72" cy="8" rx="6.5" ry="3" transform="rotate(-16 72 8)" fill="currentColor" opacity="0.72" />
+              <circle cx="14" cy="12" r="2.6" fill="#D97E96" />
+            </svg>
+            <div class="mini-seal"><span>23</span></div>
+            <svg class="signoff-branch right" viewBox="0 0 96 22" fill="none">
+              <path d="M6 16 C28 15, 56 12, 90 11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              <ellipse cx="32" cy="11" rx="8" ry="3.5" transform="rotate(-22 32 11)" fill="currentColor" opacity="0.65" />
+              <ellipse cx="54" cy="15" rx="7.5" ry="3.2" transform="rotate(18 54 15)" fill="currentColor" opacity="0.58" />
+              <ellipse cx="72" cy="8" rx="6.5" ry="3" transform="rotate(-16 72 8)" fill="currentColor" opacity="0.72" />
+              <circle cx="14" cy="12" r="2.6" fill="#D97E96" />
+            </svg>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const envelopeStage = document.getElementById("envelopeStage");
+      const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+      const waxSeal = document.getElementById("waxSeal");
+      const readingProgress = document.getElementById("readingProgress");
+      const paragraphs = Array.prototype.slice.call(document.querySelectorAll(".letter-para"));
+
+      let isLetterOpened = false;
+
+      /* =========================================================
+         1. INTERAKSI BUKA AMPLOP BERSEGEL LILIN & PERCIKAN EMAS
+         ========================================================= */
+      function spawnSealSparkles(cx, cy) {
+        for (let i = 0; i < 18; i++) {
+          const sp = document.createElement("span");
+          sp.className = "seal-sparkle";
+          const ang = (i / 18) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          const dist = 42 + Math.random() * 88;
+          sp.style.left = cx + "px";
+          sp.style.top = cy + "px";
+          sp.style.setProperty("--sx", (Math.cos(ang) * dist).toFixed(1) + "px");
+          sp.style.setProperty("--sy", (Math.sin(ang) * dist).toFixed(1) + "px");
+          sp.style.animationDelay = (Math.random() * 0.12).toFixed(2) + "s";
+          document.body.appendChild(sp);
+          setTimeout(function () { sp.remove(); }, 1050);
+        }
+      }
+
+      function revealVisibleParagraphs() {
+        if (!isLetterOpened) return;
+        const vh = window.innerHeight || 900;
+        paragraphs.forEach(function (p, idx) {
+          if (p.classList.contains("visible")) return;
+          const r = p.getBoundingClientRect();
+          if (r.top < vh + 140) {
+            setTimeout(function () {
+              p.classList.add("visible");
+            }, idx < 2 ? idx * 140 : 40);
+          }
+        });
+      }
+
+      function openLetter(instant) {
+        if (isLetterOpened) return;
+        isLetterOpened = true;
+
+        if (instant) {
+          envelopeStage.classList.add("dismissed");
+          document.body.classList.add("letter-open");
+          paragraphs.forEach(function (p) { p.classList.add("instant", "visible"); });
+          return;
+        }
+
+        const sealRect = waxSeal.getBoundingClientRect();
+        spawnSealSparkles(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2);
+
+        envelopeStage.classList.add("opening");
+        setTimeout(function () {
+          envelopeStage.classList.add("dismissed");
+          document.body.classList.add("letter-open");
+          window.scrollTo({ top: 0, behavior: "auto" });
+          revealVisibleParagraphs();
+          setTimeout(function () {
+            paragraphs.forEach(function (p) { p.classList.add("visible"); });
+          }, 900);
+        }, 760);
+      }
+
+      openEnvelopeBtn.addEventListener("click", function () {
+        openLetter(false);
+      });
+
+      /* =========================================================
+         2. PROGRES BACA & REVEAL HALUS SAAT SCROLL
+         ========================================================= */
+      function updateReadingBar() {
+        if (!isLetterOpened) {
+          readingProgress.style.width = "0%";
+          return;
+        }
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, (scrollTop / docHeight) * 100));
+        readingProgress.style.width = pct.toFixed(1) + "%";
+        revealVisibleParagraphs();
+      }
+
+      window.addEventListener("scroll", updateReadingBar, { passive: true });
+      window.addEventListener("resize", updateReadingBar, { passive: true });
+
+      if (window.location.hash === "#open") {
+        openLetter(true);
+      }
+
+      /* =========================================================
+         3. BINGKAI TAMAN BUNGA LUKIS DI MARGIN & KELOPAK TERBANG
+         ========================================================= */
+      const floralCanvas = document.getElementById("floralBackdropCanvas");
+      const fCtx = floralCanvas.getContext("2d");
+      const petalsCanvas = document.getElementById("petalsCanvas");
+      const pCtx = petalsCanvas.getContext("2d");
+
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const sprites = {};
+      function buildFloralSprites() {
+        function makeCanvas(sz) {
+          const c = document.createElement("canvas");
+          c.width = sz;
+          c.height = sz;
+          return c;
+        }
+
+        function makeRose(coreCol, midCol, tipCol, sz) {
+          const c = makeCanvas(sz);
+          const g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.42;
+
+          const aura = g.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.12);
+          aura.addColorStop(0, midCol);
+          aura.addColorStop(1, "rgba(255,255,255,0)");
+          g.globalAlpha = 0.25;
+          g.fillStyle = aura;
+          g.beginPath();
+          g.arc(cx, cy, R * 1.12, 0, Math.PI * 2);
+          g.fill();
+          g.globalAlpha = 1;
+
+          const rings = [
+            { n: 8, rad: R * 0.65, pw: R * 0.44, ph: R * 0.35, c1: midCol, c2: tipCol, rot: 0 },
+            { n: 7, rad: R * 0.44, pw: R * 0.35, ph: R * 0.28, c1: coreCol, c2: tipCol, rot: 0.45 },
+            { n: 6, rad: R * 0.26, pw: R * 0.25, ph: R * 0.20, c1: coreCol, c2: midCol, rot: 0.95 },
+            { n: 5, rad: R * 0.12, pw: R * 0.16, ph: R * 0.13, c1: coreCol, c2: midCol, rot: 1.55 }
+          ];
+
+          rings.forEach(function (L) {
+            for (let i = 0; i < L.n; i++) {
+              const a = (i / L.n) * Math.PI * 2 + L.rot;
+              g.save();
+              g.translate(cx + Math.cos(a) * L.rad, cy + Math.sin(a) * L.rad);
+              g.rotate(a + Math.PI / 2);
+              const gr = g.createRadialGradient(0, L.ph * 0.22, 1, 0, -L.ph * 0.12, L.pw * 1.15);
+              gr.addColorStop(0, L.c1);
+              gr.addColorStop(0.65, L.c2);
+              gr.addColorStop(1, "rgba(255, 250, 244, 0.92)");
+              g.fillStyle = gr;
+              g.beginPath();
+              g.ellipse(0, 0, L.pw, L.ph, 0, 0, Math.PI * 2);
+              g.fill();
+              g.restore();
+            }
+          });
+
+          const heart = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.18);
+          heart.addColorStop(0, "#FFF2C2");
+          heart.addColorStop(0.55, coreCol);
+          heart.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = heart;
+          g.beginPath();
+          g.arc(cx, cy, R * 0.18, 0, Math.PI * 2);
+          g.fill();
+          return c;
+        }
+
+        function makeDaisy(pIn, pOut, center, count, sz) {
+          const c = makeCanvas(sz);
+          const g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.43;
+          for (let i = 0; i < count; i++) {
+            const a = (i / count) * Math.PI * 2;
+            g.save();
+            g.translate(cx, cy);
+            g.rotate(a);
+            const gr = g.createLinearGradient(0, 0, 0, -R);
+            gr.addColorStop(0, pIn);
+            gr.addColorStop(0.65, pOut);
+            gr.addColorStop(1, "rgba(255, 252, 248, 0.96)");
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, -R * 0.12);
+            g.bezierCurveTo(-R * 0.25, -R * 0.42, -R * 0.22, -R * 0.95, 0, -R);
+            g.bezierCurveTo(R * 0.22, -R * 0.95, R * 0.25, -R * 0.42, 0, -R * 0.12);
+            g.fill();
+            g.restore();
+          }
+          const cg = g.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, R * 0.23);
+          cg.addColorStop(0, "#FFF5BE");
+          cg.addColorStop(0.55, center);
+          cg.addColorStop(1, "#9B6224");
+          g.fillStyle = cg;
+          g.beginPath();
+          g.arc(cx, cy, R * 0.21, 0, Math.PI * 2);
+          g.fill();
+          return c;
+        }
+
+        function makeTulip(c1, c2, c3, sz) {
+          const c = makeCanvas(sz);
+          const g = c.getContext("2d");
+          const cx = sz / 2, cy = sz * 0.72, w = sz * 0.22, h = sz * 0.56;
+          function petal(ox, rot, sx, sy) {
+            g.save();
+            g.translate(cx + ox, cy);
+            g.rotate(rot);
+            const gr = g.createLinearGradient(0, 2, 0, -h * sy);
+            gr.addColorStop(0, c1);
+            gr.addColorStop(0.58, c2);
+            gr.addColorStop(1, c3);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, 2);
+            g.bezierCurveTo(-w * sx * 1.04, -h * 0.22, -w * sx * 0.72, -h * 0.76 * sy, 0, -h * sy);
+            g.bezierCurveTo(w * sx * 0.72, -h * 0.76 * sy, w * sx * 1.04, -h * 0.22, 0, 2);
+            g.fill();
+            g.restore();
+          }
+          petal(-w * 0.36, -0.26, 0.82, 0.90);
+          petal(w * 0.36, 0.26, 0.82, 0.90);
+          petal(0, 0, 0.96, 1.04);
+          return c;
+        }
+
+        function makeHydrangea(cA, cB, sz) {
+          const c = makeCanvas(sz);
+          const g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.36;
+          const rng = createRng(523);
+          for (let i = 0; i < 16; i++) {
+            const a = rng() * Math.PI * 2;
+            const d = Math.sqrt(rng()) * R * 0.86;
+            const fx = cx + Math.cos(a) * d;
+            const fy = cy + Math.sin(a) * d;
+            const fr = sz * (0.095 + rng() * 0.04);
+            const col = i % 2 === 0 ? cA : cB;
+            for (let p = 0; p < 4; p++) {
+              const pa = (p / 4) * Math.PI * 2 + a;
+              g.fillStyle = col;
+              g.globalAlpha = 0.86;
+              g.beginPath();
+              g.ellipse(fx + Math.cos(pa) * fr * 0.55, fy + Math.sin(pa) * fr * 0.55, fr * 0.62, fr * 0.44, pa, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.fillStyle = "#FFF7DF";
+            g.globalAlpha = 0.95;
+            g.beginPath();
+            g.arc(fx, fy, fr * 0.2, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.globalAlpha = 1;
+          return c;
+        }
+
+        sprites.roseVelvet = makeRose("#8A213C", "#CA5574", "#F6B4C6", 110);
+        sprites.roseBlush = makeRose("#B34462", "#E68DA6", "#FCE0E8", 110);
+        sprites.rosePeach = makeRose("#C85D43", "#F09B7D", "#FDE3D1", 110);
+        sprites.roseCream = makeRose("#CEA06F", "#F2DABF", "#FFFBF4", 110);
+        sprites.daisyWhite = makeDaisy("#EED8C2", "#FFF8F0", "#F2BE4F", 10, 92);
+        sprites.daisyPink = makeDaisy("#DA7B96", "#F8C7D6", "#F2BD58", 8, 92);
+        sprites.tulipBlush = makeTulip("#B54764", "#EA8FA7", "#FFE6ED", 96);
+        sprites.tulipPeach = makeTulip("#C75A44", "#F29D80", "#FFE5D4", 96);
+        sprites.hydrangeaLilac = makeHydrangea("#C6A7D6", "#E5D2F0", 104);
+        sprites.hydrangeaPink = makeHydrangea("#E6A0B8", "#FAD4E1", 104);
+      }
+
+      let w = 0, h = 0;
+      let sideGarlands = [];
+      let bottomMeadow = [];
+      let bokeh = [];
+      let driftingPetals = [];
+      let fireflies = [];
+
+      function populateFloralFrame() {
+        const rng = createRng(23082026);
+        const isMobile = w < 720;
+        const keys = [
+          "roseVelvet", "roseBlush", "rosePeach", "roseCream",
+          "daisyWhite", "daisyPink", "tulipBlush", "tulipPeach",
+          "hydrangeaLilac", "hydrangeaPink"
+        ];
+
+        // 1. Ranting mawar organik melengkung alami di sudut atas & tepi kiri-kanan
+        sideGarlands = [];
+        const sides = [-1, 1];
+        sides.forEach(function (side) {
+          const configs = isMobile
+            ? [
+              { yFrac: -0.02, reachFrac: 0.36, drop: 112, archY: 0.28, blooms: 5 },
+              { yFrac: 0.06, reachFrac: 0.24, drop: 145, archY: 0.65, blooms: 4 }
+            ]
+            : [
+              { yFrac: -0.02, reachFrac: 0.24, drop: 165, archY: 0.25, blooms: 7 },
+              { yFrac: 0.12, reachFrac: 0.19, drop: 110, archY: 0.72, blooms: 6 },
+              { yFrac: 0.38, reachFrac: 0.18, drop: -82, archY: 0.22, blooms: 5 },
+              { yFrac: 0.56, reachFrac: 0.21, drop: 132, archY: 0.68, blooms: 6 }
+            ];
+
+          configs.forEach(function (cfg) {
+            const startY = h * cfg.yFrac;
+            const reach = Math.min(isMobile ? 190 : 285, w * cfg.reachFrac) * (0.9 + rng() * 0.2);
+            const blooms = [];
+            for (let k = 0; k < cfg.blooms; k++) {
+              const t = 0.14 + (k / (cfg.blooms - 1)) * 0.82;
+              blooms.push({
+                t: t,
+                ox: (rng() - 0.5) * 18,
+                oy: (rng() - 0.5) * 28,
+                scale: (0.42 + (1 - t * 0.48) * 0.44) * (isMobile ? 0.66 : 0.92),
+                sprite: keys[Math.floor(rng() * keys.length)],
+                phase: rng() * Math.PI * 2
+              });
+            }
+            sideGarlands.push({
+              side: side,
+              startY: startY,
+              reach: reach,
+              drop: cfg.drop,
+              archY: cfg.archY,
+              phase: rng() * Math.PI * 2,
+              blooms: blooms
+            });
+          });
+        });
+
+        // 2. Hamparan bunga rimbun di bagian bawah layar (seperti taman mawar di bawah meja surat)
+        bottomMeadow = [];
+        const meadowCount = isMobile ? 34 : 74;
+        for (let i = 0; i < meadowCount; i++) {
+          const nx = (i + rng() * 0.7) / meadowCount * 1.16 - 0.08;
+          const isEdge = nx < 0.22 || nx > 0.78;
+          const stemH = ((isEdge ? 108 : 58) + rng() * (isEdge ? 125 : 64)) * (isMobile ? 0.65 : 1);
+          const scale = ((isEdge ? 0.68 : 0.48) + rng() * 0.38) * (isMobile ? 0.72 : 0.96);
+          bottomMeadow.push({
+            nx: nx,
+            stemH: stemH,
+            scale: scale,
+            sprite: keys[Math.floor(rng() * keys.length)],
+            phase: rng() * Math.PI * 2,
+            swaySpeed: 0.7 + rng() * 0.6,
+            swayAmp: 6 + rng() * 9,
+            curve: (rng() - 0.5) * 28,
+            stemCol: i % 2 === 0 ? "#38573E" : "#4A6C4F"
+          });
+        }
+
+        // 3. Cahaya bokeh keemasan lembut
+        bokeh = [];
+        const bCount = isMobile ? 16 : 28;
+        const bCols = [
+          "rgba(248, 214, 152, 0.16)",
+          "rgba(246, 188, 206, 0.13)",
+          "rgba(255, 240, 216, 0.14)"
+        ];
+        for (let i = 0; i < bCount; i++) {
+          bokeh.push({
+            x: rng() * w,
+            y: rng() * h,
+            r: 18 + rng() * (isMobile ? 32 : 58),
+            vx: (rng() - 0.5) * 5,
+            vy: -2 - rng() * 4,
+            col: bCols[i % bCols.length],
+            phase: rng() * Math.PI * 2
+          });
+        }
+
+        // 4. Kelopak mawar melayang lembut di sisi layar (tidak mengganggu keterbacaan tulisan)
+        driftingPetals = [];
+        const pCols = ["#F9CFDC", "#F5AEC2", "#FDE0CE", "#FFF6EC", "#F0C58A"];
+        const pCount = isMobile ? 16 : 28;
+        for (let i = 0; i < pCount; i++) {
+          driftingPetals.push({
+            x: rng() * w,
+            y: rng() * h,
+            vx: 8 + rng() * 14,
+            vy: 11 + rng() * 15,
+            pw: 5.5 + rng() * 6,
+            ph: 3.4 + rng() * 3.8,
+            rot: rng() * Math.PI * 2,
+            rotSpeed: (rng() - 0.5) * 1.2,
+            phase: rng() * Math.PI * 2,
+            col: pCols[i % pCols.length],
+            alpha: 0.30 + rng() * 0.30
+          });
+        }
+
+        // 5. Kunang-kunang cahaya emas lembut
+        fireflies = [];
+        const fCount = isMobile ? 18 : 32;
+        for (let i = 0; i < fCount; i++) {
+          fireflies.push({
+            x: rng() * w,
+            y: rng() * h,
+            r: 1.2 + rng() * 2.0,
+            vx: (rng() - 0.5) * 6,
+            vy: -4 - rng() * 8,
+            phase: rng() * Math.PI * 2
+          });
+        }
+      }
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        floralCanvas.width = Math.floor(w * dpr);
+        floralCanvas.height = Math.floor(h * dpr);
+        fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        petalsCanvas.width = Math.floor(w * dpr);
+        petalsCanvas.height = Math.floor(h * dpr);
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        populateFloralFrame();
+      }
+
+      let prevTs = performance.now();
+      function animateFloralScene(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - prevTs) / 1000));
+        prevTs = now;
+        const t = now * 0.001;
+
+        fCtx.clearRect(0, 0, w, h);
+
+        // 1. Bokeh cahaya hangat
+        for (let i = 0; i < bokeh.length; i++) {
+          const o = bokeh[i];
+          o.x += o.vx * dt;
+          o.y += o.vy * dt;
+          if (o.y < -o.r * 2) { o.y = h + o.r; o.x = Math.random() * w; }
+          if (o.x < -o.r * 2) o.x = w + o.r;
+          if (o.x > w + o.r * 2) o.x = -o.r;
+
+          const pulse = 0.72 + 0.28 * Math.sin(t * 0.9 + o.phase);
+          const gr = fCtx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+          gr.addColorStop(0, o.col);
+          gr.addColorStop(1, "rgba(0,0,0,0)");
+          fCtx.globalAlpha = pulse;
+          fCtx.fillStyle = gr;
+          fCtx.beginPath();
+          fCtx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+          fCtx.fill();
+        }
+        fCtx.globalAlpha = 1;
+
+        // 2. Karangan ranting mawar melengkung organik di sisi kiri & kanan
+        for (let i = 0; i < sideGarlands.length; i++) {
+          const g = sideGarlands[i];
+          const isLeft = g.side < 0;
+          const sway = Math.sin(t * 0.8 + g.phase) * 7;
+          const p0x = isLeft ? -16 : w + 16;
+          const p0y = g.startY;
+          const p1x = isLeft ? g.reach * 0.56 : w - g.reach * 0.56;
+          const p1y = g.startY + g.drop * g.archY + sway * 0.4;
+          const p2x = isLeft ? g.reach + sway : w - g.reach + sway;
+          const p2y = g.startY + g.drop + sway * 0.55;
+
+          fCtx.save();
+          fCtx.strokeStyle = "#3E5D45";
+          fCtx.lineWidth = 2.6;
+          fCtx.lineCap = "round";
+          fCtx.beginPath();
+          fCtx.moveTo(p0x, p0y);
+          fCtx.quadraticCurveTo(p1x, p1y, p2x, p2y);
+          fCtx.stroke();
+
+          // Daun eucalyptus sepanjang ranting
+          for (let lf = 1; lf <= 7; lf++) {
+            const lt = lf / 8;
+            const it = 1 - lt;
+            const lx = it * it * p0x + 2 * it * lt * p1x + lt * lt * p2x;
+            const ly = it * it * p0y + 2 * it * lt * p1y + lt * lt * p2y;
+            const dir = lf % 2 === 0 ? 1 : -1;
+            fCtx.fillStyle = lf % 2 === 0 ? "#4D7054" : "#618668";
+            fCtx.beginPath();
+            fCtx.ellipse(lx + dir * 10, ly + 4, 13, 5.2, dir * 0.52 + (isLeft ? 0.2 : -0.2), 0, Math.PI * 2);
+            fCtx.fill();
+          }
+
+          // Bunga bermekaran natural di sepanjang ranting
+          for (let k = 0; k < g.blooms.length; k++) {
+            const bl = g.blooms[k];
+            const bt = bl.t;
+            const it = 1 - bt;
+            const bx = it * it * p0x + 2 * it * bt * p1x + bt * bt * p2x + bl.ox;
+            const by = it * it * p0y + 2 * it * bt * p1y + bt * bt * p2y + bl.oy;
+            const sp = sprites[bl.sprite];
+            if (sp) {
+              const sz = sp.width * bl.scale;
+              fCtx.save();
+              fCtx.translate(bx, by);
+              fCtx.rotate(Math.sin(t + bl.phase) * 0.08);
+              fCtx.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
+              fCtx.restore();
+            }
+          }
+          fCtx.restore();
+        }
+
+        // 3. Hamparan taman bunga lembut di tepi bawah layar
+        for (let i = 0; i < bottomMeadow.length; i++) {
+          const fl = bottomMeadow[i];
+          const bx = fl.nx * w;
+          const by = h + 12;
+          const sway = Math.sin(t * fl.swaySpeed + fl.phase) * fl.swayAmp;
+          const tipX = bx + fl.curve + sway;
+          const tipY = by - fl.stemH;
+          const cx = bx + fl.curve * 0.45 + sway * 0.45;
+          const cy = by - fl.stemH * 0.52;
+
+          fCtx.save();
+          fCtx.strokeStyle = fl.stemCol;
+          fCtx.lineWidth = Math.max(1.5, 2.5 * fl.scale);
+          fCtx.lineCap = "round";
+          fCtx.beginPath();
+          fCtx.moveTo(bx, by);
+          fCtx.quadraticCurveTo(cx, cy, tipX, tipY);
+          fCtx.stroke();
+
+          // Daun batang
+          const lx = (bx + cx + tipX) / 3;
+          const ly = (by + cy + tipY) / 3 + fl.stemH * 0.08;
+          fCtx.fillStyle = fl.stemCol;
+          fCtx.beginPath();
+          fCtx.ellipse(lx - 8 * fl.scale, ly, 12 * fl.scale, 4.8 * fl.scale, -0.55, 0, Math.PI * 2);
+          fCtx.fill();
+          fCtx.beginPath();
+          fCtx.ellipse(lx + 8 * fl.scale, ly - 5 * fl.scale, 11 * fl.scale, 4.4 * fl.scale, 0.55, 0, Math.PI * 2);
+          fCtx.fill();
+
+          const sp = sprites[fl.sprite];
+          if (sp) {
+            const sz = sp.width * fl.scale;
+            fCtx.translate(tipX, tipY);
+            fCtx.rotate(sway * 0.015);
+            fCtx.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
+          }
+          fCtx.restore();
+        }
+
+        // 4. Kelopak mawar melayang & kunang-kunang emas lembut
+        pCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < driftingPetals.length; i++) {
+          const p = driftingPetals[i];
+          p.x += (p.vx + Math.sin(t * 1.1 + p.phase) * 12) * dt;
+          p.y += p.vy * dt;
+          p.rot += p.rotSpeed * dt;
+          if (p.y > h + 22 || p.x > w + 22) {
+            p.x = Math.random() * w * 1.1 - w * 0.1;
+            p.y = -20;
+          }
+
+          // Redupkan sedikit kelopak saat melintasi tepat di tengah teks agar bacaan selalu jernih
+          const centerDist = Math.abs(p.x - w * 0.5) / Math.max(1, w * 0.5);
+          const alphaFactor = isLetterOpened ? (0.28 + 0.72 * Math.min(1, centerDist * 1.35)) : 1;
+
+          pCtx.save();
+          pCtx.globalAlpha = p.alpha * alphaFactor;
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rot);
+          pCtx.fillStyle = p.col;
+          pCtx.beginPath();
+          pCtx.moveTo(-p.pw * 0.5, 0);
+          pCtx.bezierCurveTo(-p.pw * 0.2, -p.ph, p.pw * 0.5, -p.ph * 0.85, p.pw * 0.55, 0);
+          pCtx.bezierCurveTo(p.pw * 0.45, p.ph * 0.85, -p.pw * 0.2, p.ph, -p.pw * 0.5, 0);
+          pCtx.fill();
+          pCtx.restore();
+        }
+
+        for (let i = 0; i < fireflies.length; i++) {
+          const m = fireflies[i];
+          m.x += (m.vx + Math.sin(t * 0.85 + m.phase) * 5) * dt;
+          m.y += m.vy * dt;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          const glow = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.2 + m.phase));
+          pCtx.save();
+          pCtx.globalAlpha = glow * 0.65;
+          const mg = pCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.2);
+          mg.addColorStop(0, "#FFF9DE");
+          mg.addColorStop(0.45, "rgba(246, 208, 128, 0.50)");
+          mg.addColorStop(1, "rgba(246, 208, 128, 0)");
+          pCtx.fillStyle = mg;
+          pCtx.beginPath();
+          pCtx.arc(m.x, m.y, m.r * 4.2, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
+        }
+
+        requestAnimationFrame(animateFloralScene);
+      }
+
+      buildFloralSprites();
+      resizeAll();
+      window.addEventListener("resize", resizeAll);
+      requestAnimationFrame(animateFloralScene);
+    })();
+  </script>
+</body>
+
+</html>
