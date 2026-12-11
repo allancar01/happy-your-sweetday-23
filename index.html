@@ -542,6 +542,12 @@
       touch-action: none;
     }
 
+    .garden-page.leaving {
+      opacity: 0;
+      transform: scale(1.02);
+      transition: opacity 0.34s ease, transform 0.34s ease;
+    }
+
     body.in-garden .ambient-glow {
       opacity: 0;
     }
@@ -1316,13 +1322,24 @@
         }, TRANSITION_DELAY_MS);
       }
 
+      function ensureGardenHash() {
+        if (window.location.hash !== "#garden" && window.location.hash !== "#garden-180") {
+          try {
+            history.replaceState({ page: "garden" }, "", "#garden");
+          } catch (e) {
+            window.location.replace(window.location.href.split("#")[0] + "#garden");
+          }
+        }
+      }
+
       function goToNextPage(immediate) {
         if (immediate) {
           stopMicrophone();
           pageOne.classList.add("hidden");
           pageOne.classList.remove("fade-out");
           document.body.classList.add("in-garden");
-          pageTwo.classList.remove("hidden");
+          pageTwo.classList.remove("hidden", "leaving");
+          ensureGardenHash();
           initGardenExperience();
           return;
         }
@@ -1331,8 +1348,9 @@
           pageOne.classList.add("hidden");
           pageOne.classList.remove("fade-out");
           document.body.classList.add("in-garden");
-          pageTwo.classList.remove("hidden");
+          pageTwo.classList.remove("hidden", "leaving");
           pageTwo.classList.add("fade-in");
+          ensureGardenHash();
           initGardenExperience();
         }, 820);
       }
@@ -3558,6 +3576,10 @@
           bouquetCanvas.classList.remove("dragging");
         }
 
+        const CARD_PAGES = {
+          memories: "memories.html"
+        };
+
         bouquetCanvas.addEventListener("pointerdown", onPointerDown);
         stemCardEls.forEach(function (btn, idx) {
           btn.addEventListener("pointerdown", onPointerDown);
@@ -3567,7 +3589,19 @@
               return;
             }
             const cardInfo = STEM_CARDS[idx];
-            if (cardInfo) {
+            if (!cardInfo) return;
+
+            const targetPage = CARD_PAGES[cardInfo.key];
+            if (targetPage) {
+              ensureGardenHash();
+              try {
+                sessionStorage.setItem("bouquetRotY", String(bouquetState.rotY));
+              } catch (err) { }
+              pageTwo.classList.add("leaving");
+              setTimeout(function () {
+                window.location.href = targetPage;
+              }, 300);
+            } else {
               openCardModal(cardInfo.label);
             }
           });
@@ -3692,12 +3726,30 @@
         resizeGardenCanvases();
       });
 
+      // Pulihkan taman bunga secara instan saat kembali lewat tombol Back device (termasuk BFCache di HP)
+      window.addEventListener("pageshow", function () {
+        pageTwo.classList.remove("leaving");
+        if (window.location.hash === "#garden" || window.location.hash === "#garden-180") {
+          if (pageTwo.classList.contains("hidden")) {
+            goToNextPage(true);
+          } else {
+            resizeGardenCanvases();
+            startGardenLoop();
+          }
+        }
+      });
+
       // Inisialisasi awal
       resizeCanvas();
       buildCandles();
       if (window.location.hash === "#garden" || window.location.hash === "#garden-180") {
         if (window.location.hash === "#garden-180") {
           bouquetState.rotY = Math.PI;
+        } else {
+          try {
+            const savedRot = parseFloat(sessionStorage.getItem("bouquetRotY"));
+            if (!isNaN(savedRot)) bouquetState.rotY = savedRot;
+          } catch (err) { }
         }
         goToNextPage(true);
       } else {
