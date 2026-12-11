@@ -159,21 +159,13 @@
       line-height: 1.04;
       letter-spacing: -0.01em;
       color: var(--ink-deep);
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
     }
 
     .hero-title em {
       font-style: italic;
       color: var(--rose-deep);
       font-weight: 500;
-    }
-
-    .hero-lead {
-      max-width: 560px;
-      margin: 0 auto 1.75rem;
-      font-size: clamp(0.92rem, 2.3vw, 1.05rem);
-      line-height: 1.72;
-      color: var(--ink-soft);
     }
 
     /* Navigasi cepat antar bab di dalam halaman */
@@ -320,17 +312,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: clamp(1.8rem, 4.5vh, 3rem);
-    }
-
-    .story-index {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(0.88rem, 2vw, 1rem);
-      font-style: italic;
-      color: var(--rose-deep);
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.45rem;
+      margin-bottom: clamp(1.6rem, 4vh, 2.6rem);
     }
 
     .story-title {
@@ -339,14 +321,6 @@
       font-weight: 600;
       color: var(--ink-deep);
       line-height: 1.1;
-      margin-bottom: 0.65rem;
-    }
-
-    .story-caption {
-      max-width: 540px;
-      font-size: clamp(0.88rem, 2.2vw, 0.98rem);
-      line-height: 1.7;
-      color: var(--ink-soft);
     }
 
     /* Efek Reveal saat scroll */
@@ -584,29 +558,14 @@
 
     .postcard-footer {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       padding: 0.65rem 0.2rem 0.1rem;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-style: italic;
       color: var(--ink-soft);
-    }
-
-    .stamp-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.28rem;
-      padding: 0.18rem 0.55rem;
-      border: 1px dashed rgba(150, 59, 82, 0.38);
-      border-radius: 4px;
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-style: normal;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--rose-deep);
+      text-align: center;
     }
 
     .maimoon-item-1 { grid-column: 1 / 8; }
@@ -659,7 +618,7 @@
 
     .studio-print {
       background: #FFFDF9;
-      padding: clamp(6px, 1vw, 9px) clamp(6px, 1vw, 9px) clamp(16px, 2vw, 24px);
+      padding: clamp(6px, 1vw, 9px) clamp(6px, 1vw, 9px) clamp(18px, 2.4vw, 26px);
       border-radius: 5px;
       box-shadow: 0 12px 26px rgba(15, 7, 5, 0.38);
       transform: rotate(var(--rot, 0deg));
@@ -675,18 +634,6 @@
       position: relative;
       border-radius: 2px;
       overflow: hidden;
-    }
-
-    .studio-code {
-      margin-top: 0.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: "Courier New", monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #8F6C58;
     }
 
     /* =========================================================
@@ -724,7 +671,7 @@
     .solo-header {
       text-align: center;
       max-width: 660px;
-      margin: 0 auto clamp(2.5rem, 6vh, 4rem);
+      margin: 0 auto clamp(2.2rem, 5vh, 3.4rem);
     }
 
     .solo-eyebrow {
@@ -749,20 +696,12 @@
       font-weight: 600;
       line-height: 1.08;
       color: var(--cream-text);
-      margin-bottom: 0.9rem;
     }
 
     .solo-title em {
       font-style: italic;
       color: var(--gold-bright);
       font-weight: 500;
-    }
-
-    .solo-subtitle {
-      font-size: clamp(0.9rem, 2.3vw, 1.03rem);
-      line-height: 1.75;
-      color: var(--cream-soft);
-      opacity: 0.92;
     }
 
     /* Galeri Masonry Museum untuk 10 Foto Solo (image_s/image_1..10.jpeg)
@@ -811,27 +750,17 @@
 
     .muse-meta {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.55rem;
+      justify-content: center;
+      align-items: center;
       padding: 0.72rem 0.2rem 0;
+      text-align: center;
     }
 
     .muse-caption {
       font-family: "Caveat", "Cormorant Garamond", cursive;
-      font-size: clamp(1.02rem, 2.2vw, 1.2rem);
+      font-size: clamp(1.06rem, 2.3vw, 1.24rem);
       color: var(--ink-soft);
       line-height: 1.2;
-    }
-
-    .muse-num {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     /* Penutup romantis halaman */
@@ -955,14 +884,6 @@
       font-size: clamp(1.1rem, 3vw, 1.4rem);
       font-style: italic;
       color: var(--gold-bright);
-    }
-
-    .lightbox-counter {
-      margin-top: 0.2rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      color: var(--cream-soft);
-      opacity: 0.78;
     }
 
     .lb-btn {
@@ -1171,10 +1092,6 @@
         </div>
 
         <h1 class="hero-title">Our Little <em>Memories</em></h1>
-        <p class="hero-lead">
-          Kepingan momen sederhana yang selalu ingin aku simpan rapat — setiap tawa kita berdua,
-          dan sosok paling manis yang selalu jadi alasanku tersenyum.
-        </p>
 
         <nav class="chapter-nav" aria-label="Pilih bagian galeri">
           <a href="#our-dates" class="chapter-pill primary">✨ Cerita Kita Berdua</a>
@@ -1206,12 +1123,7 @@
       <!-- STORY 01: DINNER DATE -->
       <section id="story-dinner" class="story-section">
         <header class="story-header reveal">
-          <span class="story-index">Memory 01</span>
           <h2 class="story-title">Dinner Date</h2>
-          <p class="story-caption">
-            Makan malam sederhana yang berubah jadi momen paling hangat — ditemani obrolan kecil,
-            tawa lepas, dan tatapanmu yang selalu bikin lupa waktu.
-          </p>
         </header>
 
         <div class="dinner-layout">
@@ -1270,7 +1182,7 @@
             </div>
             <div class="cinema-bar">
               <span>Sweet evening frame</span>
-              <span>Dinner Date · V</span>
+              <span>Dinner Date</span>
             </div>
           </article>
         </div>
@@ -1279,12 +1191,7 @@
       <!-- STORY 02: MAIMOON DATE -->
       <section id="story-maimoon" class="story-section">
         <header class="story-header reveal">
-          <span class="story-index">Memory 02</span>
           <h2 class="story-title">Maimoon Date</h2>
-          <p class="story-caption">
-            Berjalan santai bersama, mengabadikan setiap sudut manis — tempat mana pun selalu terasa
-            seperti rumah kalau dilalui berdua denganmu.
-          </p>
         </header>
 
         <div class="maimoon-grid">
@@ -1299,7 +1206,6 @@
             </div>
             <div class="postcard-footer">
               <span>Langkah berdua yang selalu manis</span>
-              <span class="stamp-badge">Maimoon · I</span>
             </div>
           </article>
 
@@ -1313,7 +1219,6 @@
             </div>
             <div class="postcard-footer">
               <span>Senyum favorit</span>
-              <span class="stamp-badge">II</span>
             </div>
           </article>
 
@@ -1327,7 +1232,6 @@
             </div>
             <div class="postcard-footer">
               <span>Cerita sore itu</span>
-              <span class="stamp-badge">IV</span>
             </div>
           </article>
 
@@ -1342,7 +1246,6 @@
             </div>
             <div class="postcard-footer">
               <span>Berdua selalu cukup</span>
-              <span class="stamp-badge">III</span>
             </div>
           </article>
 
@@ -1356,7 +1259,6 @@
             </div>
             <div class="postcard-footer">
               <span>Kenangan indah kita</span>
-              <span class="stamp-badge">V</span>
             </div>
           </article>
         </div>
@@ -1365,12 +1267,7 @@
       <!-- STORY 03: STUDIO PHOTO DATE (5 Foto 2:3 dalam Strip Photobooth Analog) -->
       <section id="story-studio" class="story-section">
         <header class="story-header reveal">
-          <span class="story-index">Memory 03</span>
           <h2 class="story-title">Studio Photo Date</h2>
-          <p class="story-caption">
-            Lima bingkai foto studio, ribuan rasa bahagia — pose konyol sampai senyum paling manis,
-            semuanya tersimpan jadi favoritku sepanjang masa.
-          </p>
         </header>
 
         <div class="photobooth-desk reveal">
@@ -1389,7 +1286,6 @@
                   <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
                 </button>
               </div>
-              <div class="studio-code"><span>01A</span><span>♥ 23</span></div>
             </article>
 
             <article class="photo-frame studio-print" style="--rot: 1.2deg;" data-gallery-idx="11">
@@ -1399,7 +1295,6 @@
                   <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
                 </button>
               </div>
-              <div class="studio-code"><span>02A</span><span>♥ 23</span></div>
             </article>
 
             <article class="photo-frame studio-print" style="--rot: -0.9deg;" data-gallery-idx="12">
@@ -1409,7 +1304,6 @@
                   <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
                 </button>
               </div>
-              <div class="studio-code"><span>03A</span><span>♥ 23</span></div>
             </article>
 
             <article class="photo-frame studio-print" style="--rot: 1.5deg;" data-gallery-idx="13">
@@ -1419,7 +1313,6 @@
                   <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
                 </button>
               </div>
-              <div class="studio-code"><span>04A</span><span>♥ 23</span></div>
             </article>
 
             <article class="photo-frame studio-print" style="--rot: -1.3deg;" data-gallery-idx="14">
@@ -1429,7 +1322,6 @@
                   <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
                 </button>
               </div>
-              <div class="studio-code"><span>05A</span><span>♥ 23</span></div>
             </article>
           </div>
 
@@ -1459,10 +1351,6 @@
             <span>✦</span>
           </div>
           <h2 class="solo-title">My Favorite <em>View</em></h2>
-          <p class="solo-subtitle">
-            Kalau ada satu hal yang tidak pernah membuatku bosan memandangnya, itu kamu —
-            setiap senyum, setiap ekspresi, dan setiap cantiknya kamu yang selalu bikin aku jatuh cinta lagi dan lagi.
-          </p>
         </header>
 
         <!-- 10 Foto Solo dalam Galeri Masonry Bergaya Museum (tanpa memotong proporsi asli foto!) -->
@@ -1500,7 +1388,6 @@
 
     <div class="lightbox-info">
       <div class="lightbox-caption" id="lbCaption"></div>
-      <div class="lightbox-counter" id="lbCounter"></div>
     </div>
 
     <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Foto berikutnya">
@@ -1526,11 +1413,11 @@
         { src: "image/maimoon_date_3.jpeg", caption: "Maimoon Date · Berdua selalu terasa cukup" },
         { src: "image/maimoon_date_4.jpeg", caption: "Maimoon Date · Cerita sore yang hangat" },
         { src: "image/maimoon_date_5.jpeg", caption: "Maimoon Date · Kenangan manis kita" },
-        { src: "image/studio_photo_date_1.jpeg", caption: "Studio Photo Date · Bingkai 01A" },
-        { src: "image/studio_photo_date_2.jpeg", caption: "Studio Photo Date · Bingkai 02A" },
-        { src: "image/studio_photo_date_3.jpeg", caption: "Studio Photo Date · Bingkai 03A" },
-        { src: "image/studio_photo_date_4.jpeg", caption: "Studio Photo Date · Bingkai 04A" },
-        { src: "image/studio_photo_date_5.jpeg", caption: "Studio Photo Date · Bingkai 05A" }
+        { src: "image/studio_photo_date_1.jpeg", caption: "Studio Photo Date" },
+        { src: "image/studio_photo_date_2.jpeg", caption: "Studio Photo Date" },
+        { src: "image/studio_photo_date_3.jpeg", caption: "Studio Photo Date" },
+        { src: "image/studio_photo_date_4.jpeg", caption: "Studio Photo Date" },
+        { src: "image/studio_photo_date_5.jpeg", caption: "Studio Photo Date" }
       ];
 
       const SOLO_PHOTOS = [
@@ -1547,10 +1434,10 @@
       ];
 
       const ALL_PHOTOS = COUPLE_PHOTOS.concat(
-        SOLO_PHOTOS.map(function (p, idx) {
+        SOLO_PHOTOS.map(function (p) {
           return {
             src: p.src,
-            caption: "My Favorite View · " + p.note + " (" + String(idx + 1).padStart(2, "0") + ")"
+            caption: "My Favorite View · " + p.note
           };
         })
       );
@@ -1561,7 +1448,6 @@
       const soloGrid = document.getElementById("soloGalleryGrid");
       SOLO_PHOTOS.forEach(function (item, idx) {
         const globalIdx = COUPLE_PHOTOS.length + idx;
-        const numText = "No. " + String(idx + 1).padStart(2, "0");
 
         const card = document.createElement("article");
         card.className = "photo-frame muse-card reveal";
@@ -1575,7 +1461,6 @@
           "</div>" +
           '<div class="muse-meta">' +
           '<span class="muse-caption">' + item.note + "</span>" +
-          '<span class="muse-num">' + numText + "</span>" +
           "</div>";
 
         soloGrid.appendChild(card);
@@ -1688,7 +1573,6 @@
       const lightbox = document.getElementById("lightbox");
       const lbImg = document.getElementById("lbImg");
       const lbCaption = document.getElementById("lbCaption");
-      const lbCounter = document.getElementById("lbCounter");
       const lbClose = document.getElementById("lbClose");
       const lbPrev = document.getElementById("lbPrev");
       const lbNext = document.getElementById("lbNext");
@@ -1703,7 +1587,6 @@
         lbImg.src = item.src;
         lbImg.alt = item.caption;
         lbCaption.textContent = item.caption;
-        lbCounter.textContent = (currentLightboxIdx + 1) + " / " + ALL_PHOTOS.length;
       }
 
       function openLightbox(index) {
