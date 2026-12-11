@@ -977,8 +977,14 @@
       let micStream = null;
       let analyser = null;
       let micRafId = null;
-      let baselineNoise = 18;
-      let calibrationFrames = 0;
+      let baselineNoise = 12;
+      let baselineRms = 0.01;
+      let calibrationElapsed = 0;
+      let micWakeWaitElapsed = 0;
+      let hasHeardRealAudio = false;
+      let sustainedBlowSec = 0;
+      let blowGapSec = 0;
+      let lastMicFrameTs = 0;
       let isStartingMic = false;
 
       // Celebration & Timer state
@@ -1075,8 +1081,12 @@
           if (audioCtx && audioCtx.state === "suspended") {
             audioCtx.resume().then(function () {
               if (!candlesBlown && analyser) {
-                micDot.classList.remove("waiting");
-                micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+                calibrationElapsed = 0;
+                hasHeardRealAudio = false;
+                micWakeWaitElapsed = 0;
+                lastMicFrameTs = performance.now();
+                micDot.classList.add("waiting");
+                micPromptText.textContent = "Menyesuaikan suara sekitar...";
               }
             }).catch(function () { });
           }
@@ -1154,24 +1164,33 @@
 
           const source = audioCtx.createMediaStreamSource(micStream);
           analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 512;
-          analyser.smoothingTimeConstant = 0.55;
+          analyser.fftSize = 1024;
+          // Batasi minDecibels agar desis ruangan sunyi (-75 dB) tidak terbaca tinggi
+          analyser.minDecibels = -68;
+          analyser.maxDecibels = -12;
+          analyser.smoothingTimeConstant = 0.45;
           source.connect(analyser);
 
           retryMicBtn.classList.add("hidden");
           micStatusCard.classList.add("visible");
 
           if (audioCtx.state === "running") {
-            micDot.classList.remove("waiting");
-            micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+            micDot.classList.add("waiting");
+            micPromptText.textContent = "Menyesuaikan suara sekitar...";
           } else {
             micDot.classList.add("waiting");
             micPromptText.textContent = "Sentuh layar sekali agar mikrofon aktif";
             bindAudioUnlockOnGesture();
           }
 
-          baselineNoise = 18;
-          calibrationFrames = 0;
+          baselineNoise = 12;
+          baselineRms = 0.01;
+          calibrationElapsed = 0;
+          micWakeWaitElapsed = 0;
+          hasHeardRealAudio = false;
+          sustainedBlowSec = 0;
+          blowGapSec = 0;
+          lastMicFrameTs = performance.now();
           isStartingMic = false;
           monitorBlow();
         } catch (err) {
@@ -1202,11 +1221,104 @@
         startMicrophone(false);
       }
 
-      function monitorBlow() {
+      function monitorBlow(ts) {
         if (candlesBlown || !analyser) return;
+
+        const now = typeof ts === "number" ? ts : performance.now();
+        const dt = Math.min(0.06, Math.max(0.004, (now - lastMicFrameTs) / 1000));
+        lastMicFrameTs = now;
 
         // Tunggu sampai AudioContext benar-benar aktif sebelum kalibrasi & deteksi tiupan
         if (audioCtx && audioCtx.state !== "running") {
+          micRafId = requestAnimationFrame(monitorBlow);
+          return;
+        }
+
+        const binCount = analyser.frequencyBinCount;
+        const freqData = new Uint8Array(binCount);
+        analyser.getByteFrequencyData(freqData);
+
+        // Hitung RMS presisi dari domain waktu (kompatibel penuh Safari & Chrome)
+        let rmsSum = 0;
+        if (analyser.getFloatTimeDomainData) {
+          const floatTime = new Float32Array(analyser.fftSize);
+          analyser.getFloatTimeDomainData(floatTime);
+          for (let i = 0; i < floatTime.length; i++) {
+            rmsSum += floatTime[i] * floatTime[i];
+          }
+          rmsSum /= floatTime.length;
+        } else {
+          const byteTime = new Uint8Array(analyser.fftSize);
+          analyser.getByteTimeDomainData(byteTime);
+          for (let i = 0; i < byteTime.length; i++) {
+            const normalized = (byteTime[i] - 128) / 128;
+            rmsSum += normalized * normalized;
+          }
+          rmsSum /= byteTime.length;
+        }
+        const rms = Math.sqrt(rmsSum);
+
+        // Tunggu hardware mikrofon selesai bangun dari sinyal nol awal (maks 1.2 detik)
+        if (!hasHeardRealAudio) {
+          micWakeWaitElapsed += dt;
+          if (rms > 0.00015 || micWakeWaitElapsed >= 1.2) {
+            hasHeardRealAudio = true;
+          } else {
+            micRafId = requestAnimationFrame(monitorBlow);
+            return;
+          }
+        }
+
+        // Hitung energi hembusan angin berdasarkan frekuensi nyata (Hz)
+        const sampleRate = (audioCtx && audioCtx.sampleRate) ? audioCtx.sampleRate : 48000;
+        const hzPerBin = sampleRate / analyser.fftSize;
+
+        // 1. Pita tekanan angin rendah (70 Hz - 600 Hz)
+        const lowStart = Math.max(1, Math.floor(70 / hzPerBin));
+        const lowEnd = Math.min(binCount - 1, Math.ceil(600 / hzPerBin));
+        let lowSum = 0;
+        for (let i = lowStart; i <= lowEnd; i++) {
+          lowSum += freqData[i];
+        }
+        const lowBandAvg = lowSum / Math.max(1, lowEnd - lowStart + 1);
+
+        // 2. Pita turbulensi napas/angin menengah-tinggi (1200 Hz - 5500 Hz)
+        const airStart = Math.max(lowEnd + 1, Math.floor(1200 / hzPerBin));
+        const airEnd = Math.min(binCount - 1, Math.ceil(5500 / hzPerBin));
+        let airSum = 0;
+        for (let i = airStart; i <= airEnd; i++) {
+          airSum += freqData[i];
+        }
+        const airBandAvg = airSum / Math.max(1, airEnd - airStart + 1);
+
+        // 3. Rasio sebaran broadband (angin tiupan menyebar lebar, beda dengan dengung AC/nada tunggal)
+        const spreadEnd = Math.min(binCount - 1, Math.ceil(5500 / hzPerBin));
+        let activeBins = 0;
+        const totalSpreadBins = Math.max(1, spreadEnd - lowStart + 1);
+        for (let i = lowStart; i <= spreadEnd; i++) {
+          if (freqData[i] > 18) activeBins++;
+        }
+        const activeRatio = activeBins / totalSpreadBins;
+
+        const windEnergy = lowBandAvg * 0.56 + airBandAvg * 0.44;
+        const rmsScaled = rms * 260;
+        const blowSignal = windEnergy * 0.60 + rmsScaled * 0.40;
+
+        // Kalibrasi suara ruangan nyata selama 0.85 detik berbasis waktu (sama akurat di HP 60Hz & 120Hz)
+        if (calibrationElapsed < 0.85) {
+          if (calibrationElapsed === 0) {
+            baselineNoise = blowSignal;
+            baselineRms = rms;
+          } else {
+            const alpha = Math.min(1, dt * 4.5);
+            baselineNoise = baselineNoise * (1 - alpha) + blowSignal * alpha;
+            baselineRms = baselineRms * (1 - alpha) + rms * alpha;
+          }
+          calibrationElapsed += dt;
+          if (calibrationElapsed >= 0.85) {
+            micDot.classList.remove("waiting");
+            micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
+          }
           micRafId = requestAnimationFrame(monitorBlow);
           return;
         }
@@ -1216,56 +1328,51 @@
           micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
         }
 
-        const freqData = new Uint8Array(analyser.frequencyBinCount);
-        const timeData = new Uint8Array(analyser.fftSize);
-        analyser.getByteFrequencyData(freqData);
-        analyser.getByteTimeDomainData(timeData);
+        // Ambang batas dinamis berbasis kebisingan ruangan terkalibrasi
+        const rmsThreshold = Math.max(0.036, baselineRms * 2.5 + 0.018);
+        const signalThreshold = Math.max(34, baselineNoise + 22);
+        const isBlowingNow = (
+          rms > rmsThreshold &&
+          blowSignal > signalThreshold &&
+          activeRatio >= 0.24
+        );
 
-        // Hitung energi frekuensi rendah-menengah (area dominan hembusan angin)
-        let lowMidSum = 0;
-        const lowMidBins = Math.min(48, freqData.length);
-        for (let i = 1; i < lowMidBins; i++) {
-          lowMidSum += freqData[i];
-        }
-        const lowMidAvg = lowMidSum / (lowMidBins - 1);
+        if (isBlowingNow) {
+          blowGapSec = 0;
+          sustainedBlowSec += dt;
 
-        // Hitung amplitudo RMS dari sinyal waktu
-        let rmsSum = 0;
-        for (let i = 0; i < timeData.length; i++) {
-          const normalized = (timeData[i] - 128) / 128;
-          rmsSum += normalized * normalized;
-        }
-        const rms = Math.sqrt(rmsSum / timeData.length) * 180;
+          const excessSig = Math.min(1, (blowSignal - signalThreshold) / 55);
+          const excessRms = Math.min(1, (rms - rmsThreshold) / 0.14);
+          const intensity = Math.max(excessSig, excessRms);
 
-        const combinedLevel = lowMidAvg * 0.65 + rms * 0.35;
-
-        // Kalibrasi kebisingan ruangan selama ~25 frame pertama (hindari klik awal mikrofon)
-        if (calibrationFrames < 25) {
-          if (calibrationFrames === 0) {
-            baselineNoise = combinedLevel;
+          // Api langsung merespons lembut, tetapi progress baru naik setelah hembusan stabil >= 110ms
+          // (mengabaikan ketukan jari, batuk singkat, atau bunyi klik)
+          if (sustainedBlowSec >= 0.11) {
+            const fillRatePerSec = 78 + intensity * 82; // ~0.65s - 1.25s tiupan nyata untuk memadamkan 23 lilin
+            blowProgress = Math.min(100, blowProgress + fillRatePerSec * dt);
+            micPromptText.textContent = "Terus tiup sedikit lagi...";
+            updateFlameReaction(0.38 + intensity * 0.62);
           } else {
-            baselineNoise = baselineNoise * 0.85 + combinedLevel * 0.15;
+            updateFlameReaction(0.18 + intensity * 0.25);
           }
-          calibrationFrames++;
-          micRafId = requestAnimationFrame(monitorBlow);
-          return;
-        } else if (combinedLevel < baselineNoise + 12) {
-          baselineNoise = baselineNoise * 0.985 + combinedLevel * 0.015;
-        }
-
-        const threshold = Math.max(26, baselineNoise + 15);
-
-        if (combinedLevel > threshold) {
-          const excess = Math.min(1, (combinedLevel - threshold) / 42);
-          blowProgress = Math.min(100, blowProgress + 3.2 + excess * 4.5);
-          micPromptText.textContent = "Terus tiup sedikit lagi...";
-          updateFlameReaction(0.35 + excess * 0.65);
         } else {
-          blowProgress = Math.max(0, blowProgress - 2.4);
-          if (blowProgress < 10 && audioCtx && audioCtx.state === "running") {
+          // Adaptasi halus terhadap perubahan kebisingan ruangan agar baseline tidak terkunci mati
+          if (blowProgress < 5) {
+            const adapt = Math.min(0.06, dt * 0.45);
+            baselineNoise = baselineNoise * (1 - adapt) + blowSignal * adapt;
+            baselineRms = baselineRms * (1 - adapt) + rms * adapt;
+          }
+
+          blowGapSec += dt;
+          if (blowGapSec > 0.14) {
+            sustainedBlowSec = 0;
+          }
+
+          blowProgress = Math.max(0, blowProgress - 72 * dt);
+          if (blowProgress < 8 && audioCtx && audioCtx.state === "running") {
             micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
           }
-          updateFlameReaction(blowProgress / 140);
+          updateFlameReaction(blowProgress / 145);
         }
 
         if (blowProgress >= 100) {
