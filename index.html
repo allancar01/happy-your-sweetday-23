@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Selamat Ulang Tahun ke-23, Annisa Nur Azizah</title>
   <style>
     :root {
@@ -3715,19 +3716,23 @@
           memories: "memories.html"
         };
 
+        let isNavigatingToCard = false;
+
         bouquetCanvas.addEventListener("pointerdown", onPointerDown);
         stemCardEls.forEach(function (btn, idx) {
           btn.addEventListener("pointerdown", onPointerDown);
           btn.addEventListener("click", function (e) {
-            if (bouquetState.dragDistance > 8) {
+            if (isNavigatingToCard || bouquetState.dragDistance > 8) {
               e.preventDefault();
               return;
             }
+            const cardKey = btn.getAttribute("data-card");
             const cardInfo = STEM_CARDS[idx];
             if (!cardInfo) return;
 
-            const targetPage = CARD_PAGES[cardInfo.key];
+            const targetPage = CARD_PAGES[cardKey || cardInfo.key];
             if (targetPage) {
+              isNavigatingToCard = true;
               ensureGardenHash();
               try {
                 sessionStorage.setItem("bouquetRotY", String(bouquetState.rotY));
@@ -3735,11 +3740,20 @@
               pageTwo.classList.add("leaving");
               setTimeout(function () {
                 window.location.href = targetPage;
-              }, 300);
+              }, 260);
             } else {
               openCardModal(cardInfo.label);
             }
           });
+        });
+
+        window.addEventListener("pageshow", function () {
+          isNavigatingToCard = false;
+          bouquetState.isDragging = false;
+          bouquetState.pointerId = null;
+          bouquetState.dragDistance = 0;
+          bouquetState.modalOpen = false;
+          closeCardModal();
         });
 
         window.addEventListener("pointermove", onPointerMove, { passive: true });
