@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +44,8 @@
       padding: 0;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       min-height: 100dvh;
       overflow-x: hidden;
@@ -100,8 +102,15 @@
     }
 
     @keyframes ambientPulse {
-      0% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.96); }
-      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+      0% {
+        opacity: 0.78;
+        transform: translate(-50%, -50%) scale(0.96);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.05);
+      }
     }
 
     /* Struktur Halaman (SPA Single File) */
@@ -137,6 +146,7 @@
         opacity: 0;
         transform: translateY(20px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -213,8 +223,15 @@
     }
 
     @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.86) translateY(16px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(16px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
     }
 
     /* Panggung Kue Responsif */
@@ -269,13 +286,11 @@
       border-radius: 3px 3px 2px 2px;
       position: relative;
       box-shadow: inset -2px 0 3px rgba(56, 33, 18, 0.25), 0 2px 4px rgba(40, 22, 11, 0.25);
-      background-image: repeating-linear-gradient(
-        -35deg,
-        rgba(255, 255, 255, 0.32) 0px,
-        rgba(255, 255, 255, 0.32) 3px,
-        transparent 3px,
-        transparent 7px
-      );
+      background-image: repeating-linear-gradient(-35deg,
+          rgba(255, 255, 255, 0.32) 0px,
+          rgba(255, 255, 255, 0.32) 3px,
+          transparent 3px,
+          transparent 7px);
     }
 
     .candle-wick {
@@ -337,9 +352,17 @@
     }
 
     @keyframes flameFlicker {
-      0% { transform: translateX(-50%) scale(0.94, 1.04) skewX(-2deg); }
-      50% { transform: translateX(-50%) scale(1.03, 0.95) skewX(2.5deg); }
-      100% { transform: translateX(-50%) scale(0.97, 1.06) skewX(-1.5deg); }
+      0% {
+        transform: translateX(-50%) scale(0.94, 1.04) skewX(-2deg);
+      }
+
+      50% {
+        transform: translateX(-50%) scale(1.03, 0.95) skewX(2.5deg);
+      }
+
+      100% {
+        transform: translateX(-50%) scale(0.97, 1.06) skewX(-1.5deg);
+      }
     }
 
     /* Lilin Padam & Asap */
@@ -374,10 +397,12 @@
         opacity: 0.75;
         transform: translate(-50%, 0) scale(0.6);
       }
+
       50% {
         opacity: 0.45;
         transform: translate(calc(-50% + var(--smoke-drift, 6px)), -26px) scale(1.6);
       }
+
       100% {
         opacity: 0;
         transform: translate(calc(-50% - var(--smoke-drift, 6px)), -56px) scale(2.4);
@@ -470,8 +495,17 @@
     }
 
     @keyframes micBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.8);
+      }
     }
 
     .meter-track {
@@ -490,108 +524,244 @@
       transition: width 0.07s linear;
     }
 
-    /* Panel Hitung Mundur 5 Detik Saat Perayaan */
-    .countdown-box {
-      display: none;
-      width: min(90vw, 340px);
-      padding: 0.85rem 1.1rem;
-      border-radius: 18px;
-      background: rgba(72, 48, 33, 0.65);
-      border: 1px solid rgba(242, 201, 125, 0.35);
-      backdrop-filter: blur(8px);
-      text-align: center;
-      z-index: 25;
-      margin-top: 0.35rem;
-    }
-
     body.celebrating .controls-panel {
       display: none;
     }
 
-    body.celebrating .countdown-box {
-      display: block;
-      animation: popIn 0.6s ease forwards;
-    }
-
-    .countdown-label {
-      font-size: 0.88rem;
-      color: var(--cream-soft);
-      margin-bottom: 0.5rem;
-    }
-
-    .countdown-label strong {
-      color: var(--gold);
-    }
-
-    .countdown-track {
+    /* =========================================================
+       HALAMAN 2: TAMAN BUNGA & BUKET 3D INTERAKTIF
+       ========================================================= */
+    .garden-page {
+      padding: 0;
+      overflow: hidden;
+      height: 100dvh;
+      min-height: 100dvh;
       width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(253, 245, 236, 0.16);
+      position: relative;
+      background: #2C2126;
+      touch-action: none;
+    }
+
+    body.in-garden .ambient-glow {
+      opacity: 0;
+    }
+
+    #gardenCanvas,
+    #bouquetCanvas,
+    #petalsOverlayCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #gardenCanvas {
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Aura cahaya lembut di belakang buket agar buket menonjol di tengah taman */
+    .bouquet-halo {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: min(92vw, 680px);
+      height: min(92vw, 680px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle,
+          rgba(255, 240, 214, 0.34) 0%,
+          rgba(246, 206, 178, 0.16) 42%,
+          rgba(120, 74, 82, 0.04) 68%,
+          transparent 76%);
+      pointer-events: none;
+      z-index: 5;
+      filter: blur(8px);
+    }
+
+    #bouquetCanvas {
+      z-index: 20;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #bouquetCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    #petalsOverlayCanvas {
+      z-index: 42;
+      pointer-events: none;
+    }
+
+    /* Lapisan 4 Kartu Tangkai Bunga (tanpa z-index agar tiap kartu bisa masuk ke belakang buket 3D) */
+    .stem-cards-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       overflow: hidden;
     }
 
-    .countdown-bar {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold) 0%, #FFE5A3 100%);
-    }
-
-    /* Halaman 2 (Kerangka Konten Selanjutnya) */
-    .next-card {
-      width: min(92vw, 540px);
-      padding: clamp(1.75rem, 5vw, 2.75rem);
-      border-radius: 28px;
-      background: rgba(253, 245, 236, 0.1);
-      border: 1px solid var(--earth-card-border);
-      backdrop-filter: blur(12px);
+    .stem-card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: clamp(0.42rem, 1.15vw, 0.64rem) clamp(0.72rem, 1.85vw, 1.08rem);
+      max-width: min(42vw, 205px);
+      border: 1px solid rgba(212, 168, 98, 0.76);
+      border-radius: 12px;
+      background: linear-gradient(155deg, rgba(255, 253, 248, 0.97) 0%, rgba(248, 237, 221, 0.95) 100%);
+      color: #4A2E22;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(0.68rem, 1.7vw, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.015em;
+      line-height: 1.26;
       text-align: center;
-      box-shadow: 0 22px 48px rgba(38, 22, 12, 0.38);
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: none;
+      box-shadow:
+        0 10px 24px rgba(34, 18, 20, 0.28),
+        0 2px 6px rgba(34, 18, 20, 0.18),
+        inset 0 0 0 3px rgba(255, 253, 248, 0.88),
+        inset 0 0 0 4px rgba(212, 168, 98, 0.34);
+      transform-origin: 50% 100%;
+      will-change: transform, opacity;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease, filter 0.25s ease;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .next-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 1.1rem;
-      border-radius: 20px;
-      background: rgba(242, 201, 125, 0.16);
-      border: 1px solid rgba(242, 201, 125, 0.35);
+    /* Pin / klip emas kecil di pangkal kartu tempat menempel ke tangkai 3D */
+    .stem-card::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 10px;
+      height: 10px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFF4CF 0%, #E8BC68 55%, #B58132 100%);
+      border: 1.5px solid #FFF9EE;
+      box-shadow: 0 2px 6px rgba(45, 25, 12, 0.35);
+      pointer-events: none;
+    }
+
+    /* Garis aksen emas tipis di bagian atas kartu */
+    .stem-card::before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      margin: 0 auto 0.3rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #D4A156, transparent);
+      opacity: 0.85;
+    }
+
+    .stem-card:hover {
+      border-color: rgba(232, 184, 102, 0.98);
+      box-shadow:
+        0 14px 32px rgba(34, 18, 20, 0.36),
+        0 0 22px rgba(247, 212, 138, 0.52),
+        inset 0 0 0 3px rgba(255, 253, 248, 0.94),
+        inset 0 0 0 4px rgba(212, 168, 98, 0.5);
+    }
+
+    .stem-card.behind-bouquet {
+      filter: brightness(0.86) saturate(0.88);
+    }
+
+    .stem-card.occluded {
+      pointer-events: none;
+    }
+
+    /* Modal bersih untuk detail kartu (siap diisi konten masing-masing nanti) */
+    .card-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold);
+      padding: clamp(1rem, 4vw, 2rem);
+      background: rgba(30, 17, 22, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
     }
 
-    .next-card h2 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.45rem, 4.2vw, 2.1rem);
-      color: var(--gold);
-      margin-bottom: 0.65rem;
+    .card-modal.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .next-card p {
-      font-size: clamp(0.92rem, 2.5vw, 1.04rem);
-      color: var(--cream-soft);
-      line-height: 1.65;
-      margin-bottom: 1.5rem;
+    .card-modal-sheet {
+      position: relative;
+      width: min(92vw, 520px);
+      min-height: 220px;
+      padding: clamp(1.8rem, 5vw, 2.8rem) clamp(1.5rem, 4.5vw, 2.4rem);
+      border-radius: 24px;
+      background: linear-gradient(160deg, #FFFDF9 0%, #F7EBDC 100%);
+      color: #4A2E22;
+      border: 1px solid rgba(212, 168, 98, 0.65);
+      box-shadow:
+        0 28px 64px rgba(22, 10, 14, 0.48),
+        inset 0 0 0 8px rgba(255, 253, 249, 0.72),
+        inset 0 0 0 9px rgba(212, 168, 98, 0.28);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(18px) scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .outline-btn {
-      padding: 0.8rem 1.5rem;
-      border-radius: 999px;
-      border: 1px solid rgba(242, 201, 125, 0.55);
-      background: rgba(242, 201, 125, 0.12);
-      color: var(--cream);
-      font-size: 0.94rem;
-      font-weight: 600;
+    .card-modal.open .card-modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .card-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(168, 125, 76, 0.32);
+      background: rgba(255, 252, 246, 0.85);
+      color: #6B4736;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .outline-btn:hover {
-      background: rgba(242, 201, 125, 0.24);
-      transform: translateY(-1px);
+    .card-modal-close:hover {
+      background: #F2DFC8;
+      transform: scale(1.06);
+    }
+
+    .card-modal-ornament {
+      width: 44px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #D4A156, transparent);
+      margin-bottom: 1rem;
+    }
+
+    .card-modal-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 4vw, 1.85rem);
+      font-weight: 700;
+      color: #4A2E22;
+      line-height: 1.3;
     }
 
     /* Penyesuaian layar kecil / landscape */
@@ -599,6 +769,7 @@
       .cake-stage {
         width: min(74vw, 340px);
       }
+
       .hero-header {
         margin-bottom: 0.35rem;
       }
@@ -609,10 +780,12 @@
         width: 8px;
         height: 16px;
       }
+
       .flame-inner {
         width: 3.5px;
         height: 8px;
       }
+
       .flame-wrap {
         width: 10px;
         height: 18px;
@@ -620,6 +793,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
   <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
@@ -627,14 +801,15 @@
   <!-- HALAMAN 1: KUE, 23 LILIN & SELEBRASI -->
   <main id="pageOne" class="page">
     <header class="hero-header">
-      <div class="badge">23 Tahun · Hari Istimewamu</div>
+      <div class="badge">23 Tahun · Hari Istimewa kamuuu cintaaaaaa</div>
       <h1 class="hero-title">Buat Permohonannya ya, Sayaaaangggg 🤍✨</h1>
     </header>
 
     <section class="celebration-banner" aria-live="polite">
       <div class="badge">Selamat Ulang Tahun ke-23</div>
-      <h1>Annisa Nur Azizah</h1>
-      <p>Semoga setiap langkah di usia ke-23 ini dipenuhi kebahagiaan, kesehatan, dan semua hal baik yang kamu semogakan.</p>
+      <h1>My Sweetheart - Annisa Nur Azizah</h1>
+      <p>Semoga setiap langkah di usia ke-23 ini dipenuhi kebahagiaan, kesehatan, dan semua hal baik yang kamu
+        semogakan Sayaaaangggg.</p>
     </section>
 
     <div class="cake-stage" role="img" aria-label="Kue ulang tahun dengan 23 lilin menyala untuk Annisa Nur Azizah">
@@ -645,72 +820,82 @@
       <svg class="cake-svg" viewBox="0 0 440 340" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="plateGrad" x1="220" y1="286" x2="220" y2="332" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FAF2E8"/>
-            <stop offset="100%" stop-color="#D4BEA6"/>
+            <stop offset="0%" stop-color="#FAF2E8" />
+            <stop offset="100%" stop-color="#D4BEA6" />
           </linearGradient>
           <linearGradient id="bottomTier" x1="75" y1="215" x2="365" y2="295" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#F8EFE2"/>
-            <stop offset="55%" stop-color="#EFE0CC"/>
-            <stop offset="100%" stop-color="#DEC6A9"/>
+            <stop offset="0%" stop-color="#F8EFE2" />
+            <stop offset="55%" stop-color="#EFE0CC" />
+            <stop offset="100%" stop-color="#DEC6A9" />
           </linearGradient>
           <linearGradient id="topTier" x1="108" y1="145" x2="332" y2="225" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#FBF3E8"/>
-            <stop offset="60%" stop-color="#F1E2CE"/>
-            <stop offset="100%" stop-color="#DFC8AD"/>
+            <stop offset="0%" stop-color="#FBF3E8" />
+            <stop offset="60%" stop-color="#F1E2CE" />
+            <stop offset="100%" stop-color="#DFC8AD" />
           </linearGradient>
           <linearGradient id="chocoDrip" x1="220" y1="138" x2="220" y2="210" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#A87049"/>
-            <stop offset="100%" stop-color="#7B4D31"/>
+            <stop offset="0%" stop-color="#A87049" />
+            <stop offset="100%" stop-color="#7B4D31" />
           </linearGradient>
           <linearGradient id="goldBand" x1="80" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#D9A14A"/>
-            <stop offset="50%" stop-color="#F5D38E"/>
-            <stop offset="100%" stop-color="#C98E3A"/>
+            <stop offset="0%" stop-color="#D9A14A" />
+            <stop offset="50%" stop-color="#F5D38E" />
+            <stop offset="100%" stop-color="#C98E3A" />
           </linearGradient>
         </defs>
 
         <!-- Bayangan Piring -->
-        <ellipse cx="220" cy="316" rx="178" ry="18" fill="#3B2518" fill-opacity="0.35"/>
+        <ellipse cx="220" cy="316" rx="178" ry="18" fill="#3B2518" fill-opacity="0.35" />
 
         <!-- Kaki Cake Stand -->
-        <path d="M188 296H252L264 316H176L188 296Z" fill="#D5BFA7"/>
-        <ellipse cx="220" cy="316" rx="46" ry="8" fill="#E9D8C4"/>
+        <path d="M188 296H252L264 316H176L188 296Z" fill="#D5BFA7" />
+        <ellipse cx="220" cy="316" rx="46" ry="8" fill="#E9D8C4" />
 
         <!-- Piring Atas -->
-        <ellipse cx="220" cy="292" rx="168" ry="22" fill="url(#plateGrad)"/>
-        <ellipse cx="220" cy="288" rx="156" ry="17" fill="#FDF7EF"/>
+        <ellipse cx="220" cy="292" rx="168" ry="22" fill="url(#plateGrad)" />
+        <ellipse cx="220" cy="288" rx="156" ry="17" fill="#FDF7EF" />
 
         <!-- Tier Bawah -->
-        <path d="M84 212C84 212 84 274 84 276C84 291 145 302 220 302C295 302 356 291 356 276C356 274 356 212 356 212H84Z" fill="url(#bottomTier)"/>
+        <path
+          d="M84 212C84 212 84 274 84 276C84 291 145 302 220 302C295 302 356 291 356 276C356 274 356 212 356 212H84Z"
+          fill="url(#bottomTier)" />
         <!-- Pita Emas Tier Bawah -->
-        <path d="M84 263C84 278 145 289 220 289C295 289 356 278 356 263V272C356 287 295 298 220 298C145 298 84 287 84 272V263Z" fill="url(#goldBand)"/>
+        <path
+          d="M84 263C84 278 145 289 220 289C295 289 356 278 356 263V272C356 287 295 298 220 298C145 298 84 287 84 272V263Z"
+          fill="url(#goldBand)" />
         <!-- Permukaan Atas Tier Bawah -->
-        <ellipse cx="220" cy="212" rx="136" ry="20" fill="#EBD7BE"/>
+        <ellipse cx="220" cy="212" rx="136" ry="20" fill="#EBD7BE" />
 
         <!-- Lelehan Karamel Tier Bawah -->
-        <path d="M84 214C94 228 106 238 114 238C124 238 126 222 136 222C146 222 148 248 160 248C172 248 174 226 186 226C198 226 202 244 214 244C226 244 232 224 244 224C256 224 260 249 273 249C286 249 288 226 300 226C312 226 316 240 328 240C338 240 348 228 356 214C344 224 288 232 220 232C152 232 96 224 84 214Z" fill="url(#chocoDrip)"/>
+        <path
+          d="M84 214C94 228 106 238 114 238C124 238 126 222 136 222C146 222 148 248 160 248C172 248 174 226 186 226C198 226 202 244 214 244C226 244 232 224 244 224C256 224 260 249 273 249C286 249 288 226 300 226C312 226 316 240 328 240C338 240 348 228 356 214C344 224 288 232 220 232C152 232 96 224 84 214Z"
+          fill="url(#chocoDrip)" />
 
         <!-- Tier Atas -->
-        <path d="M108 144C108 144 108 206 108 208C108 221 158 231 220 231C282 231 332 221 332 208C332 206 332 144 332 144H108Z" fill="url(#topTier)"/>
+        <path
+          d="M108 144C108 144 108 206 108 208C108 221 158 231 220 231C282 231 332 221 332 208C332 206 332 144 332 144H108Z"
+          fill="url(#topTier)" />
         <!-- Permukaan Atas Tier Atas (Tempat 23 Lilin Berdiri) -->
-        <ellipse cx="220" cy="144" rx="112" ry="22" fill="#FFF8EF"/>
-        <ellipse cx="220" cy="144" rx="106" ry="18" fill="#F2DEC5"/>
+        <ellipse cx="220" cy="144" rx="112" ry="22" fill="#FFF8EF" />
+        <ellipse cx="220" cy="144" rx="106" ry="18" fill="#F2DEC5" />
 
         <!-- Lelehan Cokelat Karamel Tier Atas -->
-        <path d="M108 145C118 158 124 176 134 176C144 176 146 158 156 158C166 158 168 186 180 186C192 186 196 162 208 162C220 162 224 182 236 182C248 182 252 161 264 161C276 161 280 184 292 184C304 184 308 162 318 162C324 162 328 154 332 145C322 157 276 165 220 165C164 165 118 157 108 145Z" fill="url(#chocoDrip)"/>
+        <path
+          d="M108 145C118 158 124 176 134 176C144 176 146 158 156 158C166 158 168 186 180 186C192 186 196 162 208 162C220 162 224 182 236 182C248 182 252 161 264 161C276 161 280 184 292 184C304 184 308 162 318 162C324 162 328 154 332 145C322 157 276 165 220 165C164 165 118 157 108 145Z"
+          fill="url(#chocoDrip)" />
 
         <!-- Aksen Mutiara Krim di Keliling Kue -->
         <g fill="#FDF6EC" fill-opacity="0.95">
-          <circle cx="118" cy="216" r="5"/>
-          <circle cx="138" cy="222" r="5"/>
-          <circle cx="160" cy="226" r="5"/>
-          <circle cx="184" cy="229" r="5"/>
-          <circle cx="208" cy="230" r="5"/>
-          <circle cx="232" cy="230" r="5"/>
-          <circle cx="256" cy="229" r="5"/>
-          <circle cx="280" cy="226" r="5"/>
-          <circle cx="302" cy="222" r="5"/>
-          <circle cx="322" cy="216" r="5"/>
+          <circle cx="118" cy="216" r="5" />
+          <circle cx="138" cy="222" r="5" />
+          <circle cx="160" cy="226" r="5" />
+          <circle cx="184" cy="229" r="5" />
+          <circle cx="208" cy="230" r="5" />
+          <circle cx="232" cy="230" r="5" />
+          <circle cx="256" cy="229" r="5" />
+          <circle cx="280" cy="226" r="5" />
+          <circle cx="302" cy="222" r="5" />
+          <circle cx="322" cy="216" r="5" />
         </g>
       </svg>
     </div>
@@ -732,36 +917,33 @@
         <span>Izinkan Mikrofon</span>
       </button>
     </div>
-
-    <!-- Indikator 5 Detik Menuju Halaman Selanjutnya -->
-    <div class="countdown-box" id="countdownBox" aria-live="polite">
-      <div class="countdown-label">
-        Menuju halaman selanjutnya dalam <strong id="countdownSeconds">5</strong> detik...
-      </div>
-      <div class="countdown-track">
-        <div class="countdown-bar" id="countdownBar"></div>
-      </div>
-    </div>
   </main>
 
-  <!-- HALAMAN 2: TEMPAT KONTEN SELANJUTNYA -->
-  <section id="pageTwo" class="page hidden" aria-label="Halaman selanjutnya">
-    <div class="next-card">
-      <div class="next-icon" aria-hidden="true">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 12v10H4V12"/>
-          <path d="M2 7h20v5H2z"/>
-          <path d="M12 22V7"/>
-          <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-          <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-        </svg>
+  <!-- HALAMAN 2: TAMAN BUNGA & BUKET 3D INTERAKTIF -->
+  <section id="pageTwo" class="page garden-page hidden" aria-label="Taman bunga dan buket bunga">
+    <canvas id="gardenCanvas" aria-hidden="true"></canvas>
+    <div class="bouquet-halo" aria-hidden="true"></div>
+    <canvas id="bouquetCanvas" aria-label="Buket bunga 3D yang dapat diputar ke kanan dan kiri"></canvas>
+    <div class="stem-cards-layer" id="stemCardsLayer">
+      <button type="button" class="stem-card" data-card="letter">A Letter for You</button>
+      <button type="button" class="stem-card" data-card="memories">Our Little Memories</button>
+      <button type="button" class="stem-card" data-card="reasons">Little Things I Love About You</button>
+      <button type="button" class="stem-card" data-card="chapter">Our Next Chapter</button>
+    </div>
+    <canvas id="petalsOverlayCanvas" aria-hidden="true"></canvas>
+
+    <!-- Frame detail kartu saat di-klik (detail isi akan dilengkapi pada tahap berikutnya) -->
+    <div class="card-modal" id="cardModal" role="dialog" aria-modal="true" aria-labelledby="cardModalTitle" aria-hidden="true">
+      <div class="card-modal-sheet">
+        <button type="button" class="card-modal-close" id="cardModalClose" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="card-modal-ornament" aria-hidden="true"></div>
+        <h2 class="card-modal-title" id="cardModalTitle"></h2>
       </div>
-      <h2>Halaman Selanjutnya</h2>
-      <p>
-        Selamat datang di bagian berikutnya untuk <strong>Annisa Nur Azizah</strong>.
-        Area ini sudah siap diisi ucapan panjang, galeri kenangan, atau kejutan spesial lainnya nanti.
-      </p>
-      <button type="button" class="outline-btn" id="replayBtn">Ulangi Tiup Lilin</button>
     </div>
   </section>
 
@@ -776,11 +958,8 @@
       const micDot = document.getElementById("micDot");
       const micPromptText = document.getElementById("micPromptText");
       const blowMeterFill = document.getElementById("blowMeterFill");
-      const countdownSeconds = document.getElementById("countdownSeconds");
-      const countdownBar = document.getElementById("countdownBar");
       const pageOne = document.getElementById("pageOne");
       const pageTwo = document.getElementById("pageTwo");
-      const replayBtn = document.getElementById("replayBtn");
       const canvas = document.getElementById("celebrationCanvas");
       const ctx = canvas.getContext("2d");
 
@@ -798,7 +977,6 @@
 
       // Celebration & Timer state
       let fireworkRafId = null;
-      let countdownIntervalId = null;
       let transitionTimeoutId = null;
       let rockets = [];
       let particles = [];
@@ -856,9 +1034,9 @@
 
         el.innerHTML =
           '<div class="flame-wrap">' +
-            '<div class="flame-glow"></div>' +
-            '<div class="flame-outer"></div>' +
-            '<div class="flame-inner"></div>' +
+          '<div class="flame-glow"></div>' +
+          '<div class="flame-outer"></div>' +
+          '<div class="flame-inner"></div>' +
           '</div>' +
           '<div class="smoke-puff s1"></div>' +
           '<div class="smoke-puff s2"></div>' +
@@ -894,7 +1072,7 @@
                 micDot.classList.remove("waiting");
                 micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
               }
-            }).catch(function () {});
+            }).catch(function () { });
           }
           window.removeEventListener("pointerdown", unlockAudio);
           window.removeEventListener("touchstart", unlockAudio);
@@ -943,9 +1121,9 @@
           try {
             audioCtx = audioCtx || new AudioContextClass();
             if (audioCtx.state === "suspended") {
-              audioCtx.resume().catch(function () {});
+              audioCtx.resume().catch(function () { });
             }
-          } catch (e) {}
+          } catch (e) { }
         }
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1132,39 +1310,30 @@
       }
 
       function startFiveSecondTransition() {
-        let remaining = 5;
-        countdownSeconds.textContent = String(remaining);
-
-        // Reset & jalankan animasi progress bar 5 detik
-        countdownBar.style.transition = "none";
-        countdownBar.style.width = "0%";
-        void countdownBar.offsetWidth;
-        countdownBar.style.transition = "width " + TRANSITION_DELAY_MS + "ms linear";
-        countdownBar.style.width = "100%";
-
-        if (countdownIntervalId) clearInterval(countdownIntervalId);
-        countdownIntervalId = setInterval(function () {
-          remaining = Math.max(0, remaining - 1);
-          countdownSeconds.textContent = String(remaining);
-          if (remaining <= 0) {
-            clearInterval(countdownIntervalId);
-            countdownIntervalId = null;
-          }
-        }, 1000);
-
         if (transitionTimeoutId) clearTimeout(transitionTimeoutId);
         transitionTimeoutId = setTimeout(function () {
           goToNextPage();
         }, TRANSITION_DELAY_MS);
       }
 
-      function goToNextPage() {
+      function goToNextPage(immediate) {
+        if (immediate) {
+          stopMicrophone();
+          pageOne.classList.add("hidden");
+          pageOne.classList.remove("fade-out");
+          document.body.classList.add("in-garden");
+          pageTwo.classList.remove("hidden");
+          initGardenExperience();
+          return;
+        }
         pageOne.classList.add("fade-out");
         setTimeout(function () {
           pageOne.classList.add("hidden");
           pageOne.classList.remove("fade-out");
+          document.body.classList.add("in-garden");
           pageTwo.classList.remove("hidden");
           pageTwo.classList.add("fade-in");
+          initGardenExperience();
         }, 820);
       }
 
@@ -1378,43 +1547,2138 @@
       }
 
       /* =========================================================
-         7. RESET / ULANGI PENGALAMAN TIUP LILIN
+         7. HALAMAN 2: TAMAN BUNGA & BUKET 3D INTERAKTIF (WEBGL)
          ========================================================= */
-      function resetExperience() {
-        stopMicrophone();
-        if (fireworkRafId) {
-          cancelAnimationFrame(fireworkRafId);
-          fireworkRafId = null;
+      const gardenCanvas = document.getElementById("gardenCanvas");
+      const gardenCtx = gardenCanvas.getContext("2d");
+      const bouquetCanvas = document.getElementById("bouquetCanvas");
+      const petalsOverlayCanvas = document.getElementById("petalsOverlayCanvas");
+      const petalsCtx = petalsOverlayCanvas.getContext("2d");
+      const cardModal = document.getElementById("cardModal");
+      const cardModalTitle = document.getElementById("cardModalTitle");
+      const cardModalClose = document.getElementById("cardModalClose");
+      const stemCardEls = Array.prototype.slice.call(document.querySelectorAll(".stem-card"));
+
+      let gardenInitialized = false;
+      let gardenRafId = null;
+      let gardenWidth = 0;
+      let gardenHeight = 0;
+      let gardenStartTime = 0;
+
+      // State rotasi buket horizontal yang halus dengan inersia
+      const bouquetState = {
+        rotY: 0,
+        rotX: 0.23,
+        velY: 0,
+        targetRotX: 0.23,
+        isDragging: false,
+        pointerId: null,
+        lastX: 0,
+        lastY: 0,
+        dragDistance: 0,
+        lastInteractionTime: 0,
+        modalOpen: false
+      };
+
+      // Definisi 4 kartu tangkai bunga di 360 derajat mengelilingi buket (angle 0 = depan/+Z)
+      const STEM_CARDS = [
+        {
+          key: "letter",
+          label: "A Letter for You",
+          angle: -0.72, // depan-kiri (~-41 deg)
+          radius: 0.90,
+          tipY: 1.44,
+          tiltDeg: -5
+        },
+        {
+          key: "memories",
+          label: "Our Little Memories",
+          angle: 0.76, // depan-kanan (~+44 deg)
+          radius: 0.90,
+          tipY: 1.32,
+          tiltDeg: 5
+        },
+        {
+          key: "reasons",
+          label: "Little Things I Love About You",
+          angle: 2.38, // belakang-kanan (~+136 deg)
+          radius: 0.90,
+          tipY: 1.44,
+          tiltDeg: 4
+        },
+        {
+          key: "chapter",
+          label: "Our Next Chapter",
+          angle: -2.38, // belakang-kiri (~-136 deg)
+          radius: 0.90,
+          tipY: 1.32,
+          tiltDeg: -4
         }
-        if (countdownIntervalId) {
-          clearInterval(countdownIntervalId);
-          countdownIntervalId = null;
+      ];
+
+      // Generator angka acak deterministik agar komposisi taman & buket selalu harmonis
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* ---------------------------------------------------------
+         7A. SPRITE BOTANIS & TAMAN BUNGA BERLAPIS (2D CANVAS)
+         --------------------------------------------------------- */
+      const gardenSprites = {};
+      let farWildflowers = [];
+      let midFlowers = [];
+      let foreFlowers = [];
+      let topVines = [];
+      let bokehOrbs = [];
+      let driftingPetals = [];
+      let fireflyMotes = [];
+
+      function buildFlowerSprites() {
+        function makeCanvas(size) {
+          const c = document.createElement("canvas");
+          c.width = size;
+          c.height = size;
+          return c;
         }
-        if (transitionTimeoutId) {
-          clearTimeout(transitionTimeoutId);
-          transitionTimeoutId = null;
+
+        // 1. Painterly Garden Rose / Peony Rosette
+        function makeRoseSprite(coreCol, midCol, outerCol, size) {
+          const c = makeCanvas(size);
+          const g = c.getContext("2d");
+          const cx = size / 2;
+          const cy = size / 2;
+          const R = size * 0.42;
+
+          // Soft ambient bloom aura
+          const aura = g.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 1.12);
+          aura.addColorStop(0, midCol);
+          aura.addColorStop(1, "rgba(255,255,255,0)");
+          g.globalAlpha = 0.28;
+          g.fillStyle = aura;
+          g.beginPath();
+          g.arc(cx, cy, R * 1.12, 0, Math.PI * 2);
+          g.fill();
+          g.globalAlpha = 1;
+
+          const layers = [
+            { count: 8, rad: R * 0.66, pw: R * 0.44, ph: R * 0.36, col1: midCol, col2: outerCol, rot: 0 },
+            { count: 7, rad: R * 0.46, pw: R * 0.36, ph: R * 0.29, col1: coreCol, col2: outerCol, rot: 0.42 },
+            { count: 6, rad: R * 0.28, pw: R * 0.26, ph: R * 0.21, col1: coreCol, col2: midCol, rot: 0.9 },
+            { count: 5, rad: R * 0.13, pw: R * 0.16, ph: R * 0.13, col1: coreCol, col2: midCol, rot: 1.5 }
+          ];
+
+          layers.forEach(function (L) {
+            for (let i = 0; i < L.count; i++) {
+              const a = (i / L.count) * Math.PI * 2 + L.rot;
+              g.save();
+              g.translate(cx + Math.cos(a) * L.rad, cy + Math.sin(a) * L.rad);
+              g.rotate(a + Math.PI / 2);
+              const grad = g.createRadialGradient(0, L.ph * 0.25, 1, 0, -L.ph * 0.15, L.pw * 1.15);
+              grad.addColorStop(0, L.col1);
+              grad.addColorStop(0.62, L.col2);
+              grad.addColorStop(1, "rgba(255, 250, 244, 0.92)");
+              g.fillStyle = grad;
+              g.beginPath();
+              g.ellipse(0, 0, L.pw, L.ph, 0, 0, Math.PI * 2);
+              g.fill();
+              g.restore();
+            }
+          });
+
+          // Glowing warm stamen heart
+          const heart = g.createRadialGradient(cx, cy, 0, cx, cy, R * 0.18);
+          heart.addColorStop(0, "#FFF1C1");
+          heart.addColorStop(0.55, coreCol);
+          heart.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = heart;
+          g.beginPath();
+          g.arc(cx, cy, R * 0.18, 0, Math.PI * 2);
+          g.fill();
+          return c;
         }
 
-        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-        rockets = [];
-        particles = [];
-        confetti = [];
+        // 2. Painterly Cosmos / Daisy Blossom
+        function makeCosmosSprite(petalInner, petalOuter, centerCol, petals, size) {
+          const c = makeCanvas(size);
+          const g = c.getContext("2d");
+          const cx = size / 2;
+          const cy = size / 2;
+          const R = size * 0.44;
 
-        candlesBlown = false;
-        blowProgress = 0;
+          for (let i = 0; i < petals; i++) {
+            const a = (i / petals) * Math.PI * 2;
+            g.save();
+            g.translate(cx, cy);
+            g.rotate(a);
+            const grad = g.createLinearGradient(0, 0, 0, -R);
+            grad.addColorStop(0, petalInner);
+            grad.addColorStop(0.65, petalOuter);
+            grad.addColorStop(1, "rgba(255, 252, 248, 0.96)");
+            g.fillStyle = grad;
+            g.beginPath();
+            g.moveTo(0, -R * 0.12);
+            g.bezierCurveTo(-R * 0.26, -R * 0.42, -R * 0.22, -R * 0.96, 0, -R);
+            g.bezierCurveTo(R * 0.22, -R * 0.96, R * 0.26, -R * 0.42, 0, -R * 0.12);
+            g.fill();
+            g.restore();
+          }
 
-        document.body.classList.remove("celebrating");
-        updateFlameReaction(0);
-        buildCandles();
+          const cg = g.createRadialGradient(cx - 2, cy - 2, 1, cx, cy, R * 0.24);
+          cg.addColorStop(0, "#FFF4BA");
+          cg.addColorStop(0.55, centerCol);
+          cg.addColorStop(1, "#9B6224");
+          g.fillStyle = cg;
+          g.beginPath();
+          g.arc(cx, cy, R * 0.22, 0, Math.PI * 2);
+          g.fill();
+          return c;
+        }
 
-        retryMicBtn.classList.add("hidden");
+        // 3. Painterly Tulip Chalice (siluet cangkir tulip anggun & runcing alami)
+        function makeTulipSprite(baseCol, midCol, tipCol, size) {
+          const c = makeCanvas(size);
+          const g = c.getContext("2d");
+          const cx = size / 2;
+          const cy = size * 0.72;
+          const w = size * 0.22;
+          const h = size * 0.56;
 
-        pageTwo.classList.add("hidden");
-        pageTwo.classList.remove("fade-in");
-        pageOne.classList.remove("hidden", "fade-out");
-        pageOne.classList.add("fade-in");
+          function drawPetal(ox, tilt, scaleX, scaleY, c1, c2) {
+            g.save();
+            g.translate(cx + ox, cy);
+            g.rotate(tilt);
+            const grad = g.createLinearGradient(0, 2, 0, -h * scaleY);
+            grad.addColorStop(0, c1);
+            grad.addColorStop(0.58, c2);
+            grad.addColorStop(1, tipCol);
+            g.fillStyle = grad;
+            g.beginPath();
+            g.moveTo(0, 2);
+            g.bezierCurveTo(-w * scaleX * 1.05, -h * 0.22, -w * scaleX * 0.72, -h * 0.76 * scaleY, 0, -h * scaleY);
+            g.bezierCurveTo(w * scaleX * 0.72, -h * 0.76 * scaleY, w * scaleX * 1.05, -h * 0.22, 0, 2);
+            g.fill();
+            g.restore();
+          }
 
-        autoInitMicrophone();
+          drawPetal(-w * 0.38, -0.26, 0.82, 0.90, baseCol, midCol);
+          drawPetal(w * 0.38, 0.26, 0.82, 0.90, baseCol, midCol);
+          drawPetal(0, 0, 0.96, 1.04, baseCol, midCol);
+          return c;
+        }
+
+        // 4. Painterly Lavender / Hydrangea Cluster
+        function makeHydrangeaSprite(colA, colB, size) {
+          const c = makeCanvas(size);
+          const g = c.getContext("2d");
+          const cx = size / 2;
+          const cy = size / 2;
+          const R = size * 0.36;
+          const rng = createRng(913);
+
+          for (let i = 0; i < 16; i++) {
+            const a = rng() * Math.PI * 2;
+            const d = Math.sqrt(rng()) * R * 0.88;
+            const fx = cx + Math.cos(a) * d;
+            const fy = cy + Math.sin(a) * d;
+            const fr = size * (0.095 + rng() * 0.045);
+            const col = i % 2 === 0 ? colA : colB;
+            for (let p = 0; p < 4; p++) {
+              const pa = (p / 4) * Math.PI * 2 + a;
+              g.fillStyle = col;
+              g.globalAlpha = 0.88;
+              g.beginPath();
+              g.ellipse(fx + Math.cos(pa) * fr * 0.55, fy + Math.sin(pa) * fr * 0.55, fr * 0.62, fr * 0.44, pa, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.fillStyle = "#FFF7DF";
+            g.globalAlpha = 0.95;
+            g.beginPath();
+            g.arc(fx, fy, fr * 0.2, 0, Math.PI * 2);
+            g.fill();
+          }
+          g.globalAlpha = 1;
+          return c;
+        }
+
+        gardenSprites.roseBlush = makeRoseSprite("#B34763", "#E48AA1", "#FCD6E0", 96);
+        gardenSprites.roseCrimson = makeRoseSprite("#8D2E42", "#C9586F", "#F2A5B5", 96);
+        gardenSprites.rosePeach = makeRoseSprite("#C96146", "#EE9B7D", "#FDE0CE", 96);
+        gardenSprites.roseCream = makeRoseSprite("#CFA06E", "#F1D9BC", "#FFF9F0", 96);
+        gardenSprites.cosmosPink = makeCosmosSprite("#D97A95", "#F7C4D4", "#F2BD58", 8, 86);
+        gardenSprites.cosmosWhite = makeCosmosSprite("#EED9C4", "#FFF8F0", "#F3BE4F", 10, 82);
+        gardenSprites.cosmosPeach = makeCosmosSprite("#DF8B6F", "#FBD0BE", "#F4C45A", 8, 84);
+        gardenSprites.tulipBlush = makeTulipSprite("#BA4F6A", "#EA8FA5", "#FFE3EA", 88);
+        gardenSprites.tulipCream = makeTulipSprite("#D49F6E", "#F4D9BA", "#FFFDF7", 88);
+        gardenSprites.tulipCoral = makeTulipSprite("#C95C47", "#F29B7E", "#FFE3D1", 88);
+        gardenSprites.hydrangeaLilac = makeHydrangeaSprite("#C8AAD6", "#E5D3EE", 96);
+        gardenSprites.hydrangeaPink = makeHydrangeaSprite("#E8A4BA", "#FAD2DF", 96);
+      }
+
+      let grassBlades = [];
+
+      function populateGarden(w, h) {
+        const rng = createRng(23052026);
+        const isMobile = w < 640;
+
+        const midKeys = [
+          "roseBlush", "rosePeach", "roseCream", "roseCrimson",
+          "cosmosPink", "cosmosWhite", "cosmosPeach",
+          "tulipBlush", "tulipCream", "tulipCoral",
+          "hydrangeaLilac", "hydrangeaPink"
+        ];
+        const foreKeys = [
+          "roseBlush", "roseCrimson", "rosePeach", "roseCream",
+          "cosmosPink", "cosmosWhite", "tulipBlush", "tulipCoral", "hydrangeaPink"
+        ];
+
+        // 1. Far impressionist wildflower carpet across rolling hills
+        farWildflowers = [];
+        const farColors = ["#FBE4EC", "#F6B9C9", "#FDE7C8", "#E6C7EE", "#F9C5AD", "#FFF8EE", "#E390A8"];
+        const farCount = isMobile ? 240 : 420;
+        for (let i = 0; i < farCount; i++) {
+          const nx = rng() * 1.24 - 0.12;
+          const depth = rng(); // 0 far, 1 closer
+          farWildflowers.push({
+            nx: nx,
+            depth: depth,
+            r: (1.7 + depth * 3.4) * (isMobile ? 0.85 : 1),
+            color: farColors[Math.floor(rng() * farColors.length)],
+            alpha: 0.42 + depth * 0.45,
+            phase: rng() * Math.PI * 2,
+            cluster: rng() > 0.50 ? 3 : 1
+          });
+        }
+
+        // 1b. Rumpun rumput & dedaunan taman lembut agar padang bunga terasa hidup & rimbun
+        grassBlades = [];
+        const grassCount = isMobile ? 160 : 300;
+        const grassColors = ["#365238", "#2B462F", "#426142", "#223A27", "#4D6A49"];
+        for (let i = 0; i < grassCount; i++) {
+          const rowT = rng();
+          grassBlades.push({
+            nx: rng() * 1.24 - 0.12,
+            baseYRatio: 0.55 + rowT * 0.50,
+            h: (24 + rowT * 68 + rng() * 28) * (isMobile ? 0.72 : 1),
+            lean: (rng() - 0.5) * 28,
+            w: 1.4 + rowT * 2.4,
+            color: grassColors[Math.floor(rng() * grassColors.length)],
+            phase: rng() * Math.PI * 2,
+            depth: 0.4 + rowT * 0.9
+          });
+        }
+
+        // 2. Midground lush blooming flower field (rich garden backdrop)
+        midFlowers = [];
+        const midCount = isMobile ? 86 : 162;
+        for (let i = 0; i < midCount; i++) {
+          const nx = (i + 0.15 + rng() * 0.7) / midCount * 1.24 - 0.12;
+          const rowT = rng();
+          const baseYRatio = 0.54 + rowT * 0.48;
+          const stemH = (52 + rowT * 96 + rng() * 54) * (isMobile ? 0.72 : 1);
+          const scale = (0.32 + rowT * 0.44 + rng() * 0.16) * (isMobile ? 0.80 : 1);
+          midFlowers.push({
+            nx: nx,
+            baseYRatio: baseYRatio,
+            stemH: stemH,
+            scale: scale,
+            sprite: midKeys[Math.floor(rng() * midKeys.length)],
+            phase: rng() * Math.PI * 2,
+            swaySpeed: 0.8 + rng() * 0.7,
+            swayAmp: 5 + rowT * 10,
+            curve: (rng() - 0.5) * 28,
+            stemCol: rowT < 0.45 ? "#436044" : "#324E35",
+            hasLeaves: rng() > 0.20,
+            depth: 0.35 + rowT * 0.55
+          });
+        }
+        midFlowers.sort(function (a, b) { return a.baseYRatio - b.baseYRatio; });
+
+        // 3. Foreground lush garden framing (bottom edge & lower-left/right corners)
+        foreFlowers = [];
+        const foreCount = isMobile ? 34 : 60;
+        for (let i = 0; i < foreCount; i++) {
+          const slot = rng();
+          let nx;
+          let heightBoost = 1;
+          if (slot < 0.34) {
+            nx = -0.08 + rng() * 0.32;
+            heightBoost = 1.22;
+          } else if (slot < 0.68) {
+            nx = 0.76 + rng() * 0.32;
+            heightBoost = 1.22;
+          } else {
+            nx = 0.10 + rng() * 0.80;
+            heightBoost = 0.60;
+          }
+          const stemH = (82 + rng() * 112) * heightBoost * (isMobile ? 0.66 : 1);
+          const scale = (0.68 + rng() * 0.56) * (isMobile ? 0.74 : 1);
+          foreFlowers.push({
+            nx: nx,
+            baseYRatio: 1.03 + rng() * 0.05,
+            stemH: stemH,
+            scale: scale,
+            sprite: foreKeys[Math.floor(rng() * foreKeys.length)],
+            phase: rng() * Math.PI * 2,
+            swaySpeed: 0.7 + rng() * 0.55,
+            swayAmp: 9 + rng() * 10,
+            curve: (nx < 0.5 ? 1 : -1) * (10 + rng() * 28),
+            stemCol: "#25402A",
+            depth: 1.05 + rng() * 0.45
+          });
+        }
+
+        // 4. Lengkungan cabang mawar taman (floral archway) di sudut atas kiri & kanan
+        topVines = [];
+        const archSides = [-1, 1];
+        archSides.forEach(function (side) {
+          const branches = isMobile ? 2 : 3;
+          for (let b = 0; b < branches; b++) {
+            const reachX = (isMobile ? 0.34 : 0.28) - b * 0.055;
+            const dropY = (isMobile ? 0.16 : 0.25) + b * 0.055;
+            const blooms = [];
+            const bloomCount = isMobile ? 4 : 6;
+            for (let k = 0; k < bloomCount; k++) {
+              const t = 0.18 + (k / (bloomCount - 1)) * 0.78;
+              blooms.push({
+                t: t,
+                offsetY: (rng() - 0.3) * 16,
+                scale: (0.46 + (1 - t) * 0.32) * (isMobile ? 0.72 : 0.92),
+                sprite: foreKeys[Math.floor(rng() * foreKeys.length)],
+                phase: rng() * Math.PI * 2
+              });
+            }
+            topVines.push({
+              side: side,
+              reachX: reachX,
+              dropY: dropY,
+              phase: rng() * Math.PI * 2,
+              blooms: blooms
+            });
+          }
+        });
+
+        // 5. Golden-hour bokeh orbs
+        bokehOrbs = [];
+        const bokehColors = [
+          "rgba(255, 236, 188, 0.24)",
+          "rgba(255, 206, 218, 0.19)",
+          "rgba(255, 224, 178, 0.22)",
+          "rgba(255, 248, 232, 0.20)"
+        ];
+        const bokehCount = isMobile ? 20 : 34;
+        for (let i = 0; i < bokehCount; i++) {
+          bokehOrbs.push({
+            x: rng() * w,
+            y: rng() * h * 0.78,
+            r: 12 + rng() * (isMobile ? 28 : 48),
+            vx: (rng() - 0.5) * 6,
+            vy: -2 - rng() * 5,
+            color: bokehColors[Math.floor(rng() * bokehColors.length)],
+            phase: rng() * Math.PI * 2
+          });
+        }
+
+        // 6. Floating petals & shimmering pollen motes
+        driftingPetals = [];
+        const petalCols = ["#FAD4DF", "#F7B5C6", "#FCE3CE", "#FFF6EA", "#EE9DB3", "#F5C6A8"];
+        const petalCount = isMobile ? 22 : 36;
+        for (let i = 0; i < petalCount; i++) {
+          driftingPetals.push({
+            x: rng() * w,
+            y: rng() * h,
+            vx: 10 + rng() * 18,
+            vy: 12 + rng() * 18,
+            w: 5.5 + rng() * 6.5,
+            h: 3.5 + rng() * 4,
+            rot: rng() * Math.PI * 2,
+            rotSpeed: (rng() - 0.5) * 1.4,
+            wobblePhase: rng() * Math.PI * 2,
+            color: petalCols[Math.floor(rng() * petalCols.length)],
+            alpha: 0.45 + rng() * 0.42,
+            foreground: i % 3 === 0
+          });
+        }
+
+        fireflyMotes = [];
+        const moteCount = isMobile ? 24 : 42;
+        for (let i = 0; i < moteCount; i++) {
+          fireflyMotes.push({
+            x: rng() * w,
+            y: rng() * h,
+            r: 1.1 + rng() * 2.1,
+            vy: -4 - rng() * 9,
+            vx: (rng() - 0.5) * 6,
+            phase: rng() * Math.PI * 2
+          });
+        }
+      }
+
+      function hillElevation(xNorm, h, layerIdx) {
+        if (layerIdx === 0) {
+          return h * 0.54 - Math.sin(xNorm * 3.1 + 0.4) * h * 0.045 - Math.cos(xNorm * 6.2) * h * 0.018;
+        }
+        return h * 0.64 - Math.sin(xNorm * 2.5 + 2.1) * h * 0.055 - Math.cos(xNorm * 5.0 + 0.8) * h * 0.022;
+      }
+
+      function drawGardenScene(timeSec, dtSec) {
+        const w = gardenWidth;
+        const h = gardenHeight;
+        if (!w || !h) return;
+
+        // Parallax horizontal halus mengikuti putaran buket
+        const parallaxBase = Math.sin(bouquetState.rotY) * 24 + Math.cos(bouquetState.rotY * 0.5) * 10;
+
+        // 1. Langit golden-hour hangat & romantis
+        const skyGrad = gardenCtx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0.00, "#3F2733");
+        skyGrad.addColorStop(0.24, "#6D4550");
+        skyGrad.addColorStop(0.46, "#B57369");
+        skyGrad.addColorStop(0.60, "#E7B48D");
+        skyGrad.addColorStop(0.75, "#4E6347");
+        skyGrad.addColorStop(1.00, "#233628");
+        gardenCtx.fillStyle = skyGrad;
+        gardenCtx.fillRect(0, 0, w, h);
+
+        // 2. Pendaran matahari hangat di cakrawala belakang buket
+        const sunX = w * 0.52 - parallaxBase * 0.2;
+        const sunY = h * 0.46;
+        const sunGrad = gardenCtx.createRadialGradient(sunX, sunY, 10, sunX, sunY, Math.max(w, h) * 0.58);
+        sunGrad.addColorStop(0.0, "rgba(255, 241, 206, 0.55)");
+        sunGrad.addColorStop(0.28, "rgba(250, 205, 165, 0.28)");
+        sunGrad.addColorStop(0.62, "rgba(210, 134, 126, 0.08)");
+        sunGrad.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+        gardenCtx.fillStyle = sunGrad;
+        gardenCtx.fillRect(0, 0, w, h);
+
+        // 3. Berkas cahaya matahari lembut (sunbeams)
+        gardenCtx.save();
+        gardenCtx.globalCompositeOperation = "screen";
+        for (let b = 0; b < 4; b++) {
+          const bx = w * (0.18 + b * 0.22) + Math.sin(timeSec * 0.25 + b) * 18 - parallaxBase * 0.25;
+          const beamGrad = gardenCtx.createLinearGradient(bx, 0, bx - w * 0.14, h * 0.82);
+          beamGrad.addColorStop(0, "rgba(255, 236, 198, 0.09)");
+          beamGrad.addColorStop(0.55, "rgba(255, 224, 178, 0.045)");
+          beamGrad.addColorStop(1, "rgba(255, 224, 178, 0)");
+          gardenCtx.fillStyle = beamGrad;
+          gardenCtx.beginPath();
+          gardenCtx.moveTo(bx - 30, 0);
+          gardenCtx.lineTo(bx + 70, 0);
+          gardenCtx.lineTo(bx - w * 0.08, h * 0.85);
+          gardenCtx.lineTo(bx - w * 0.24, h * 0.85);
+          gardenCtx.closePath();
+          gardenCtx.fill();
+        }
+        gardenCtx.restore();
+
+        // 4. Bokeh cahaya hangat lembut di langit taman
+        for (let i = 0; i < bokehOrbs.length; i++) {
+          const o = bokehOrbs[i];
+          o.x += o.vx * dtSec;
+          o.y += o.vy * dtSec;
+          if (o.y < -o.r * 2) {
+            o.y = h * 0.78 + o.r;
+            o.x = Math.random() * w;
+          }
+          if (o.x < -o.r * 2) o.x = w + o.r;
+          if (o.x > w + o.r * 2) o.x = -o.r;
+
+          const pulse = 0.75 + 0.25 * Math.sin(timeSec * 1.1 + o.phase);
+          const ox = o.x - parallaxBase * 0.22;
+          const bg = gardenCtx.createRadialGradient(ox, o.y, 0, ox, o.y, o.r);
+          bg.addColorStop(0, o.color);
+          bg.addColorStop(1, "rgba(255, 240, 210, 0)");
+          gardenCtx.globalAlpha = pulse;
+          gardenCtx.fillStyle = bg;
+          gardenCtx.beginPath();
+          gardenCtx.arc(ox, o.y, o.r, 0, Math.PI * 2);
+          gardenCtx.fill();
+        }
+        gardenCtx.globalAlpha = 1;
+
+        // 5. Bukit taman bunga kejauhan (2 lapis perbukitan hijau lembut)
+        for (let layer = 0; layer < 2; layer++) {
+          const hillGrad = gardenCtx.createLinearGradient(0, h * (0.48 + layer * 0.1), 0, h);
+          if (layer === 0) {
+            hillGrad.addColorStop(0, "#627359");
+            hillGrad.addColorStop(0.5, "#465B43");
+            hillGrad.addColorStop(1, "#2D4130");
+          } else {
+            hillGrad.addColorStop(0, "#4B6345");
+            hillGrad.addColorStop(0.55, "#334C34");
+            hillGrad.addColorStop(1, "#1F3324");
+          }
+          gardenCtx.fillStyle = hillGrad;
+          gardenCtx.beginPath();
+          gardenCtx.moveTo(-40, h);
+          const steps = 28;
+          for (let s = 0; s <= steps; s++) {
+            const xNorm = s / steps;
+            const px = xNorm * (w + 80) - 40;
+            const py = hillElevation(xNorm + parallaxBase * (0.00035 * (layer + 1)), h, layer);
+            gardenCtx.lineTo(px, py);
+          }
+          gardenCtx.lineTo(w + 40, h);
+          gardenCtx.closePath();
+          gardenCtx.fill();
+        }
+
+        // 5b. Kabut keemasan lembut di garis cakrawala agar perbukitan menyatu romantis dengan langit
+        const mistGrad = gardenCtx.createLinearGradient(0, h * 0.44, 0, h * 0.66);
+        mistGrad.addColorStop(0.0, "rgba(255, 224, 188, 0)");
+        mistGrad.addColorStop(0.48, "rgba(247, 206, 172, 0.34)");
+        mistGrad.addColorStop(1.0, "rgba(75, 99, 69, 0)");
+        gardenCtx.fillStyle = mistGrad;
+        gardenCtx.fillRect(0, h * 0.44, w, h * 0.24);
+
+        // 5c. Helai rumput & dedaunan lembut di seluruh taman bunga
+        gardenCtx.lineCap = "round";
+        for (let i = 0; i < grassBlades.length; i++) {
+          const g = grassBlades[i];
+          const gx = g.nx * w - parallaxBase * g.depth * 0.85;
+          const gy = g.baseYRatio * h;
+          const sw = Math.sin(timeSec * 1.15 + g.phase) * 7;
+          gardenCtx.strokeStyle = g.color;
+          gardenCtx.lineWidth = g.w;
+          gardenCtx.beginPath();
+          gardenCtx.moveTo(gx, gy);
+          gardenCtx.quadraticCurveTo(gx + g.lean * 0.4 + sw * 0.4, gy - g.h * 0.55, gx + g.lean + sw, gy - g.h);
+          gardenCtx.stroke();
+        }
+
+        // 6. Hamparan ratusan bunga liar kejauhan di atas bukit
+        for (let i = 0; i < farWildflowers.length; i++) {
+          const f = farWildflowers[i];
+          const px = f.nx * w - parallaxBase * (0.35 + f.depth * 0.45);
+          const minH = hillElevation(f.nx, h, f.depth < 0.45 ? 0 : 1) + 6;
+          const py = minH + f.depth * (h - minH) * 0.72;
+          const sway = Math.sin(timeSec * 1.3 + f.phase) * (1.2 + f.depth * 2.2);
+
+          gardenCtx.globalAlpha = f.alpha;
+          gardenCtx.fillStyle = f.color;
+          gardenCtx.beginPath();
+          gardenCtx.arc(px + sway, py, f.r, 0, Math.PI * 2);
+          if (f.cluster > 1) {
+            gardenCtx.arc(px + sway + f.r * 1.4, py + f.r * 0.5, f.r * 0.75, 0, Math.PI * 2);
+            gardenCtx.arc(px + sway - f.r * 1.2, py + f.r * 0.7, f.r * 0.65, 0, Math.PI * 2);
+          }
+          gardenCtx.fill();
+        }
+        gardenCtx.globalAlpha = 1;
+
+        // Helper menggambar bunga bertangkai melengkung + daun + sprite kelopak
+        function drawGardenStemFlower(fl, parallaxScale, alpha) {
+          const bx = fl.nx * w - parallaxBase * parallaxScale;
+          const by = fl.baseYRatio * h;
+          const sway = Math.sin(timeSec * fl.swaySpeed + fl.phase) * fl.swayAmp;
+          const tipX = bx + fl.curve + sway;
+          const tipY = by - fl.stemH;
+          const ctrlX = bx + fl.curve * 0.45 + sway * 0.45;
+          const ctrlY = by - fl.stemH * 0.52;
+
+          gardenCtx.save();
+          gardenCtx.globalAlpha = alpha;
+          gardenCtx.strokeStyle = fl.stemCol;
+          gardenCtx.lineWidth = Math.max(1.4, 2.4 * fl.scale);
+          gardenCtx.lineCap = "round";
+          gardenCtx.beginPath();
+          gardenCtx.moveTo(bx, by);
+          gardenCtx.quadraticCurveTo(ctrlX, ctrlY, tipX, tipY);
+          gardenCtx.stroke();
+
+          // Daun kecil lembut pada tangkai
+          if (fl.hasLeaves !== false) {
+            const lx = (bx + ctrlX + tipX) / 3;
+            const ly = (by + ctrlY + tipY) / 3 + fl.stemH * 0.08;
+            const leafLen = 13 * fl.scale;
+            const leafWid = 5.2 * fl.scale;
+            gardenCtx.fillStyle = fl.stemCol;
+            gardenCtx.beginPath();
+            gardenCtx.ellipse(lx - leafLen * 0.65, ly, leafLen, leafWid, -0.55 + sway * 0.008, 0, Math.PI * 2);
+            gardenCtx.fill();
+            gardenCtx.beginPath();
+            gardenCtx.ellipse(lx + leafLen * 0.65, ly - 5 * fl.scale, leafLen * 0.9, leafWid * 0.9, 0.55 + sway * 0.008, 0, Math.PI * 2);
+            gardenCtx.fill();
+          }
+
+          const sprite = gardenSprites[fl.sprite];
+          if (sprite) {
+            const drawSize = sprite.width * fl.scale;
+            gardenCtx.translate(tipX, tipY);
+            gardenCtx.rotate(sway * 0.015);
+            gardenCtx.drawImage(sprite, -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          }
+          gardenCtx.restore();
+        }
+
+        // 7. Lapisan taman bunga tengah (penuh & melambai tertiup angin)
+        for (let i = 0; i < midFlowers.length; i++) {
+          const fl = midFlowers[i];
+          drawGardenStemFlower(fl, fl.depth * 0.9, 0.92);
+        }
+
+        // 8. Lengkungan cabang bunga taman (floral archway) di sudut kiri & kanan atas
+        for (let i = 0; i < topVines.length; i++) {
+          const arch = topVines[i];
+          const isLeft = arch.side < 0;
+          const sway = Math.sin(timeSec * 0.85 + arch.phase) * 6;
+          const p0x = isLeft ? -14 : w + 14;
+          const p0y = -8 + (i % 3) * 26;
+          const p1x = isLeft ? w * arch.reachX * 0.46 : w * (1 - arch.reachX * 0.46);
+          const p1y = h * arch.dropY * 0.62 + sway * 0.4;
+          const p2x = isLeft ? w * arch.reachX + sway : w * (1 - arch.reachX) + sway;
+          const p2y = h * arch.dropY + sway * 0.6;
+
+          gardenCtx.save();
+          gardenCtx.strokeStyle = "#2E4C34";
+          gardenCtx.lineWidth = 3.2;
+          gardenCtx.lineCap = "round";
+          gardenCtx.beginPath();
+          gardenCtx.moveTo(p0x, p0y);
+          gardenCtx.quadraticCurveTo(p1x, p1y, p2x, p2y);
+          gardenCtx.stroke();
+
+          // Daun rimbun di sepanjang cabang melengkung
+          for (let lf = 1; lf <= 7; lf++) {
+            const t = lf / 8;
+            const it = 1 - t;
+            const lx = it * it * p0x + 2 * it * t * p1x + t * t * p2x;
+            const ly = it * it * p0y + 2 * it * t * p1y + t * t * p2y;
+            const lSide = lf % 2 === 0 ? 1 : -1;
+            gardenCtx.fillStyle = lf % 2 === 0 ? "#385B3E" : "#49704C";
+            gardenCtx.beginPath();
+            gardenCtx.ellipse(lx + lSide * 8, ly + 5, 13, 5.2, lSide * 0.55 + (isLeft ? 0.2 : -0.2), 0, Math.PI * 2);
+            gardenCtx.fill();
+          }
+
+          // Bunga bermekaran menempel alami di cabang archway
+          for (let k = 0; k < arch.blooms.length; k++) {
+            const bl = arch.blooms[k];
+            const t = bl.t;
+            const it = 1 - t;
+            const bx = it * it * p0x + 2 * it * t * p1x + t * t * p2x - parallaxBase * 0.35;
+            const by = it * it * p0y + 2 * it * t * p1y + t * t * p2y + bl.offsetY;
+            const sp = gardenSprites[bl.sprite];
+            if (sp) {
+              const sz = sp.width * bl.scale;
+              gardenCtx.save();
+              gardenCtx.translate(bx, by);
+              gardenCtx.rotate(Math.sin(timeSec + bl.phase) * 0.08);
+              gardenCtx.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
+              gardenCtx.restore();
+            }
+          }
+          gardenCtx.restore();
+        }
+
+        // 9. Lapisan bunga latar depan (membingkai bagian bawah & sisi tanpa menghalangi buket)
+        for (let i = 0; i < foreFlowers.length; i++) {
+          const fl = foreFlowers[i];
+          drawGardenStemFlower(fl, fl.depth * 1.45, 0.98);
+        }
+
+        // 10. Kelopak terbang & kunang-kunang cahaya emas (sebagian di belakang, sebagian di depan buket)
+        petalsCtx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < driftingPetals.length; i++) {
+          const p = driftingPetals[i];
+          p.x += (p.vx + Math.sin(timeSec * 1.2 + p.wobblePhase) * 14) * dtSec;
+          p.y += p.vy * dtSec;
+          p.rot += p.rotSpeed * dtSec;
+
+          if (p.y > h + 24 || p.x > w + 24) {
+            p.x = Math.random() * w * 1.1 - w * 0.15;
+            p.y = -18 - Math.random() * 40;
+          }
+
+          const targetCtx = p.foreground ? petalsCtx : gardenCtx;
+          targetCtx.save();
+          targetCtx.globalAlpha = p.alpha;
+          targetCtx.translate(p.x, p.y);
+          targetCtx.rotate(p.rot);
+          targetCtx.fillStyle = p.color;
+          targetCtx.beginPath();
+          targetCtx.moveTo(-p.w * 0.5, 0);
+          targetCtx.bezierCurveTo(-p.w * 0.2, -p.h, p.w * 0.5, -p.h * 0.85, p.w * 0.55, 0);
+          targetCtx.bezierCurveTo(p.w * 0.45, p.h * 0.85, -p.w * 0.2, p.h, -p.w * 0.5, 0);
+          targetCtx.fill();
+          targetCtx.restore();
+        }
+
+        for (let i = 0; i < fireflyMotes.length; i++) {
+          const m = fireflyMotes[i];
+          m.x += (m.vx + Math.sin(timeSec * 0.9 + m.phase) * 5) * dtSec;
+          m.y += m.vy * dtSec;
+          if (m.y < -10) {
+            m.y = h + 10;
+            m.x = Math.random() * w;
+          }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+
+          const glow = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(timeSec * 2.4 + m.phase));
+          petalsCtx.save();
+          petalsCtx.globalAlpha = glow * 0.78;
+          const mg = petalsCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.2);
+          mg.addColorStop(0, "#FFF9D9");
+          mg.addColorStop(0.4, "rgba(255, 218, 132, 0.55)");
+          mg.addColorStop(1, "rgba(255, 218, 132, 0)");
+          petalsCtx.fillStyle = mg;
+          petalsCtx.beginPath();
+          petalsCtx.arc(m.x, m.y, m.r * 4.2, 0, Math.PI * 2);
+          petalsCtx.fill();
+          petalsCtx.restore();
+        }
+      }
+
+      /* ---------------------------------------------------------
+         7B. MESIN BUKET BUNGA 3D WEBGL (ZERO-DEPENDENCY, 360 DEG)
+         --------------------------------------------------------- */
+      let gl = null;
+      let glProgram = null;
+      let glUniforms = {};
+      let glAttribs = {};
+      let glChunks = [];
+      let cardAnchorPoints3D = [];
+
+      function hexToRgb01(hex) {
+        const v = parseInt(hex.replace("#", ""), 16);
+        return [((v >> 16) & 255) / 255, ((v >> 8) & 255) / 255, (v & 255) / 255];
+      }
+
+      // Utilitas matriks 4x4 (column-major WebGL)
+      function mat4Perspective(fovRad, aspect, near, far) {
+        const f = 1.0 / Math.tan(fovRad / 2);
+        const nf = 1 / (near - far);
+        return new Float32Array([
+          f / aspect, 0, 0, 0,
+          0, f, 0, 0,
+          0, 0, (far + near) * nf, -1,
+          0, 0, 2 * far * near * nf, 0
+        ]);
+      }
+
+      function mat4Multiply(a, b) {
+        const out = new Float32Array(16);
+        for (let col = 0; col < 4; col++) {
+          for (let row = 0; row < 4; row++) {
+            out[col * 4 + row] =
+              a[0 * 4 + row] * b[col * 4 + 0] +
+              a[1 * 4 + row] * b[col * 4 + 1] +
+              a[2 * 4 + row] * b[col * 4 + 2] +
+              a[3 * 4 + row] * b[col * 4 + 3];
+          }
+        }
+        return out;
+      }
+
+      function mat4Translate(x, y, z) {
+        return new Float32Array([
+          1, 0, 0, 0,
+          0, 1, 0, 0,
+          0, 0, 1, 0,
+          x, y, z, 1
+        ]);
+      }
+
+      function mat4RotateX(rad) {
+        const c = Math.cos(rad);
+        const s = Math.sin(rad);
+        return new Float32Array([
+          1, 0, 0, 0,
+          0, c, s, 0,
+          0, -s, c, 0,
+          0, 0, 0, 1
+        ]);
+      }
+
+      function mat4RotateY(rad) {
+        const c = Math.cos(rad);
+        const s = Math.sin(rad);
+        return new Float32Array([
+          c, 0, -s, 0,
+          0, 1, 0, 0,
+          s, 0, c, 0,
+          0, 0, 0, 1
+        ]);
+      }
+
+      function transformPointMat4(m, x, y, z) {
+        const rx = m[0] * x + m[4] * y + m[8] * z + m[12];
+        const ry = m[1] * x + m[5] * y + m[9] * z + m[13];
+        const rz = m[2] * x + m[6] * y + m[10] * z + m[14];
+        const rw = m[3] * x + m[7] * y + m[11] * z + m[15];
+        return { x: rx, y: ry, z: rz, w: rw };
+      }
+
+      // Pembuat mesh bertingkat yang otomatis memecah buffer per 55.000 vertex (kompatibel 100% WebGL1)
+      function createMeshBuilder() {
+        const STRIDE = 16; // pos(3) + norm(3) + uv(2) + colA(3) + colB(3) + mat(2)
+        const chunks = [];
+        let curVerts = [];
+        let curIndices = [];
+        let curCount = 0;
+
+        function ensureCapacity(addedVerts) {
+          if (curCount + addedVerts > 55000 && curCount > 0) {
+            chunks.push({
+              verts: new Float32Array(curVerts),
+              indices: new Uint16Array(curIndices)
+            });
+            curVerts = [];
+            curIndices = [];
+            curCount = 0;
+          }
+        }
+
+        function addGrid(cols, rows, evalPos, colA, colB, matType, seedVal) {
+          const total = (cols + 1) * (rows + 1);
+          ensureCapacity(total);
+          const baseIndex = curCount;
+
+          // Evaluasi posisi 3D seluruh grid
+          const pts = new Array(total);
+          for (let r = 0; r <= rows; r++) {
+            const v = r / rows;
+            for (let c = 0; c <= cols; c++) {
+              const u = c / cols;
+              pts[r * (cols + 1) + c] = evalPos(u, v);
+            }
+          }
+
+          // Hitung normal halus dari tangen tetangga (anti-degenerate untuk kutub bola & ujung kelopak)
+          const rawNorms = new Array(total);
+          for (let r = 0; r <= rows; r++) {
+            for (let c = 0; c <= cols; c++) {
+              const pL = pts[r * (cols + 1) + Math.max(0, c - 1)];
+              const pR = pts[r * (cols + 1) + Math.min(cols, c + 1)];
+              const pD = pts[Math.max(0, r - 1) * (cols + 1) + c];
+              const pU = pts[Math.min(rows, r + 1) * (cols + 1) + c];
+
+              const dux = pR[0] - pL[0], duy = pR[1] - pL[1], duz = pR[2] - pL[2];
+              const dvx = pU[0] - pD[0], dvy = pU[1] - pD[1], dvz = pU[2] - pD[2];
+
+              const nx = duy * dvz - duz * dvy;
+              const ny = duz * dvx - dux * dvz;
+              const nz = dux * dvy - duy * dvx;
+              const len = Math.hypot(nx, ny, nz);
+              rawNorms[r * (cols + 1) + c] = len > 1e-6 ? [nx / len, ny / len, nz / len] : null;
+            }
+          }
+
+          // Isi normal di titik kutub / ujung runcing memakai tetangga valid terdekat agar bebas artefak hitam
+          for (let r = 0; r <= rows; r++) {
+            const v = r / rows;
+            for (let c = 0; c <= cols; c++) {
+              const u = c / cols;
+              const idx = r * (cols + 1) + c;
+              const p = pts[idx];
+              let n = rawNorms[idx];
+              if (!n) {
+                const nr = r === 0 ? Math.min(rows, 1) : (r === rows ? Math.max(0, rows - 1) : r);
+                const nc = c === 0 ? Math.min(cols, 1) : (c === cols ? Math.max(0, cols - 1) : c);
+                n = rawNorms[nr * (cols + 1) + c] || rawNorms[r * (cols + 1) + nc] || rawNorms[nr * (cols + 1) + nc] || [0, 1, 0];
+              }
+
+              curVerts.push(
+                p[0], p[1], p[2],
+                n[0], n[1], n[2],
+                u, v,
+                colA[0], colA[1], colA[2],
+                colB[0], colB[1], colB[2],
+                matType, seedVal
+              );
+              curCount++;
+            }
+          }
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const i0 = baseIndex + r * (cols + 1) + c;
+              const i1 = i0 + 1;
+              const i2 = i0 + (cols + 1);
+              const i3 = i2 + 1;
+              curIndices.push(i0, i1, i2, i1, i3, i2);
+            }
+          }
+        }
+
+        function addTube(curvePoints, radiusStart, radiusEnd, radialSegs, colA, colB, matType, seedVal) {
+          const rows = curvePoints.length - 1;
+          // Hitung frame paralel halus sepanjang kurva
+          const frames = [];
+          let prevRight = null;
+          for (let i = 0; i <= rows; i++) {
+            const pPrev = curvePoints[Math.max(0, i - 1)];
+            const pNext = curvePoints[Math.min(rows, i + 1)];
+            let tx = pNext[0] - pPrev[0];
+            let ty = pNext[1] - pPrev[1];
+            let tz = pNext[2] - pPrev[2];
+            const tLen = Math.hypot(tx, ty, tz) || 1;
+            tx /= tLen; ty /= tLen; tz /= tLen;
+
+            let rx, ry, rz;
+            if (!prevRight) {
+              const upX = Math.abs(ty) > 0.92 ? 1 : 0;
+              const upY = Math.abs(ty) > 0.92 ? 0 : 1;
+              const upZ = 0;
+              rx = ty * upZ - tz * upY;
+              ry = tz * upX - tx * upZ;
+              rz = tx * upY - ty * upX;
+            } else {
+              // Proyeksikan prevRight tegak lurus terhadap tangen baru
+              const dot = prevRight[0] * tx + prevRight[1] * ty + prevRight[2] * tz;
+              rx = prevRight[0] - dot * tx;
+              ry = prevRight[1] - dot * ty;
+              rz = prevRight[2] - dot * tz;
+            }
+            const rLen = Math.hypot(rx, ry, rz) || 1;
+            rx /= rLen; ry /= rLen; rz /= rLen;
+            prevRight = [rx, ry, rz];
+
+            const bx = ty * rz - tz * ry;
+            const by = tz * rx - tx * rz;
+            const bz = tx * ry - ty * rx;
+            frames.push({ p: curvePoints[i], r: [rx, ry, rz], b: [bx, by, bz] });
+          }
+
+          addGrid(radialSegs, rows, function (u, v) {
+            const idx = Math.min(rows, Math.round(v * rows));
+            const fr = frames[idx];
+            const rad = radiusStart + (radiusEnd - radiusStart) * v;
+            const a = u * Math.PI * 2;
+            const ca = Math.cos(a) * rad;
+            const sa = Math.sin(a) * rad;
+            return [
+              fr.p[0] + fr.r[0] * ca + fr.b[0] * sa,
+              fr.p[1] + fr.r[1] * ca + fr.b[1] * sa,
+              fr.p[2] + fr.r[2] * ca + fr.b[2] * sa
+            ];
+          }, colA, colB, matType, seedVal);
+        }
+
+        function addSphere(cx, cy, cz, rx, ry, rz, segs, colA, colB, matType, seedVal) {
+          // Gunakan theta dalam [0.04, PI - 0.04] agar tidak pernah ada normal nol di kutub bola
+          addGrid(segs, Math.max(5, Math.floor(segs * 0.75)), function (u, v) {
+            const phi = u * Math.PI * 2;
+            const theta = 0.04 + v * (Math.PI - 0.08);
+            const st = Math.sin(theta);
+            return [
+              cx + Math.cos(phi) * st * rx,
+              cy + Math.cos(theta) * ry,
+              cz + Math.sin(phi) * st * rz
+            ];
+          }, colA, colB, matType, seedVal);
+        }
+
+        function finish() {
+          if (curCount > 0) {
+            chunks.push({
+              verts: new Float32Array(curVerts),
+              indices: new Uint16Array(curIndices)
+            });
+          }
+          return chunks;
+        }
+
+        return {
+          STRIDE: STRIDE,
+          addGrid: addGrid,
+          addTube: addTube,
+          addSphere: addSphere,
+          finish: finish
+        };
+      }
+
+      // Basis lokal (origin + normal arah hadap bunga) untuk menempelkan bunga/daun di 3D
+      function makeBasis(dirX, dirY, dirZ) {
+        const len = Math.hypot(dirX, dirY, dirZ) || 1;
+        const ux = dirX / len, uy = dirY / len, uz = dirZ / len;
+        const refX = Math.abs(uy) > 0.96 ? 1 : 0;
+        const refY = Math.abs(uy) > 0.96 ? 0 : 1;
+        const refZ = 0;
+        let rx = uy * refZ - uz * refY;
+        let ry = uz * refX - ux * refZ;
+        let rz = ux * refY - uy * refX;
+        const rLen = Math.hypot(rx, ry, rz) || 1;
+        rx /= rLen; ry /= rLen; rz /= rLen;
+        const fx = uy * rz - uz * ry;
+        const fy = uz * rx - ux * rz;
+        const fz = ux * ry - uy * rx;
+        return { up: [ux, uy, uz], right: [rx, ry, rz], fwd: [fx, fy, fz] };
+      }
+
+      function toWorld(origin, basis, lx, ly, lz) {
+        return [
+          origin[0] + basis.right[0] * lx + basis.up[0] * ly + basis.fwd[0] * lz,
+          origin[1] + basis.right[1] * lx + basis.up[1] * ly + basis.fwd[1] * lz,
+          origin[2] + basis.right[2] * lx + basis.up[2] * ly + basis.fwd[2] * lz
+        ];
+      }
+
+      // Evaluasi kurva Bezier kubik untuk tangkai bunga alami
+      function sampleBezier(p0, p1, p2, p3, steps) {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const it = 1 - t;
+          const b0 = it * it * it;
+          const b1 = 3 * it * it * t;
+          const b2 = 3 * it * t * t;
+          const b3 = t * t * t;
+          pts.push([
+            b0 * p0[0] + b1 * p1[0] + b2 * p2[0] + b3 * p3[0],
+            b0 * p0[1] + b1 * p1[1] + b2 * p2[1] + b3 * p3[1],
+            b0 * p0[2] + b1 * p1[2] + b2 * p2[2] + b3 * p3[2]
+          ]);
+        }
+        return pts;
+      }
+
+      function buildBouquetGeometry() {
+        const mb = createMeshBuilder();
+        const rng = createRng(772323);
+        const GOLDEN_ANGLE = 2.3999632297;
+
+        const stemDark = hexToRgb01("#2C4A33");
+        const stemLight = hexToRgb01("#4D734F");
+        const eucaDark = hexToRgb01("#4A6D5B");
+        const eucaLight = hexToRgb01("#82A68E");
+        const leafDark = hexToRgb01("#2A4B31");
+        const leafLight = hexToRgb01("#527C51");
+        const goldDark = hexToRgb01("#B58134");
+        const goldLight = hexToRgb01("#F7DC96");
+
+        // --- 1. GENERATOR MAWAR TAMAN / PEONY BERLAPIS (28 KELOPAK SPIRAL FIBONACCI) ---
+        function addGardenRose(pos, dir, size, colCoreHex, colTipHex, petalCount) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const colA = hexToRgb01(colCoreHex);
+          const colB = hexToRgb01(colTipHex);
+          const seed = rng();
+
+          // Tangkai hijau melengkung halus ke titik ikatan pita (y = -0.16)
+          const stemCurve = sampleBezier(
+            [pos[0] * 0.14, -0.22, pos[2] * 0.14],
+            [pos[0] * 0.32, pos[1] * 0.25, pos[2] * 0.32],
+            [pos[0] * 0.78, pos[1] * 0.72, pos[2] * 0.78],
+            [pos[0] - basis.up[0] * size * 0.14, pos[1] - basis.up[1] * size * 0.14, pos[2] - basis.up[2] * size * 0.14],
+            8
+          );
+          mb.addTube(stemCurve, 0.017, 0.013, 6, stemDark, stemLight, 1.0, seed);
+
+          // Kelopak dasar (calyx / sepals) di bawah mawar
+          for (let s = 0; s < 5; s++) {
+            const sa = (s / 5) * Math.PI * 2 + seed * 3;
+            const cs = Math.cos(sa), ss = Math.sin(sa);
+            mb.addGrid(2, 4, function (u, v) {
+              const sU = (u - 0.5) * 2;
+              const w = Math.sin(Math.pow(v, 0.65) * Math.PI) * size * 0.14 * (1 - v * 0.45);
+              const rad = size * 0.06 + v * size * 0.34;
+              const y = -size * 0.12 + v * size * 0.08 - v * v * size * 0.12;
+              const lx = cs * rad - ss * (sU * w);
+              const lz = ss * rad + cs * (sU * w);
+              return toWorld(pos, basis, lx, y, lz);
+            }, leafDark, leafLight, 1.0, seed);
+          }
+
+          // 28 kelopak mawar 3D melengkung organik
+          for (let i = 0; i < petalCount; i++) {
+            const t = i / (petalCount - 1); // 0 = kuncup dalam, 1 = kelopak mekar luar
+            const theta = i * GOLDEN_ANGLE + seed * 6.28;
+            const ca = Math.cos(theta);
+            const sa = Math.sin(theta);
+
+            const pWidth = size * (0.24 + t * 0.44);
+            const pHeight = size * (0.34 + t * 0.38);
+            const baseR = size * (0.025 + Math.pow(t, 1.15) * 0.24);
+            const openAngle = 0.16 + Math.pow(t, 0.92) * 1.16; // sudut mekar dari tegak -> membuka
+            const baseY = -size * 0.08 + (1 - t) * size * 0.07;
+            const rufflePhase = theta * 2.1 + i * 0.7;
+
+            mb.addGrid(4, 5, function (u, v) {
+              const sU = (u - 0.5) * 2; // -1..1
+              // Siluet kelopak mawar alami (ramping di pangkal, lebar bulat di atas)
+              const silhouette = 0.08 + 0.92 * Math.pow(Math.sin(Math.pow(v, 0.74) * Math.PI * 0.92), 0.78);
+              const heartNotch = 1.0 - 0.06 * Math.exp(-sU * sU * 14) * v * v;
+              const w = sU * pWidth * silhouette;
+
+              // Lengkungan cangkir melintang (cupping)
+              const cup = (1 - sU * sU) * pWidth * (0.28 - t * 0.06) * Math.sin(v * Math.PI);
+              // Lengkungan ujung kelopak melengkung balik (reflex curl khas mawar taman)
+              const reflex = Math.pow(Math.max(0, v - 0.52), 2.1) * size * (0.12 + t * 0.52);
+              const ruffle = Math.sin(sU * 3.8 + rufflePhase) * size * 0.024 * v * v * (0.35 + t * 0.65);
+
+              // Koordinat lokal kelopak sebelum dimiringkan openAngle
+              const along = v * pHeight * heartNotch;
+              const outDist = baseR + Math.sin(openAngle) * along + reflex - cup * 0.65;
+              const upDist = baseY + Math.cos(openAngle) * along - reflex * 0.42 + ruffle;
+
+              const lx = ca * outDist - sa * w;
+              const lz = sa * outDist + ca * w;
+              return toWorld(pos, basis, lx, upDist, lz);
+            }, colA, colB, 0.0, (seed + t * 0.35) % 1);
+          }
+        }
+
+        // --- 2. GENERATOR TULIP CANGKIR HALUS (6 KELOPAK 2 LINGKARAN) ---
+        function addTulip(pos, dir, size, colCoreHex, colTipHex) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const colA = hexToRgb01(colCoreHex);
+          const colB = hexToRgb01(colTipHex);
+          const seed = rng();
+
+          const stemCurve = sampleBezier(
+            [pos[0] * 0.16, -0.22, pos[2] * 0.16],
+            [pos[0] * 0.40, pos[1] * 0.28, pos[2] * 0.40],
+            [pos[0] * 0.82, pos[1] * 0.74, pos[2] * 0.82],
+            [pos[0], pos[1], pos[2]],
+            8
+          );
+          mb.addTube(stemCurve, 0.015, 0.012, 6, stemDark, stemLight, 1.0, seed);
+
+          for (let ring = 0; ring < 2; ring++) {
+            for (let i = 0; i < 3; i++) {
+              const theta = (i / 3) * Math.PI * 2 + ring * (Math.PI / 3) + seed * 4;
+              const ca = Math.cos(theta), sa = Math.sin(theta);
+              const pH = size * (ring === 0 ? 1.06 : 0.98);
+              const pW = size * (ring === 0 ? 0.35 : 0.41);
+              const rOff = size * (ring === 0 ? 0.06 : 0.105);
+
+              mb.addGrid(4, 5, function (u, v) {
+                const sU = (u - 0.5) * 2;
+                // Jaga lebar pangkal & ujung sedikit > 0 agar tangen normal selalu halus mulus
+                const widthCurve = 0.10 + 0.90 * Math.sin(Math.pow(v, 0.72) * Math.PI);
+                const w = sU * pW * widthCurve;
+                // Bentuk cangkir tulip membulat lalu meruncing masuk anggun di ujung
+                const belly = Math.sin(v * Math.PI * 0.88) * size * (ring === 0 ? 0.25 : 0.33);
+                const cup = (1 - sU * sU) * size * 0.11 * widthCurve;
+                const outR = rOff + belly - cup * 0.55;
+                const y = v * pH;
+                const lx = ca * outR - sa * w;
+                const lz = sa * outR + ca * w;
+                return toWorld(pos, basis, lx, y, lz);
+              }, colA, colB, 0.0, seed);
+            }
+          }
+        }
+
+        // --- 3. GENERATOR CHAMOMILE / DAISY BERINTI EMAS ---
+        function addChamomile(pos, dir, size) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const seed = rng();
+          const petalCore = hexToRgb01("#F3E4CB");
+          const petalTip = hexToRgb01("#FFFDF8");
+          const centerA = hexToRgb01("#C8801C");
+          const centerB = hexToRgb01("#FAD158");
+
+          const stemCurve = sampleBezier(
+            [pos[0] * 0.18, -0.2, pos[2] * 0.18],
+            [pos[0] * 0.42, pos[1] * 0.35, pos[2] * 0.42],
+            [pos[0] * 0.84, pos[1] * 0.78, pos[2] * 0.84],
+            [pos[0], pos[1], pos[2]],
+            7
+          );
+          mb.addTube(stemCurve, 0.010, 0.007, 5, stemDark, stemLight, 1.0, seed);
+
+          // Kubah serbuk sari emas hangat (hindari theta=0 murni agar bebas artefak kutub)
+          mb.addGrid(8, 5, function (u, v) {
+            const phi = u * Math.PI * 2;
+            const th = 0.05 + v * (Math.PI * 0.54);
+            const r = Math.sin(th) * size * 0.30;
+            const y = Math.cos(th) * size * 0.20;
+            return toWorld(pos, basis, Math.cos(phi) * r, y, Math.sin(phi) * r);
+          }, centerA, centerB, 4.0, seed);
+
+          // 13 kelopak putih lembut sedikit melengkung ke bawah
+          const count = 13;
+          for (let i = 0; i < count; i++) {
+            const a = (i / count) * Math.PI * 2 + seed * 6;
+            const ca = Math.cos(a), sa = Math.sin(a);
+            mb.addGrid(2, 4, function (u, v) {
+              const sU = (u - 0.5) * 2;
+              const w = sU * size * 0.13 * (0.12 + 0.88 * Math.sin(Math.pow(v, 0.65) * Math.PI));
+              const r = size * 0.24 + v * size * 0.78;
+              const y = size * 0.04 + Math.sin(v * Math.PI) * size * 0.08 - v * v * size * 0.16;
+              return toWorld(pos, basis, ca * r - sa * w, y, sa * r + ca * w);
+            }, petalCore, petalTip, 0.0, seed);
+          }
+        }
+
+        // --- 4. GENERATOR LAVENDER / SALVIA LEMBUT ---
+        function addLavenderSprig(pos, dir, length) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const seed = rng();
+          const colA = hexToRgb01("#8E6BA6");
+          const colB = hexToRgb01("#E0C9EB");
+
+          const tipPos = toWorld(pos, basis, 0, length, 0);
+          const stemCurve = sampleBezier(
+            [pos[0] * 0.15, -0.2, pos[2] * 0.15],
+            [pos[0] * 0.45, pos[1] * 0.4, pos[2] * 0.45],
+            [pos[0], pos[1], pos[2]],
+            tipPos,
+            8
+          );
+          mb.addTube(stemCurve, 0.009, 0.005, 5, eucaDark, eucaLight, 1.0, seed);
+
+          // Kuncup lavender bertingkat
+          for (let tier = 0; tier < 8; tier++) {
+            const tv = 0.22 + (tier / 7) * 0.78;
+            const buds = tier > 5 ? 3 : 5;
+            const rTier = (1 - tv * 0.55) * 0.036;
+            for (let b = 0; b < buds; b++) {
+              const a = (b / buds) * Math.PI * 2 + tier * 0.9;
+              const bp = toWorld(pos, basis, Math.cos(a) * rTier, tv * length, Math.sin(a) * rTier);
+              const s = (0.024 - tv * 0.007);
+              mb.addSphere(bp[0], bp[1], bp[2], s, s * 1.45, s, 5, colA, colB, 0.0, seed);
+            }
+          }
+        }
+
+        // --- 5. GENERATOR BABY'S BREATH (GYPSOPHILA) ---
+        function addBabysBreathSpray(basePos, dir, spread) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const seed = rng();
+          const pearlA = hexToRgb01("#EADCC8");
+          const pearlB = hexToRgb01("#FFFFFF");
+
+          const mainTip = toWorld(basePos, basis, 0, spread * 0.72, 0);
+          const stemCurve = sampleBezier(
+            [basePos[0] * 0.16, -0.18, basePos[2] * 0.16],
+            [basePos[0] * 0.48, basePos[1] * 0.42, basePos[2] * 0.48],
+            basePos,
+            mainTip,
+            6
+          );
+          mb.addTube(stemCurve, 0.008, 0.004, 4, stemDark, eucaLight, 1.0, seed);
+
+          for (let b = 0; b < 9; b++) {
+            const a = b * GOLDEN_ANGLE + seed * 5;
+            const rad = spread * (0.18 + rng() * 0.48);
+            const hOff = spread * (0.45 + rng() * 0.55);
+            const twigEnd = toWorld(basePos, basis, Math.cos(a) * rad, hOff, Math.sin(a) * rad);
+            const twigStart = toWorld(basePos, basis, Math.cos(a) * rad * 0.25, hOff * 0.48, Math.sin(a) * rad * 0.25);
+            mb.addTube([twigStart, twigEnd], 0.004, 0.0025, 4, stemDark, eucaLight, 1.0, seed);
+
+            // Bunga bintang mutiara kecil
+            const rFl = 0.022 + rng() * 0.012;
+            mb.addSphere(twigEnd[0], twigEnd[1], twigEnd[2], rFl, rFl * 0.82, rFl, 5, pearlA, pearlB, 0.0, seed);
+          }
+        }
+
+        // --- 6. GENERATOR DAUN EUCALYPTUS & DAUN MAWAR ---
+        function addEucalyptusBranch(origin, dir, length) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const seed = rng();
+          const pts = [];
+          for (let i = 0; i <= 7; i++) {
+            const t = i / 7;
+            // Melengkung keluar elegan
+            pts.push(toWorld(origin, basis, 0, t * length, t * t * length * 0.34));
+          }
+          mb.addTube(pts, 0.009, 0.004, 5, eucaDark, eucaLight, 1.0, seed);
+
+          // 5 pasang daun eucalyptus bundar keperakan
+          for (let pair = 1; pair <= 5; pair++) {
+            const t = pair / 5.4;
+            const idx = Math.min(7, Math.floor(t * 7));
+            const anchor = pts[idx];
+            const leafR = (0.088 - t * 0.032);
+            for (let side = -1; side <= 1; side += 2) {
+              mb.addGrid(3, 4, function (u, v) {
+                const sU = (u - 0.5) * 2;
+                const w = sU * leafR * Math.sin(Math.pow(v, 0.7) * Math.PI);
+                const len = v * leafR * 1.48;
+                const cup = (1 - sU * sU) * leafR * 0.16;
+                const lx = side * (0.01 + len * 0.92);
+                const ly = len * 0.36 + cup;
+                const lz = w;
+                return [
+                  anchor[0] + basis.right[0] * lx + basis.up[0] * ly + basis.fwd[0] * lz,
+                  anchor[1] + basis.right[1] * lx + basis.up[1] * ly + basis.fwd[1] * lz,
+                  anchor[2] + basis.right[2] * lx + basis.up[2] * ly + basis.fwd[2] * lz
+                ];
+              }, eucaDark, eucaLight, 1.0, seed);
+            }
+          }
+        }
+
+        function addRoseLeaf(pos, dir, length, width) {
+          const basis = makeBasis(dir[0], dir[1], dir[2]);
+          const seed = rng();
+          mb.addGrid(4, 5, function (u, v) {
+            const sU = (u - 0.5) * 2;
+            const w = sU * width * Math.sin(Math.pow(v, 0.72) * Math.PI);
+            const fold = Math.abs(sU) * width * 0.22; // tulang daun tengah
+            const arch = Math.sin(v * Math.PI) * length * 0.14 - v * v * length * 0.24;
+            return toWorld(pos, basis, w, v * length, arch + fold);
+          }, leafDark, leafLight, 1.0, seed);
+        }
+
+        /* =====================================================
+           KOMPOSISI 360 DERAJAT BUKET BUNGA MEWAH & MELIMPAH
+           ===================================================== */
+        const rosePalettes = [
+          ["#7A142D", "#E45D7E"], // Velvet Ruby-Crimson Rose
+          ["#B83834", "#F6987A"], // Sunset Coral-Peach Peony
+          ["#96244C", "#F084A6"], // Romantic Deep Blush Rose
+          ["#C17440", "#FAE0BC"], // Warm Champagne Cream Rose
+          ["#871E42", "#EA7092"]  // Velvet Berry-Pink Garden Rose
+        ];
+
+        // A. 1 Mawar Mahkota Tengah Besar & Megah (Hero Top Center)
+        addGardenRose([0.0, 1.24, 0.02], [0.05, 1.0, 0.16], 0.44, "#851836", "#F2789A", 32);
+
+        // B. 5 Mawar / Peony Lingkar Dalam (rimbun, cerah, mengelilingi 360 derajat)
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2 + 0.30;
+          const r = 0.38 + (i % 2) * 0.04;
+          const y = 1.08 + Math.sin(i * 1.9) * 0.06;
+          const pal = rosePalettes[i % rosePalettes.length];
+          addGardenRose(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 0.68, 0.84, Math.sin(a) * 0.68],
+            0.39 + (i % 3) * 0.018,
+            pal[0], pal[1], 30
+          );
+        }
+
+        // C. 8 Mawar Lingkar Luar (mekar keluar dari bibir kertas pembungkus di segala sisi 360°, depan warna ruby-blush kontras)
+        const outerPaletteOrder = [0, 1, 2, 0, 3, 4, 1, 2];
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + 0.05;
+          const r = 0.69 + (i % 2) * 0.06;
+          const y = 0.83 + Math.cos(i * 2.1) * 0.06;
+          const pal = rosePalettes[outerPaletteOrder[i % outerPaletteOrder.length]];
+          addGardenRose(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 1.08, 0.56, Math.sin(a) * 1.08],
+            0.37 + (i % 2) * 0.025,
+            pal[0], pal[1], 26
+          );
+        }
+
+        // D. 8 Tulip Anggun bersemu hangat di sela-sela mawar (360 derajat)
+        const tulipPalettes = [
+          ["#A52B4D", "#F7A6BE"],
+          ["#CF7B46", "#FCE3C4"],
+          ["#BC3F3A", "#F9B093"],
+          ["#9A3D6E", "#F4B4D2"]
+        ];
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + 0.44;
+          const r = 0.56 + (i % 2) * 0.08;
+          const y = 0.98 + (i % 3) * 0.07;
+          const pal = tulipPalettes[i % tulipPalettes.length];
+          addTulip(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 0.78, 0.88, Math.sin(a) * 0.78],
+            0.28 + (i % 2) * 0.03,
+            pal[0], pal[1]
+          );
+        }
+
+        // E. 14 Chamomile / Daisy Berinti Emas
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * Math.PI * 2 + 0.22;
+          const r = (i % 2 === 0 ? 0.50 : 0.82) + rng() * 0.06;
+          const y = (i % 2 === 0 ? 1.18 : 0.78) + rng() * 0.14;
+          addChamomile(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 0.92, 0.78, Math.sin(a) * 0.92],
+            0.125 + rng() * 0.028
+          );
+        }
+
+        // F. 8 Tangkai Lavender Lembut menjulang anggun
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2 + 0.18;
+          const r = 0.62 + (i % 2) * 0.12;
+          const y = 0.94 + (i % 2) * 0.08;
+          addLavenderSprig(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 0.55, 1.0, Math.sin(a) * 0.55],
+            0.35 + (i % 2) * 0.06
+          );
+        }
+
+        // G. 16 Awan Baby's Breath (Gypsophila) di sekeliling buket
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2 + 0.12;
+          const r = 0.48 + (i % 3) * 0.18;
+          const y = 0.82 + (i % 2) * 0.22;
+          addBabysBreathSpray(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 0.82, 0.85, Math.sin(a) * 0.82],
+            0.34 + (i % 2) * 0.08
+          );
+        }
+
+        // H. 18 Ranting Silver-Dollar Eucalyptus & 20 Daun Mawar (kerah hijau rimbun 360 derajat)
+        for (let i = 0; i < 18; i++) {
+          const a = (i / 18) * Math.PI * 2 + 0.08;
+          const r = 0.62 + (i % 2) * 0.12;
+          const y = 0.58 + (i % 3) * 0.10;
+          addEucalyptusBranch(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 1.15, 0.52 + (i % 2) * 0.26, Math.sin(a) * 1.15],
+            0.44 + (i % 2) * 0.08
+          );
+        }
+
+        for (let i = 0; i < 20; i++) {
+          const a = (i / 20) * Math.PI * 2 + 0.2;
+          const r = 0.60 + (i % 2) * 0.12;
+          const y = 0.56 + (i % 2) * 0.12;
+          addRoseLeaf(
+            [Math.cos(a) * r, y, Math.sin(a) * r],
+            [Math.cos(a) * 1.22, 0.32 + (i % 2) * 0.24, Math.sin(a) * 1.22],
+            0.35 + (i % 2) * 0.06,
+            0.135
+          );
+        }
+
+        /* =====================================================
+           KERTAS PEMBUNGKUS KOREAN FLORIST BERLAPIS 360 DERAJAT
+           ===================================================== */
+        const tissueInnerA = hexToRgb01("#EEDEC9");
+        const tissueInnerB = hexToRgb01("#FFFBF4");
+        const wrapOuterA = hexToRgb01("#B5896B"); // Warm latte / kraft elegan
+        const wrapOuterB = hexToRgb01("#F3E2CE"); // Cream Champagne Linen
+        const wrapAccentA = hexToRgb01("#C99E80");
+        const wrapAccentB = hexToRgb01("#FAF0E4");
+
+        // 1. Lapisan dalam: 10 lembar kertas tisu krem bergelombang memeluk pangkal bunga
+        for (let i = 0; i < 10; i++) {
+          const centerAngle = (i / 10) * Math.PI * 2 + 0.15;
+          const span = 0.78;
+          const topBoost = 0.07 * Math.sin(i * 1.7);
+          const layerOffset = (i % 2) * 0.018;
+          mb.addGrid(8, 10, function (u, v) {
+            const sU = (u - 0.5) * 2;
+            const ang = centerAngle + sU * span * 0.5;
+            const y = -0.68 + v * (1.30 + topBoost) - sU * sU * 0.10 * v;
+            const pinch = Math.abs(v - 0.40);
+            let rad = 0.19 + Math.pow(pinch, 1.18) * (v > 0.40 ? 1.12 : 0.42) + layerOffset;
+            const pleat = Math.sin(u * Math.PI * 5 + i) * 0.030 * Math.pow(v, 1.3);
+            rad += pleat;
+            return [Math.cos(ang) * rad, y, Math.sin(ang) * rad];
+          }, tissueInnerA, tissueInnerB, 2.0, (i / 10));
+        }
+
+        // 2. Lapisan luar: 8 lembar kertas pembungkus Korea berlipat rendah-anggun agar bunga melimpah keluar
+        for (let i = 0; i < 8; i++) {
+          const centerAngle = (i / 8) * Math.PI * 2;
+          const span = 1.02;
+          const heightVar = 0.08 * Math.cos(i * 2.1);
+          const layerOff = 0.048 + (i % 2) * 0.022;
+          const colA = i % 2 === 0 ? wrapOuterA : wrapAccentA;
+          const colB = i % 2 === 0 ? wrapOuterB : wrapAccentB;
+
+          mb.addGrid(10, 12, function (u, v) {
+            const sU = (u - 0.5) * 2;
+            const ang = centerAngle + sU * span * 0.5;
+            const topPeak = Math.cos(sU * Math.PI * 0.5) * 0.14 * Math.pow(v, 1.5);
+            const y = -0.90 + v * (1.32 + heightVar) + topPeak;
+            const distWaist = v - 0.56;
+            let rad;
+            if (distWaist >= 0) {
+              rad = 0.21 + Math.pow(distWaist / 0.44, 1.12) * 0.74 + layerOff;
+            } else {
+              const belowT = (-distWaist) / 0.56;
+              rad = 0.21 + Math.pow(belowT, 1.12) * 0.21 + layerOff * 0.65;
+            }
+            const fold = Math.sin(u * Math.PI * 3 + i * 0.8) * 0.034 * Math.abs(distWaist * 1.8);
+            rad += fold;
+            return [Math.cos(ang) * rad, y, Math.sin(ang) * rad];
+          }, colA, colB, 2.0, (i / 8) + 0.1);
+        }
+
+        // 3. Ikatan batang bunga hijau yang terlihat rapi di bagian paling bawah
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2 + rng() * 0.2;
+          const rTop = 0.04 + rng() * 0.09;
+          const rBot = rTop * 1.45 + 0.03;
+          const yBot = -1.16 + rng() * 0.10;
+          const pts = sampleBezier(
+            [Math.cos(a) * rTop, -0.15, Math.sin(a) * rTop],
+            [Math.cos(a) * rTop * 1.1, -0.55, Math.sin(a) * rTop * 1.1],
+            [Math.cos(a) * rBot * 0.95, -0.92, Math.sin(a) * rBot * 0.95],
+            [Math.cos(a) * rBot, yBot, Math.sin(a) * rBot],
+            6
+          );
+          mb.addTube(pts, 0.017, 0.014, 5, stemDark, stemLight, 1.0, rng());
+        }
+
+        /* =====================================================
+           PITA SATIN MEWAH & SIMPUL KUPU-KUPU 3D
+           ===================================================== */
+        const ribbonDark = hexToRgb01("#964256");
+        const ribbonLight = hexToRgb01("#EBA7B5");
+        const waistY = -0.15;
+
+        // Sabuk pita melingkar penuh 360 derajat di pinggang buket
+        mb.addGrid(36, 5, function (u, v) {
+          const ang = u * Math.PI * 2;
+          const sV = (v - 0.5) * 2;
+          const hBand = 0.068;
+          const bulge = (1 - sV * sV) * 0.022;
+          const rad = 0.278 + bulge;
+          return [Math.cos(ang) * rad, waistY + sV * hBand, Math.sin(ang) * rad];
+        }, ribbonDark, ribbonLight, 3.0, 0.2);
+
+        // Simpul tengah pita di bagian depan (+Z)
+        mb.addSphere(0, waistY, 0.305, 0.062, 0.056, 0.048, 12, ribbonDark, ribbonLight, 3.0, 0.5);
+
+        // 2 Sayap pita kupu-kupu (kiri & kanan) yang gembung, lebar, dan tampak elegan dari depan maupun samping
+        for (let side = -1; side <= 1; side += 2) {
+          mb.addGrid(20, 7, function (u, v) {
+            const sV = (v - 0.5) * 2;
+            const t = u * Math.PI * 2;
+            const sHalf = Math.sin(t * 0.5);
+            const loopX = side * (0.035 + Math.pow(sHalf, 0.82) * 0.29);
+            const loopY = waistY + Math.sin(t) * 0.12 + 0.025 * sHalf;
+            const loopZ = 0.312 + sHalf * 0.092 - Math.cos(t) * 0.032;
+            const bandW = 0.054 * (0.50 + 0.50 * sHalf);
+            return [
+              loopX,
+              loopY + sV * bandW * 0.88,
+              loopZ + sV * bandW * 0.48
+            ];
+          }, ribbonDark, ribbonLight, 3.0, 0.35);
+        }
+
+        // 2 Helai ekor pita menjuntai melambai ke bawah (depan & sedikit melengkung)
+        for (let side = -1; side <= 1; side += 2) {
+          mb.addGrid(5, 16, function (u, v) {
+            const sU = (u - 0.5) * 2;
+            const tailLen = side < 0 ? 0.78 : 0.70;
+            // Potongan ujung pita V-notch di bagian paling bawah
+            const notch = v > 0.90 ? (1 - Math.abs(sU)) * 0.055 * ((v - 0.90) / 0.10) : 0;
+            const y = waistY - 0.02 - v * tailLen + notch;
+            const swayX = side * (0.045 + v * 0.21 + Math.sin(v * 4.2) * 0.035);
+            const zOut = 0.305 + v * 0.15 + Math.sin(v * 5.0 + side) * 0.038;
+            const halfW = 0.032 + v * 0.016;
+            const twist = Math.sin(v * 3.1) * 0.32 * side;
+            return [
+              swayX + sU * halfW * Math.cos(twist),
+              y,
+              zOut + sU * halfW * Math.sin(twist)
+            ];
+          }, ribbonDark, ribbonLight, 3.0, 0.7);
+        }
+
+        /* =====================================================
+           4 TANGKAI KARTU EMAS 3D (TEMPAT MENEMPEL 4 CARD)
+           ===================================================== */
+        cardAnchorPoints3D = [];
+        STEM_CARDS.forEach(function (card, idx) {
+          // angle = 0 menghadap depan (+Z), negatif = kiri (-X), positif = kanan (+X)
+          const sx = Math.sin(card.angle);
+          const sz = Math.cos(card.angle);
+          const tip = [sx * card.radius, card.tipY, sz * card.radius];
+          const p0 = [sx * 0.10, 0.05, sz * 0.10];
+          const p1 = [sx * 0.36, 0.56, sz * 0.36];
+          const p2 = [sx * 0.70, card.tipY - 0.20, sz * 0.70];
+
+          const pickCurve = sampleBezier(p0, p1, p2, tip, 10);
+          mb.addTube(pickCurve, 0.011, 0.0085, 6, goldDark, goldLight, 4.0, idx * 0.25);
+
+          // Klip bola emas kecil di ujung tangkai tepat di bawah kartu
+          mb.addSphere(tip[0], tip[1], tip[2], 0.024, 0.024, 0.024, 8, goldDark, goldLight, 4.0, idx * 0.25);
+
+          cardAnchorPoints3D.push({
+            card: card,
+            el: stemCardEls[idx],
+            x: tip[0],
+            y: tip[1] + 0.022,
+            z: tip[2]
+          });
+        });
+
+        return mb.finish();
+      }
+
+      function initBouquetWebGL() {
+        gl = bouquetCanvas.getContext("webgl", {
+          alpha: true,
+          antialias: true,
+          premultipliedAlpha: true,
+          powerPreference: "high-performance"
+        });
+        if (!gl) return false;
+
+        const vsSrc =
+          "attribute vec3 aPos;" +
+          "attribute vec3 aNorm;" +
+          "attribute vec2 aUv;" +
+          "attribute vec3 aColA;" +
+          "attribute vec3 aColB;" +
+          "attribute vec2 aMat;" +
+          "uniform mat4 uMVP;" +
+          "uniform mat4 uModel;" +
+          "uniform float uTime;" +
+          "varying vec3 vNorm;" +
+          "varying vec3 vWorldPos;" +
+          "varying vec2 vUv;" +
+          "varying vec3 vColA;" +
+          "varying vec3 vColB;" +
+          "varying vec2 vMat;" +
+          "void main() {" +
+          "  vec3 p = aPos;" +
+          "  float swayMask = smoothstep(-0.15, 1.25, p.y);" +
+          "  float breeze = sin(uTime * 1.45 + p.x * 2.4 + p.z * 2.0) * 0.012 * swayMask;" +
+          "  p.x += breeze;" +
+          "  p.z += cos(uTime * 1.15 + p.y * 2.2) * 0.008 * swayMask;" +
+          "  vec4 worldP = uModel * vec4(p, 1.0);" +
+          "  vWorldPos = worldP.xyz;" +
+          "  vNorm = normalize((uModel * vec4(aNorm, 0.0)).xyz);" +
+          "  vUv = aUv;" +
+          "  vColA = aColA;" +
+          "  vColB = aColB;" +
+          "  vMat = aMat;" +
+          "  gl_Position = uMVP * vec4(p, 1.0);" +
+          "}";
+
+        const fsSrc =
+          "precision highp float;" +
+          "varying vec3 vNorm;" +
+          "varying vec3 vWorldPos;" +
+          "varying vec2 vUv;" +
+          "varying vec3 vColA;" +
+          "varying vec3 vColB;" +
+          "varying vec2 vMat;" +
+          "uniform vec3 uCamPos;" +
+          "void main() {" +
+          "  float nLen = length(vNorm);" +
+          "  vec3 safeN = nLen > 0.0001 ? (vNorm / nLen) : vec3(0.0, 1.0, 0.0);" +
+          "  vec3 N = gl_FrontFacing ? safeN : -safeN;" +
+          "  vec3 V = normalize(uCamPos - vWorldPos);" +
+          "  vec3 L1 = normalize(vec3(0.50, 0.82, 0.68));" +
+          "  vec3 L2 = normalize(vec3(-0.68, 0.44, -0.72));" +
+          "  vec3 L3 = normalize(vec3(-0.35, -0.45, 0.60));" +
+          "  float matType = vMat.x;" +
+          "  vec3 albedo;" +
+          "  float specPow = 18.0;" +
+          "  float specStr = 0.08;" +
+          "  float wrap = 0.44;" +
+          "  if (matType < 0.5) {" +
+          "    float gradT = smoothstep(0.08, 0.96, vUv.y);" +
+          "    albedo = mix(vColA, vColB, gradT);" +
+          "    float vein = sin((vUv.x - 0.5) * 32.0 + sin(vUv.y * 5.2) * 1.1) * 0.5 + 0.5;" +
+          "    albedo *= 0.955 + 0.065 * vein * sin(vUv.y * 3.14159);" +
+          "    float heartAO = mix(0.62, 1.06, smoothstep(0.0, 0.56, vUv.y));" +
+          "    albedo *= heartAO;" +
+          "    specPow = 18.0; specStr = 0.09; wrap = 0.48;" +
+          "  } else if (matType < 1.5) {" +
+          "    albedo = mix(vColA, vColB, smoothstep(0.0, 1.0, vUv.y));" +
+          "    float midrib = exp(-pow((vUv.x - 0.5) * 9.0, 2.0));" +
+          "    albedo = mix(albedo, albedo * 1.16, midrib * 0.45);" +
+          "    specPow = 28.0; specStr = 0.14; wrap = 0.36;" +
+          "  } else if (matType < 2.5) {" +
+          "    float paperT = smoothstep(0.05, 0.95, vUv.y);" +
+          "    albedo = mix(vColA, vColB, paperT);" +
+          "    float grain = sin(vUv.x * 160.0) * sin(vUv.y * 160.0) * 0.014;" +
+          "    albedo += grain;" +
+          "    float goldTrim = smoothstep(0.952, 0.978, vUv.y);" +
+          "    albedo = mix(albedo, vec3(0.95, 0.80, 0.48), goldTrim * 0.90);" +
+          "    specPow = mix(12.0, 48.0, goldTrim);" +
+          "    specStr = mix(0.05, 0.38, goldTrim);" +
+          "    wrap = 0.38;" +
+          "  } else if (matType < 3.5) {" +
+          "    float silkBand = sin(vUv.y * 3.14159);" +
+          "    albedo = mix(vColA, vColB, 0.25 + 0.55 * silkBand);" +
+          "    specPow = 42.0; specStr = 0.36; wrap = 0.35;" +
+          "  } else {" +
+          "    albedo = mix(vColA, vColB, smoothstep(0.0, 1.0, vUv.y));" +
+          "    specPow = 54.0; specStr = 0.45; wrap = 0.32;" +
+          "  }" +
+          "  float diff1 = clamp((dot(N, L1) + wrap) / (1.0 + wrap), 0.0, 1.0);" +
+          "  float diff2 = clamp((dot(N, L2) + 0.35) / 1.35, 0.0, 1.0);" +
+          "  float diff3 = clamp((dot(N, L3) + 0.4) / 1.4, 0.0, 1.0);" +
+          "  vec3 H1 = normalize(L1 + V);" +
+          "  float spec1 = pow(max(dot(N, H1), 0.0), specPow) * specStr;" +
+          "  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.6);" +
+          "  float sss = (matType < 0.5) ? (pow(clamp(dot(-L2, V), 0.0, 1.0), 2.4) * 0.28 + max(0.0, -dot(N, L1)) * 0.22) : 0.0;" +
+          "  vec3 lighting = vec3(0.34, 0.29, 0.29)" +
+          "    + vec3(0.94, 0.85, 0.75) * diff1" +
+          "    + vec3(0.46, 0.34, 0.28) * diff2" +
+          "    + vec3(0.24, 0.20, 0.23) * diff3;" +
+          "  vec3 color = albedo * lighting" +
+          "    + albedo * vec3(1.16, 0.82, 0.64) * sss" +
+          "    + vec3(1.0, 0.93, 0.80) * spec1" +
+          "    + vec3(1.0, 0.89, 0.72) * fresnel * (matType < 0.5 ? 0.18 : 0.13);" +
+          "  color = color / (color + vec3(0.52));" +
+          "  color = pow(clamp(color, 0.0, 1.0), vec3(1.04));" +
+          "  gl_FragColor = vec4(color, 1.0);" +
+          "}";
+
+        function compileShader(type, source) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, source);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            console.error("Shader error:", gl.getShaderInfoLog(sh));
+            return null;
+          }
+          return sh;
+        }
+
+        const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return false;
+
+        glProgram = gl.createProgram();
+        gl.attachShader(glProgram, vs);
+        gl.attachShader(glProgram, fs);
+        gl.linkProgram(glProgram);
+        if (!gl.getProgramParameter(glProgram, gl.LINK_STATUS)) {
+          console.error("Link error:", gl.getProgramInfoLog(glProgram));
+          return false;
+        }
+
+        glAttribs = {
+          aPos: gl.getAttribLocation(glProgram, "aPos"),
+          aNorm: gl.getAttribLocation(glProgram, "aNorm"),
+          aUv: gl.getAttribLocation(glProgram, "aUv"),
+          aColA: gl.getAttribLocation(glProgram, "aColA"),
+          aColB: gl.getAttribLocation(glProgram, "aColB"),
+          aMat: gl.getAttribLocation(glProgram, "aMat")
+        };
+
+        glUniforms = {
+          uMVP: gl.getUniformLocation(glProgram, "uMVP"),
+          uModel: gl.getUniformLocation(glProgram, "uModel"),
+          uTime: gl.getUniformLocation(glProgram, "uTime"),
+          uCamPos: gl.getUniformLocation(glProgram, "uCamPos")
+        };
+
+        const rawChunks = buildBouquetGeometry();
+        glChunks = rawChunks.map(function (ch) {
+          const vbo = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+          gl.bufferData(gl.ARRAY_BUFFER, ch.verts, gl.STATIC_DRAW);
+
+          const ibo = gl.createBuffer();
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, ch.indices, gl.STATIC_DRAW);
+
+          return { vbo: vbo, ibo: ibo, count: ch.indices.length };
+        });
+
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LEQUAL);
+        gl.clearColor(0, 0, 0, 0);
+        return true;
+      }
+
+      function getCameraDistance(aspect) {
+        // Jarak kamera responsif agar seluruh buket, bunga rimbun, dan 4 kartu tampil utuh di desktop, tablet, maupun HP
+        return Math.max(5.55, 4.75 / Math.max(0.42, aspect));
+      }
+
+      function renderBouquet3D(timeSec) {
+        if (!gl || !glProgram) return;
+
+        const w = gardenWidth;
+        const h = gardenHeight;
+        const aspect = w / Math.max(1, h);
+        const camDist = getCameraDistance(aspect);
+        const camY = 0.24;
+
+        gl.viewport(0, 0, bouquetCanvas.width, bouquetCanvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(glProgram);
+
+        // Gerak napas/melayang sangat halus pada buket
+        const floatY = Math.sin(timeSec * 1.15) * 0.025;
+        const proj = mat4Perspective((36 * Math.PI) / 180, aspect, 0.2, 40.0);
+        const view = mat4Translate(0, -camY, -camDist);
+        const model = mat4Multiply(
+          mat4Translate(0, floatY, 0),
+          mat4Multiply(mat4RotateX(bouquetState.rotX), mat4RotateY(bouquetState.rotY))
+        );
+        const mvp = mat4Multiply(proj, mat4Multiply(view, model));
+
+        gl.uniformMatrix4fv(glUniforms.uMVP, false, mvp);
+        gl.uniformMatrix4fv(glUniforms.uModel, false, model);
+        gl.uniform1f(glUniforms.uTime, timeSec);
+        gl.uniform3f(glUniforms.uCamPos, 0, camY, camDist);
+
+        const strideBytes = 16 * 4;
+        for (let i = 0; i < glChunks.length; i++) {
+          const ch = glChunks[i];
+          gl.bindBuffer(gl.ARRAY_BUFFER, ch.vbo);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ch.ibo);
+
+          gl.enableVertexAttribArray(glAttribs.aPos);
+          gl.vertexAttribPointer(glAttribs.aPos, 3, gl.FLOAT, false, strideBytes, 0);
+
+          gl.enableVertexAttribArray(glAttribs.aNorm);
+          gl.vertexAttribPointer(glAttribs.aNorm, 3, gl.FLOAT, false, strideBytes, 3 * 4);
+
+          gl.enableVertexAttribArray(glAttribs.aUv);
+          gl.vertexAttribPointer(glAttribs.aUv, 2, gl.FLOAT, false, strideBytes, 6 * 4);
+
+          gl.enableVertexAttribArray(glAttribs.aColA);
+          gl.vertexAttribPointer(glAttribs.aColA, 3, gl.FLOAT, false, strideBytes, 8 * 4);
+
+          gl.enableVertexAttribArray(glAttribs.aColB);
+          gl.vertexAttribPointer(glAttribs.aColB, 3, gl.FLOAT, false, strideBytes, 11 * 4);
+
+          gl.enableVertexAttribArray(glAttribs.aMat);
+          gl.vertexAttribPointer(glAttribs.aMat, 2, gl.FLOAT, false, strideBytes, 14 * 4);
+
+          gl.drawElements(gl.TRIANGLES, ch.count, gl.UNSIGNED_SHORT, 0);
+        }
+
+        // Proyeksikan posisi 4 kartu tepat di ujung tangkai emas 3D-nya
+        updateStemCardPositions(model, mvp, timeSec);
+      }
+
+      function updateStemCardPositions(model, mvp, timeSec) {
+        const w = gardenWidth;
+        const h = gardenHeight;
+
+        for (let i = 0; i < cardAnchorPoints3D.length; i++) {
+          const item = cardAnchorPoints3D[i];
+          const el = item.el;
+          if (!el) continue;
+
+          // Sinkronkan sway tangkai dengan vertex shader agar kartu menempel presisi
+          const swayMask = Math.max(0, Math.min(1, (item.y + 0.15) / 1.40));
+          const px = item.x + Math.sin(timeSec * 1.45 + item.x * 2.4 + item.z * 2.0) * 0.012 * swayMask;
+          const pz = item.z + Math.cos(timeSec * 1.15 + item.y * 2.2) * 0.008 * swayMask;
+          const py = item.y;
+
+          const worldP = transformPointMat4(model, px, py, pz);
+          const clipP = transformPointMat4(mvp, px, py, pz);
+          if (clipP.w <= 0.001) continue;
+
+          const ndcX = clipP.x / clipP.w;
+          const ndcY = clipP.y / clipP.w;
+
+          const rawX = (ndcX * 0.5 + 0.5) * w;
+          const rawY = (1 - (ndcY * 0.5 + 0.5)) * h;
+
+          // Gunakan kedalaman rotasi horizontal murni (bebas pengaruh rotX) agar kartu belakang
+          // benar-benar menghilang mulus di balik buket tanpa tumpang tindih dengan kartu depan
+          const cosY = Math.cos(bouquetState.rotY);
+          const sinY = Math.sin(bouquetState.rotY);
+          const horizZ = -sinY * px + cosY * pz;
+
+          const depthT = Math.max(0, Math.min(1, (horizZ + 0.90) / 1.80));
+          const scale = 0.78 + depthT * 0.26;
+          const isBehind = horizZ < 0.04;
+          let opacity = 1;
+          if (horizZ < 0.06) {
+            opacity = Math.max(0, Math.min(1, (horizZ + 0.16) / 0.22));
+          }
+          const isOccluded = opacity < 0.18;
+
+          // Jaga kartu tidak terpotong di tepi layar HP yang sempit
+          const cardHalfW = (el.offsetWidth * scale) * 0.5;
+          const clampedX = Math.max(cardHalfW + 10, Math.min(w - cardHalfW - 10, rawX));
+          const clampedY = Math.max(el.offsetHeight * scale + 12, Math.min(h - 14, rawY));
+
+          const tilt = item.card.tiltDeg * (0.65 + 0.35 * Math.sin(timeSec * 1.3 + i));
+          el.style.transform =
+            "translate3d(" + clampedX.toFixed(1) + "px, " + clampedY.toFixed(1) + "px, 0) " +
+            "translate(-50%, -100%) " +
+            "scale(" + scale.toFixed(3) + ") " +
+            "rotate(" + tilt.toFixed(2) + "deg)";
+
+          el.style.opacity = opacity.toFixed(3);
+          el.style.visibility = opacity <= 0.01 ? "hidden" : "visible";
+          el.style.zIndex = String(isBehind ? (10 + Math.round(depthT * 8)) : (30 + Math.round(depthT * 8)));
+          el.classList.toggle("behind-bouquet", isBehind);
+          el.classList.toggle("occluded", isOccluded);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         7C. INTERAKSI PUTAR HORIZONTAL & KLIK 4 KARTU
+         --------------------------------------------------------- */
+      function openCardModal(label) {
+        bouquetState.modalOpen = true;
+        bouquetState.velY = 0;
+        cardModalTitle.textContent = label;
+        cardModal.classList.add("open");
+        cardModal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeCardModal() {
+        bouquetState.modalOpen = false;
+        cardModal.classList.remove("open");
+        cardModal.setAttribute("aria-hidden", "true");
+      }
+
+      function bindBouquetInteractions() {
+        function onPointerDown(e) {
+          if (bouquetState.modalOpen) return;
+          if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+          bouquetState.isDragging = true;
+          bouquetState.pointerId = e.pointerId;
+          bouquetState.lastX = e.clientX;
+          bouquetState.lastY = e.clientY;
+          bouquetState.dragDistance = 0;
+          bouquetState.velY = 0;
+          bouquetState.lastInteractionTime = performance.now();
+          bouquetCanvas.classList.add("dragging");
+        }
+
+        function onPointerMove(e) {
+          if (!bouquetState.isDragging || e.pointerId !== bouquetState.pointerId) return;
+          const dx = e.clientX - bouquetState.lastX;
+          const dy = e.clientY - bouquetState.lastY;
+          bouquetState.lastX = e.clientX;
+          bouquetState.lastY = e.clientY;
+          bouquetState.dragDistance += Math.hypot(dx, dy);
+
+          // Putaran horizontal 360 derajat yang responsif di desktop maupun HP
+          const sensitivity = window.innerWidth < 640 ? 0.0095 : 0.0068;
+          const deltaRotY = dx * sensitivity;
+          bouquetState.rotY += deltaRotY;
+          bouquetState.velY = deltaRotY;
+
+          // Sedikit kemiringan vertikal halus yang tetap kembali anggun
+          bouquetState.targetRotX = Math.max(-0.08, Math.min(0.36, bouquetState.targetRotX + dy * 0.0022));
+          bouquetState.lastInteractionTime = performance.now();
+        }
+
+        function onPointerUp(e) {
+          if (!bouquetState.isDragging || e.pointerId !== bouquetState.pointerId) return;
+          bouquetState.isDragging = false;
+          bouquetState.pointerId = null;
+          bouquetCanvas.classList.remove("dragging");
+        }
+
+        bouquetCanvas.addEventListener("pointerdown", onPointerDown);
+        stemCardEls.forEach(function (btn, idx) {
+          btn.addEventListener("pointerdown", onPointerDown);
+          btn.addEventListener("click", function (e) {
+            if (bouquetState.dragDistance > 8) {
+              e.preventDefault();
+              return;
+            }
+            const cardInfo = STEM_CARDS[idx];
+            if (cardInfo) {
+              openCardModal(cardInfo.label);
+            }
+          });
+        });
+
+        window.addEventListener("pointermove", onPointerMove, { passive: true });
+        window.addEventListener("pointerup", onPointerUp, { passive: true });
+        window.addEventListener("pointercancel", onPointerUp, { passive: true });
+
+        // Dukungan scroll horizontal trackpad/mouse & tombol panah kiri/kanan
+        pageTwo.addEventListener("wheel", function (e) {
+          if (bouquetState.modalOpen) return;
+          const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+          bouquetState.velY += delta * 0.00028;
+          bouquetState.lastInteractionTime = performance.now();
+        }, { passive: true });
+
+        window.addEventListener("keydown", function (e) {
+          if (pageTwo.classList.contains("hidden")) return;
+          if (e.key === "Escape" && bouquetState.modalOpen) {
+            closeCardModal();
+            return;
+          }
+          if (bouquetState.modalOpen) return;
+          if (e.key === "ArrowLeft") {
+            bouquetState.velY -= 0.032;
+            bouquetState.lastInteractionTime = performance.now();
+          } else if (e.key === "ArrowRight") {
+            bouquetState.velY += 0.032;
+            bouquetState.lastInteractionTime = performance.now();
+          }
+        });
+
+        cardModalClose.addEventListener("click", closeCardModal);
+        cardModal.addEventListener("click", function (e) {
+          if (e.target === cardModal) closeCardModal();
+        });
+      }
+
+      function resizeGardenCanvases() {
+        if (!gardenInitialized) return;
+        const rect = pageTwo.getBoundingClientRect();
+        gardenWidth = Math.max(1, Math.round(rect.width || window.innerWidth));
+        gardenHeight = Math.max(1, Math.round(rect.height || window.innerHeight));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        gardenCanvas.width = Math.floor(gardenWidth * dpr);
+        gardenCanvas.height = Math.floor(gardenHeight * dpr);
+        gardenCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        petalsOverlayCanvas.width = Math.floor(gardenWidth * dpr);
+        petalsOverlayCanvas.height = Math.floor(gardenHeight * dpr);
+        petalsCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        bouquetCanvas.width = Math.floor(gardenWidth * dpr);
+        bouquetCanvas.height = Math.floor(gardenHeight * dpr);
+
+        populateGarden(gardenWidth, gardenHeight);
+      }
+
+      function startGardenLoop() {
+        if (gardenRafId) cancelAnimationFrame(gardenRafId);
+        let prevTs = performance.now();
+        gardenStartTime = prevTs;
+
+        function tick(ts) {
+          if (pageTwo.classList.contains("hidden")) {
+            gardenRafId = null;
+            return;
+          }
+          const dtSec = Math.min(0.05, Math.max(0.001, (ts - prevTs) / 1000));
+          prevTs = ts;
+          const timeSec = (ts - gardenStartTime) / 1000;
+
+          // Fisika inersia putaran horizontal yang lembut
+          if (!bouquetState.isDragging) {
+            bouquetState.rotY += bouquetState.velY;
+            bouquetState.velY *= Math.pow(0.925, dtSec * 60);
+            if (Math.abs(bouquetState.velY) < 0.00015) bouquetState.velY = 0;
+
+            // Kembalikan sudut vertikal perlahan ke sudut pandang ideal (+0.23 rad)
+            bouquetState.targetRotX += (0.23 - bouquetState.targetRotX) * Math.min(1, dtSec * 2.2);
+
+            // Putaran pelan alami setelah jeda interaksi (memberi kesan hidup & mengajak diputar)
+            if (!bouquetState.modalOpen && ts - bouquetState.lastInteractionTime > 2600) {
+              bouquetState.rotY += 0.095 * dtSec;
+            }
+          }
+          bouquetState.rotX += (bouquetState.targetRotX - bouquetState.rotX) * Math.min(1, dtSec * 9.0);
+
+          drawGardenScene(timeSec, dtSec);
+          renderBouquet3D(timeSec);
+
+          gardenRafId = requestAnimationFrame(tick);
+        }
+
+        gardenRafId = requestAnimationFrame(tick);
+      }
+
+      function initGardenExperience() {
+        if (!gardenInitialized) {
+          gardenInitialized = true;
+          buildFlowerSprites();
+          initBouquetWebGL();
+          bindBouquetInteractions();
+          resizeGardenCanvases();
+        } else {
+          resizeGardenCanvases();
+        }
+        bouquetState.lastInteractionTime = performance.now();
+        startGardenLoop();
       }
 
       /* =========================================================
@@ -1423,14 +3687,24 @@
       retryMicBtn.addEventListener("click", function () {
         startMicrophone(true);
       });
-      replayBtn.addEventListener("click", resetExperience);
-      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("resize", function () {
+        resizeCanvas();
+        resizeGardenCanvases();
+      });
 
-      // Inisialisasi awal: langsung bangun 23 lilin & coba aktifkan mikrofon otomatis
+      // Inisialisasi awal
       resizeCanvas();
       buildCandles();
-      autoInitMicrophone();
+      if (window.location.hash === "#garden" || window.location.hash === "#garden-180") {
+        if (window.location.hash === "#garden-180") {
+          bouquetState.rotY = Math.PI;
+        }
+        goToNextPage(true);
+      } else {
+        autoInitMicrophone();
+      }
     })();
   </script>
 </body>
+
 </html>
