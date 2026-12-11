@@ -1170,10 +1170,10 @@
           const source = audioCtx.createMediaStreamSource(micStream);
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 1024;
-          // Batasi rentang desibel ketat agar desis ruangan sunyi & suara kipas/AC terbaca mendekati nol
-          analyser.minDecibels = -58;
-          analyser.maxDecibels = -8;
-          analyser.smoothingTimeConstant = 0.42;
+          // Rentang desibel seimbang: desis ruangan rendah, tiupan jarak wajar tetap kuat terbaca
+          analyser.minDecibels = -64;
+          analyser.maxDecibels = -10;
+          analyser.smoothingTimeConstant = 0.45;
           source.connect(analyser);
 
           retryMicBtn.classList.add("hidden");
@@ -1311,17 +1311,17 @@
         }
         const airBandAvg = airSum / Math.max(1, airEnd - airStart + 1);
 
-        // 3. Rasio sebaran broadband (angin tiupan menyebar lebar, beda dengan dengung AC/nada tunggal)
-        const spreadEnd = Math.min(binCount - 1, Math.ceil(5500 / hzPerBin));
+        // 3. Rasio sebaran broadband (60 Hz - 3500 Hz agar tidak terhalang filter high-cut mikrofon HP)
+        const spreadEnd = Math.min(binCount - 1, Math.ceil(3500 / hzPerBin));
         let activeBins = 0;
         const totalSpreadBins = Math.max(1, spreadEnd - lowStart + 1);
         for (let i = lowStart; i <= spreadEnd; i++) {
-          if (freqData[i] > 20) activeBins++;
+          if (freqData[i] > 14) activeBins++;
         }
         const activeRatio = activeBins / totalSpreadBins;
 
-        const windEnergy = lowBandAvg * 0.62 + airBandAvg * 0.38;
-        const rmsScaled = rms * 280;
+        const windEnergy = lowBandAvg * 0.60 + airBandAvg * 0.40;
+        const rmsScaled = rms * 270;
         const blowSignal = windEnergy * 0.58 + rmsScaled * 0.42;
 
         // Tahap 3: Kalibrasi suara ruangan nyata selama 1.0 detik (mempelajari rata-rata & puncak kebisingan sekitar)
@@ -1331,9 +1331,8 @@
             baselineRms = rms;
             baselinePeak = peak;
           } else {
-            // Gunakan pelacakan puncak lembut agar lonjakan suara ruangan biasa ikut masuk baseline
-            const upAlpha = Math.min(1, dt * 6.0);
-            const downAlpha = Math.min(1, dt * 1.5);
+            const upAlpha = Math.min(1, dt * 5.0);
+            const downAlpha = Math.min(1, dt * 1.8);
             baselineNoise += (blowSignal - baselineNoise) * (blowSignal > baselineNoise ? upAlpha : downAlpha);
             baselineRms += (rms - baselineRms) * (rms > baselineRms ? upAlpha : downAlpha);
             baselinePeak += (peak - baselinePeak) * (peak > baselinePeak ? upAlpha : downAlpha);
@@ -1352,55 +1351,55 @@
           micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
         }
 
-        // Ambang batas tegas untuk tiupan langsung ke mikrofon (tahan suara ruangan, kipas, & obrolan)
-        const rmsThreshold = Math.min(0.30, Math.max(0.095, baselineRms * 2.8 + 0.045));
-        const peakThreshold = Math.min(0.70, Math.max(0.26, baselinePeak * 2.0 + 0.11));
-        const signalThreshold = Math.min(142, Math.max(56, baselineNoise + 32));
+        // Ambang batas titik tengah (tahan suara ruangan/preamp HP, responsif saat ditiup wajar)
+        const rmsThreshold = Math.min(0.18, Math.max(0.058, baselineRms * 2.4 + 0.028));
+        const peakThreshold = Math.min(0.46, Math.max(0.15, baselinePeak * 1.75 + 0.065));
+        const signalThreshold = Math.min(95, Math.max(44, baselineNoise + 24));
         const isBlowingNow = (
           rms > rmsThreshold &&
           peak > peakThreshold &&
           blowSignal > signalThreshold &&
-          activeRatio >= 0.28
+          activeRatio >= 0.16
         );
 
         if (isBlowingNow) {
           blowGapSec = 0;
           sustainedBlowSec += dt;
 
-          const excessSig = Math.min(1, (blowSignal - signalThreshold) / 58);
-          const excessRms = Math.min(1, (rms - rmsThreshold) / 0.18);
+          const excessSig = Math.min(1, (blowSignal - signalThreshold) / 48);
+          const excessRms = Math.min(1, (rms - rmsThreshold) / 0.14);
           const intensity = Math.max(excessSig, excessRms);
 
-          // Wajib hembusan terus-menerus minimal 220ms sebelum progress mulai naik
-          // (mengabaikan ketukan jari, batuk, gesekan HP, dan ucapan singkat)
-          if (sustainedBlowSec >= 0.22) {
-            const fillRatePerSec = 74 + intensity * 68; // ~0.75s - 1.3s tiupan konsisten untuk memadamkan 23 lilin
+          // Wajib hembusan terus-menerus minimal 150ms sebelum progress mulai naik
+          if (sustainedBlowSec >= 0.15) {
+            const fillRatePerSec = 82 + intensity * 78; // ~0.7s - 1.15s tiupan konsisten
             blowProgress = Math.min(100, blowProgress + fillRatePerSec * dt);
             micPromptText.textContent = "Terus tiup sedikit lagi...";
-            updateFlameReaction(0.42 + intensity * 0.58);
+            updateFlameReaction(0.38 + intensity * 0.62);
           } else {
-            updateFlameReaction(0.16 + intensity * 0.24);
+            updateFlameReaction(0.18 + intensity * 0.25);
           }
         } else {
-          // Adaptasi berkelanjutan jika kebisingan ruangan berubah (mis. kipas/AC atau geser posisi HP)
-          if (blowProgress < 12) {
-            const adapt = Math.min(0.08, dt * 0.55);
+          // Adaptasi berkelanjutan jika kebisingan ruangan berubah
+          if (blowProgress < 10) {
+            const adapt = Math.min(0.07, dt * 0.5);
             baselineNoise = baselineNoise * (1 - adapt) + blowSignal * adapt;
             baselineRms = baselineRms * (1 - adapt) + rms * adapt;
             baselinePeak = baselinePeak * (1 - adapt) + peak * adapt;
           }
 
           blowGapSec += dt;
-          if (blowGapSec > 0.13) {
+          if (blowGapSec > 0.15) {
             sustainedBlowSec = 0;
           }
 
-          // Turun cepat jika tiupan terhenti agar suara sesaat tidak menumpuk hingga 100%
-          blowProgress = Math.max(0, blowProgress - 115 * dt);
+          blowProgress = Math.max(0, blowProgress - 78 * dt);
           if (blowProgress < 8 && audioCtx && audioCtx.state === "running") {
             micPromptText.textContent = "Mikrofon aktif — tiup lilinnya 🕯️";
           }
-          updateFlameReaction(blowProgress / 150);
+          // Api tetap bergoyang lembut jika hembusan pelan mulai terasa
+          const gentleHint = (rms > rmsThreshold * 0.72 && blowSignal > signalThreshold * 0.75) ? 0.18 : 0;
+          updateFlameReaction(Math.max(gentleHint, blowProgress / 145));
         }
 
         if (blowProgress >= 100) {
