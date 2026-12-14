@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Next Chapter — Annisa's 23rd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      /* Palet Cokelat Bumi, Senja Plum & Emas Hangat (selaras dengan index.html, letter.html & memories.html) */
+      --earth-deep: #3B251B;
+      --earth-mid: #583D2B;
+      --earth-warm: #75513C;
+      --leather-top: #6E4733;
+      --leather-mid: #523324;
+      --leather-deep: #372017;
+
+      /* Kertas Buku Pusaka */
+      --page-top: #FFFDF8;
+      --page-mid: #FAF0E1;
+      --page-edge: #EFE0C9;
+      --ink-deep: #372119;
+      --ink-body: #482D22;
+      --ink-soft: #7A5848;
+
+      /* Aksen Emas & Mawar */
+      --gold: #C89346;
+      --gold-bright: #F2C97D;
+      --gold-pale: #FCE7BA;
+      --rose-velvet: #8E2C47;
+      --rose-blush: #D97E96;
+      --terracotta: #C26E50;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: radial-gradient(circle at 50% 42%, #6B4938 0%, #4C3128 54%, #2F1D1B 100%);
+      color: var(--ink-body);
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body:not(.book-opened) {
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Kanvas Langit Senja Dinamis & Bunga Mengambang */
+    #chapterSkyCanvas,
+    #ambientPetalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #chapterSkyCanvas {
+      z-index: 1;
+    }
+
+    #ambientPetalsCanvas {
+      z-index: 35;
+    }
+
+    /* =========================================================
+       TAHAP 1: SAMPUL BUKU KULIT HARDCOVER BERTINTA EMAS
+       ========================================================= */
+    .cover-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.2rem, 3.5vw, 2.2rem);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cover-stage.opening {
+      pointer-events: none;
+    }
+
+    .cover-stage.dismissed {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .book-cover-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      perspective: 1800px;
+      outline: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .book-cover-btn:hover {
+      transform: translateY(-7px) scale(1.018);
+    }
+
+    .book-cover-btn:focus-visible .hardcover-shell {
+      box-shadow: 0 0 0 3px var(--gold-bright), 0 34px 72px rgba(18, 8, 6, 0.65);
+    }
+
+    /* Cahaya aura hangat di balik buku */
+    .book-halo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 124%;
+      height: 118%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 201, 125, 0.32) 0%, rgba(201, 123, 89, 0.14) 48%, transparent 72%);
+      filter: blur(18px);
+      pointer-events: none;
+      animation: haloBreath 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes haloBreath {
+      from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    /* Blok 3D Buku Hardcover Tertutup */
+    .hardcover-shell {
+      position: relative;
+      width: min(82vw, 358px);
+      aspect-ratio: 3 / 4.18;
+      border-radius: 7px 20px 20px 7px;
+      background: linear-gradient(155deg, #FFFDF8 0%, #EFE0C8 100%);
+      box-shadow:
+        0 34px 72px rgba(16, 7, 5, 0.62),
+        0 10px 22px rgba(16, 7, 5, 0.38),
+        10px 8px 0 -2px #EAE0CE,
+        11px 8px 0 -1px rgba(168, 126, 74, 0.45),
+        16px 12px 0 -3px #DECBB1,
+        17px 12px 0 -2px rgba(132, 95, 71, 0.55);
+      transform-style: preserve-3d;
+    }
+
+    /* Pita pembatas sutra mawar menjuntai di bawah buku */
+    .cover-ribbon {
+      position: absolute;
+      bottom: -36px;
+      right: 54px;
+      width: 24px;
+      height: 44px;
+      background: linear-gradient(180deg, #7A233B 0%, #A33A56 62%, #7D263E 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+      filter: drop-shadow(0 6px 10px rgba(16, 6, 5, 0.45));
+      z-index: 0;
+      transition: transform 0.5s ease;
+    }
+
+    .book-cover-btn:hover .cover-ribbon {
+      transform: translateY(3px);
+    }
+
+    /* Lembar depan hardcover (berputar terbuka 3D saat diklik) */
+    .hardcover-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 7px 20px 20px 7px;
+      background:
+        radial-gradient(circle at 30% 16%, rgba(242, 201, 125, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 80% 88%, rgba(166, 63, 91, 0.18) 0%, transparent 50%),
+        linear-gradient(155deg, var(--leather-top) 0%, var(--leather-mid) 48%, var(--leather-deep) 100%);
+      border: 1.5px solid rgba(242, 201, 125, 0.48);
+      box-shadow:
+        inset 18px 0 28px rgba(24, 11, 7, 0.42),
+        inset -2px 0 8px rgba(255, 232, 192, 0.14);
+      padding: clamp(1.4rem, 4vw, 2.05rem) clamp(1.25rem, 3.6vw, 1.85rem) clamp(1.4rem, 4vw, 2.05rem) clamp(2rem, 5.2vw, 2.6rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      transform-origin: 0% 50%;
+      transition: transform 0.95s cubic-bezier(0.32, 0.08, 0.24, 1), box-shadow 0.95s ease;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .cover-stage.opening .hardcover-front {
+      transform: rotateY(-135deg);
+      box-shadow: -20px 28px 56px rgba(14, 6, 4, 0.5);
+    }
+
+    /* Tekstur jilid punggung buku di sisi kiri sampul */
+    .hardcover-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      background: linear-gradient(90deg, #2D1911 0%, #5B3827 38%, #3B2217 75%, #27150E 100%);
+      border-right: 1px solid rgba(242, 201, 125, 0.34);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 28px 0;
+      pointer-events: none;
+    }
+
+    .spine-band {
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, rgba(168, 120, 48, 0.55), rgba(247, 214, 144, 0.92), rgba(168, 120, 48, 0.5));
+      box-shadow: 0 1px 3px rgba(16, 7, 5, 0.65);
+    }
+
+    /* Bingkai garis emas emboss di dalam sampul */
+    .cover-gold-frame {
+      position: absolute;
+      inset: 14px 14px 14px 34px;
+      border-radius: 4px 13px 13px 4px;
+      border: 1px solid rgba(242, 201, 125, 0.48);
+      box-shadow: inset 0 0 0 4px rgba(242, 201, 125, 0.08);
+      pointer-events: none;
+    }
+
+    .cover-corner-svg {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: var(--gold-bright);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .cover-corner-svg.tl { top: 18px; left: 38px; }
+    .cover-corner-svg.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+    .cover-corner-svg.bl { bottom: 18px; left: 38px; transform: scaleY(-1); }
+    .cover-corner-svg.br { bottom: 18px; right: 18px; transform: scale(-1); }
+
+    .cover-top-ornament {
+      position: relative;
+      z-index: 2;
+      margin-top: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--gold-bright);
+      opacity: 0.9;
+    }
+
+    .cover-orn-line {
+      width: 34px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
+    .cover-emblem {
+      position: relative;
+      z-index: 2;
+      width: clamp(72px, 18vw, 94px);
+      height: clamp(72px, 18vw, 94px);
+      color: var(--gold-bright);
+      filter: drop-shadow(0 4px 14px rgba(242, 201, 125, 0.28));
+    }
+
+    .cover-title-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.72rem;
+    }
+
+    .cover-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.05rem, 6.2vw, 2.7rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      background: linear-gradient(180deg, #FFF7DF 0%, #F2C97D 54%, #D49A45 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 8px rgba(20, 8, 5, 0.48));
+    }
+
+    .cover-subtitle {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(0.95rem, 2.7vw, 1.12rem);
+      font-style: italic;
+      line-height: 1.45;
+      color: #F6E6D0;
+      max-width: 24ch;
+      opacity: 0.94;
+    }
+
+    .cover-bottom-crest {
+      position: relative;
+      z-index: 2;
+      margin-bottom: 0.35rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      opacity: 0.82;
+    }
+
+    /* Halaman pembuka di balik sampul yang mengintip saat sampul dibuka */
+    .hardcover-inside-peek {
+      position: absolute;
+      inset: 4px 4px 4px 20px;
+      border-radius: 3px 16px 16px 3px;
+      background: linear-gradient(160deg, var(--page-top) 0%, var(--page-mid) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      z-index: 1;
+    }
+
+    .cover-hint {
+      margin-top: clamp(2.1rem, 4.8vh, 2.9rem);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.56rem 1.35rem;
+      border-radius: 999px;
+      background: rgba(58, 36, 28, 0.72);
+      border: 1px solid rgba(242, 201, 125, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FDF5EC;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(0.96rem, 2.8vw, 1.12rem);
+      font-style: italic;
+      letter-spacing: 0.03em;
+      box-shadow: 0 12px 28px rgba(16, 7, 5, 0.38);
+      animation: hintFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes hintFloat {
+      0%, 100% { transform: translateY(0); opacity: 0.88; }
+      50% { transform: translateY(-3px); opacity: 1; }
+    }
+
+    /* =========================================================
+       TAHAP 2: BUKU TERBUKA 3D DENGAN ANIMASI BALIK HALAMAN
+       ========================================================= */
+    .reader-stage {
+      position: relative;
+      z-index: 20;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.2rem, 3.2vh, 2.4rem) clamp(0.85rem, 3vw, 2.2rem) clamp(1.6rem, 4vh, 2.6rem);
+      opacity: 0;
+      transform: translateY(22px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.book-opened .reader-stage {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Header tipis elegan di atas buku */
+    .reader-masthead {
+      text-align: center;
+      margin-bottom: clamp(0.9rem, 2.2vh, 1.5rem);
+      max-width: 680px;
+    }
+
+    .masthead-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.6rem, 4.4vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: #FDF5EC;
+      text-shadow: 0 3px 16px rgba(20, 9, 7, 0.55);
+    }
+
+    .masthead-title em {
+      font-style: italic;
+      color: var(--gold-bright);
+      font-weight: 500;
+    }
+
+    .masthead-subtitle {
+      margin-top: 0.35rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(0.95rem, 2.6vw, 1.16rem);
+      font-style: italic;
+      color: #F2DFC8;
+      opacity: 0.92;
+      text-shadow: 0 2px 10px rgba(20, 9, 7, 0.45);
+    }
+
+    /* Rangka Buku Hardcover Terbuka */
+    .open-book-frame {
+      position: relative;
+      width: min(96vw, 1020px);
+      padding: clamp(9px, 1.5vw, 14px);
+      border-radius: 22px;
+      background: linear-gradient(155deg, #6B4431 0%, #4E2F21 48%, #351E15 100%);
+      border: 1.5px solid rgba(242, 201, 125, 0.44);
+      box-shadow:
+        0 34px 78px rgba(14, 6, 4, 0.62),
+        0 10px 24px rgba(14, 6, 4, 0.36),
+        inset 0 1px 0 rgba(255, 236, 198, 0.24);
+      perspective: 2200px;
+    }
+
+    /* Pita sutra penanda halaman menjuntai dari punggung tengah buku */
+    .open-ribbon {
+      position: absolute;
+      bottom: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 36px;
+      background: linear-gradient(180deg, #7A233B 0%, #A93E5A 65%, #7E263F 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+      filter: drop-shadow(0 6px 10px rgba(16, 6, 5, 0.45));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Tumpukan kertas 2 sisi (Desktop: Kiri Ilustrasi Botanis + Kanan Teks Cerita) */
+    .book-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      min-height: clamp(400px, 54vh, 505px);
+      border-radius: 13px;
+      background: linear-gradient(175deg, var(--page-top) 0%, var(--page-mid) 60%, var(--page-edge) 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(200, 147, 70, 0.36),
+        0 4px 0 -1px #E6D5BC,
+        0 7px 0 -2px #D6C1A4;
+      overflow: hidden;
+    }
+
+    /* Garis lipatan punggung buku di tengah (gutter shadow realistis) */
+    .book-gutter {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 44%;
+      width: 44px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg,
+        rgba(78, 48, 32, 0) 0%,
+        rgba(78, 48, 32, 0.14) 38%,
+        rgba(56, 33, 21, 0.24) 50%,
+        rgba(78, 48, 32, 0.12) 64%,
+        rgba(78, 48, 32, 0) 100%);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Lembar Kertas Animasi 3D saat membalik halaman */
+    .page-turn-sheet {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 44%;
+      width: 56%;
+      transform-origin: 0% 50%;
+      background: linear-gradient(90deg, #E8D5BC 0%, #FFFDF8 14%, #FAF0E1 86%, #EAD7BE 100%);
+      box-shadow: -8px 0 28px rgba(42, 24, 16, 0.28);
+      border-left: 1px solid rgba(200, 147, 70, 0.32);
+      pointer-events: none;
+      z-index: 15;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .page-turn-sheet.turning-next {
+      visibility: visible;
+      animation: turnPageNext 0.64s cubic-bezier(0.42, 0.08, 0.22, 1) forwards;
+    }
+
+    .page-turn-sheet.turning-prev {
+      visibility: visible;
+      animation: turnPagePrev 0.64s cubic-bezier(0.42, 0.08, 0.22, 1) forwards;
+    }
+
+    @keyframes turnPageNext {
+      0% { opacity: 0.96; transform: rotateY(0deg); }
+      45% { opacity: 1; transform: rotateY(-92deg); box-shadow: -18px 0 36px rgba(34, 18, 12, 0.38); }
+      100% { opacity: 0; transform: rotateY(-180deg); }
+    }
+
+    @keyframes turnPagePrev {
+      0% { opacity: 0.96; transform: rotateY(-180deg); }
+      55% { opacity: 1; transform: rotateY(-88deg); box-shadow: 18px 0 36px rgba(34, 18, 12, 0.38); }
+      100% { opacity: 0; transform: rotateY(0deg); }
+    }
+
+    /* HALAMAN KIRI: PLAT ILUSTRASI BOTANIS UNIK PER BAB */
+    .page-left {
+      position: relative;
+      padding: clamp(1.8rem, 3.6vw, 2.8rem) clamp(1.5rem, 3vw, 2.4rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.05rem;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(242, 201, 125, 0.16) 0%, transparent 62%),
+        linear-gradient(90deg, rgba(236, 219, 196, 0.32) 0%, transparent 18%, transparent 86%, rgba(84, 53, 35, 0.07) 100%);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .page-left::before {
+      content: "";
+      position: absolute;
+      inset: 14px 18px 14px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(200, 147, 70, 0.26);
+      pointer-events: none;
+    }
+
+    .chapter-roman {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .chapter-roman-line {
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .plate-art-wrap {
+      width: clamp(168px, 22vw, 232px);
+      height: clamp(168px, 22vw, 232px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .plate-art-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 8px 18px rgba(72, 42, 28, 0.12));
+    }
+
+    .plate-motif-caption {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.12rem, 2.2vw, 1.32rem);
+      font-style: italic;
+      color: var(--ink-soft);
+      max-width: 22ch;
+      line-height: 1.4;
+    }
+
+    .plate-folio-left {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      opacity: 0.78;
+    }
+
+    /* HALAMAN KANAN: TEKS UTUH CERITA (100% VERBATIM) */
+    .page-right {
+      position: relative;
+      padding: clamp(1.5rem, 3vh, 2.45rem) clamp(1.7rem, 3.4vw, 2.75rem) clamp(2.1rem, 3.6vh, 2.85rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(217, 126, 150, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 14% 88%, rgba(242, 201, 125, 0.14) 0%, transparent 46%),
+        linear-gradient(270deg, rgba(232, 214, 190, 0.34) 0%, transparent 12%, transparent 90%, rgba(84, 53, 35, 0.08) 100%);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .page-right::before {
+      content: "";
+      position: absolute;
+      inset: 14px 14px 14px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(200, 147, 70, 0.26);
+      pointer-events: none;
+    }
+
+    .book-spread.swapping .page-left,
+    .book-spread.swapping .page-right {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Ornamen kecil bab di HP (karena di HP spread kiri menyatu rapi di atas) */
+    .mobile-chapter-head {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1.05rem;
+      text-align: center;
+    }
+
+    .mobile-art-mini {
+      width: 96px;
+      height: 96px;
+    }
+
+    .mobile-art-mini svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chapter-text-body {
+      position: relative;
+      z-index: 2;
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: clamp(0.97rem, 1.85vw, 1.08rem);
+      line-height: 1.92;
+      color: var(--ink-body);
+      text-align: left;
+    }
+
+    .chapter-text-body::first-letter {
+      float: left;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(3.15rem, 6.2vw, 4.1rem);
+      font-weight: 600;
+      line-height: 0.78;
+      padding-right: 0.5rem;
+      padding-top: 0.22rem;
+      color: var(--rose-velvet);
+      text-shadow: 0 2px 6px rgba(142, 44, 71, 0.14);
+    }
+
+    /* Paragraf 5 (Penutup): bingkai lembut hangat di dalam halaman */
+    .chapter-text-body.is-closing {
+      padding: clamp(1.1rem, 2.6vw, 1.65rem);
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(242, 201, 125, 0.22) 0%, transparent 65%),
+        rgba(255, 253, 249, 0.72);
+      border: 1px solid rgba(200, 147, 70, 0.34);
+      color: var(--ink-deep);
+      font-weight: 500;
+    }
+
+    .closing-crest-row {
+      margin-top: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--gold);
+    }
+
+    .closing-crest-row.hidden {
+      display: none;
+    }
+
+    /* Halaman 6 (Bonus Interaktif: Halaman Kosong Masa Depan untuk Menanam Bunga) */
+    .blank-future-canvas-wrap {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      min-height: clamp(310px, 44vh, 410px);
+      border-radius: 12px;
+      border: 1px dashed rgba(200, 147, 70, 0.45);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 253, 248, 0.85) 0%, rgba(249, 239, 223, 0.52) 100%);
+      overflow: hidden;
+      cursor: crosshair;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.4rem;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .blank-future-canvas-wrap.hidden {
+      display: none;
+    }
+
+    .blank-prompt {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.55s ease;
+      max-width: 28ch;
+    }
+
+    .blank-prompt.faded {
+      opacity: 0.28;
+    }
+
+    .blank-prompt-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.35rem, 3.6vw, 1.72rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink-deep);
+      margin-bottom: 0.45rem;
+    }
+
+    .blank-prompt-sub {
+      font-size: clamp(0.84rem, 2.2vw, 0.94rem);
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .planted-bloom {
+      position: absolute;
+      transform: translate(-50%, -50%) scale(0);
+      pointer-events: none;
+      z-index: 3;
+      animation: bloomGrow 0.65s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+      filter: drop-shadow(0 4px 8px rgba(72, 42, 28, 0.16));
+    }
+
+    @keyframes bloomGrow {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0) rotate(-32deg); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--r, 0deg)); }
+    }
+
+    .page-folio-right {
+      position: absolute;
+      bottom: 22px;
+      right: 30px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    /* Navigasi Balik Halaman di Bawah Buku */
+    .book-controls {
+      margin-top: clamp(1.35rem, 3vh, 2rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.65rem, 2.4vw, 1.35rem);
+      flex-wrap: wrap;
+    }
+
+    .turn-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(242, 201, 125, 0.48);
+      background: rgba(58, 36, 28, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FDF5EC;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(16, 7, 5, 0.35);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, opacity 0.22s ease;
+    }
+
+    .turn-btn:hover:not(:disabled) {
+      background: rgba(142, 44, 71, 0.86);
+      border-color: var(--gold-bright);
+      transform: translateY(-2px);
+    }
+
+    .turn-btn:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
+
+    .page-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(46, 28, 22, 0.65);
+      border: 1px solid rgba(242, 201, 125, 0.32);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .page-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(242, 201, 125, 0.72);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.28s ease, background 0.28s ease, width 0.28s ease;
+    }
+
+    .page-dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-blush), var(--gold-bright));
+      border-color: var(--gold-bright);
+    }
+
+    /* Percikan kilau emas saat sampul dibuka atau bunga ditanam */
+    .gold-sparkle {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF0 0%, #F2C97D 58%, transparent 100%);
+      pointer-events: none;
+      z-index: 80;
+      animation: sparkleOut 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparkleOut {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.1); }
+    }
+
+    /* =========================================================
+       RESPONSIVE TABLET & HP (1 HALAMAN PENUH YANG SUPER NYAMAN DIBACA)
+       ========================================================= */
+    @media (max-width: 860px) {
+      .book-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .page-left,
+      .book-gutter {
+        display: none;
+      }
+
+      .page-turn-sheet {
+        left: 0;
+        width: 100%;
+      }
+
+      .page-right {
+        padding: 1.55rem 1.35rem 2.7rem;
+      }
+
+      .page-right::before {
+        inset: 10px;
+      }
+
+      .mobile-chapter-head {
+        display: flex;
+      }
+
+      .chapter-text-body {
+        font-size: 0.96rem;
+        line-height: 1.85;
+      }
+
+      .open-ribbon {
+        left: auto;
+        right: 34px;
+        transform: none;
+      }
+
+      .page-folio-right {
+        bottom: 14px;
+        right: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .open-book-frame {
+        padding: 8px;
+        border-radius: 18px;
+      }
+
+      .page-right {
+        padding: 1.3rem 1.12rem 2.45rem;
+      }
+
+      .turn-btn {
+        padding: 0.54rem 0.95rem;
+        font-size: 0.92rem;
+      }
+
+      .book-controls {
+        gap: 0.55rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .book-halo,
+      .cover-hint {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Kanvas Langit Senja Dinamis & Kelopak Bunga Mengambang -->
+  <canvas id="chapterSkyCanvas" aria-hidden="true"></canvas>
+  <canvas id="ambientPetalsCanvas" aria-hidden="true"></canvas>
+
+  <!-- Definisi Aset SVG Ornamen Sudut & 6 Ilustrasi Botanis Bab -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Filigree sudut sampul emas -->
+      <g id="goldCornerOrn">
+        <path d="M2 28 C2 12, 12 2, 28 2" stroke="currentColor" stroke-width="1.3" fill="none" />
+        <path d="M6 20 C8 12, 12 8, 20 6" stroke="currentColor" stroke-width="0.9" fill="none" opacity="0.7" />
+        <circle cx="9" cy="9" r="2.2" fill="currentColor" />
+      </g>
+
+      <!-- Ilustrasi Bab I: Jalan Senja & Dua Mawar (Angan & Hari Esok) -->
+      <g id="art-chapter-1">
+        <circle cx="110" cy="110" r="92" stroke="#C89346" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" fill="none" />
+        <circle cx="110" cy="110" r="82" stroke="#C89346" stroke-width="0.7" opacity="0.35" fill="none" />
+        <!-- Matahari senja lembut -->
+        <circle cx="110" cy="84" r="32" fill="#F6D59B" opacity="0.52" />
+        <circle cx="110" cy="84" r="21" fill="#F2C276" opacity="0.78" />
+        <!-- Garis cakrawala & jalan berliku menuju hari esok -->
+        <path d="M36 116 Q110 104 184 116" stroke="#8C5F44" stroke-width="1.2" opacity="0.55" fill="none" />
+        <path d="M98 112 C94 132, 74 148, 80 176 M122 112 C126 132, 146 148, 140 176" stroke="#A67452" stroke-width="1.5" fill="none" stroke-linecap="round" />
+        <!-- Dua mawar mekar di tepi jalan -->
+        <g transform="translate(66 136)">
+          <path d="M0 32 C-4 18, -2 10, 0 0" stroke="#537254" stroke-width="1.6" fill="none" />
+          <ellipse cx="-8" cy="16" rx="7" ry="3.2" transform="rotate(-35 -8 16)" fill="#6C8C6B" />
+          <circle r="11" fill="#D97E96" />
+          <circle r="6.5" fill="#A63F5B" />
+          <path d="M-3 -1 C-1 -4, 3 -3, 3.5 0 C4 3, 0 4, -2 2" stroke="#FDE2EA" stroke-width="1.2" fill="none" stroke-linecap="round" />
+        </g>
+        <g transform="translate(154 134)">
+          <path d="M0 34 C4 18, 2 10, 0 0" stroke="#537254" stroke-width="1.6" fill="none" />
+          <ellipse cx="8" cy="18" rx="7" ry="3.2" transform="rotate(35 8 18)" fill="#6C8C6B" />
+          <circle r="10.5" fill="#F0B092" />
+          <circle r="6" fill="#C96F52" />
+          <path d="M-3 -1 C-1 -4, 3 -3, 3 0 C3 3, -1 3.5, -2 2" stroke="#FFF2E4" stroke-width="1.2" fill="none" stroke-linecap="round" />
+        </g>
+        <!-- Bintang senja kecil -->
+        <circle cx="64" cy="58" r="2.2" fill="#C89346" />
+        <circle cx="158" cy="64" r="2.5" fill="#C89346" />
+        <circle cx="142" cy="48" r="1.5" fill="#C89346" opacity="0.7" />
+      </g>
+
+      <!-- Ilustrasi Bab II: Ranting Tumbuh & Kelopak Harapan Meraih Cahaya -->
+      <g id="art-chapter-2">
+        <circle cx="110" cy="110" r="92" stroke="#C89346" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" fill="none" />
+        <!-- Cahaya puncak harapan -->
+        <circle cx="110" cy="52" r="22" fill="#F8DDA3" opacity="0.5" />
+        <path d="M110 34 L110 70 M92 52 L128 52 M98 40 L122 64 M122 40 L98 64" stroke="#C89346" stroke-width="1.1" opacity="0.72" stroke-linecap="round" />
+        <!-- Dua tangkai bertumbuh bersama menuju cahaya -->
+        <path d="M92 178 C86 142, 92 110, 102 74" stroke="#4D6E4F" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M128 178 C134 146, 126 116, 118 82" stroke="#5F8260" stroke-width="1.9" fill="none" stroke-linecap="round" />
+        <!-- Daun-daun bertumbuh lembut -->
+        <ellipse cx="80" cy="144" rx="12" ry="5" transform="rotate(-38 80 144)" fill="#6C8D6D" />
+        <ellipse cx="140" cy="148" rx="12" ry="5" transform="rotate(36 140 148)" fill="#7A9B7B" />
+        <ellipse cx="84" cy="114" rx="11" ry="4.5" transform="rotate(-46 84 114)" fill="#7A9B7B" />
+        <ellipse cx="136" cy="118" rx="11" ry="4.5" transform="rotate(42 136 118)" fill="#6C8D6D" />
+        <!-- Kuncup & bunga mekar di puncak -->
+        <g transform="translate(102 74)">
+          <circle r="13" fill="#EAA0B5" />
+          <circle r="7.5" fill="#A63F5B" />
+          <circle r="3" fill="#FCE5B8" />
+        </g>
+        <g transform="translate(119 84)">
+          <circle r="11" fill="#F5C4A8" />
+          <circle r="6" fill="#C97053" />
+          <circle r="2.5" fill="#FFF4DA" />
+        </g>
+      </g>
+
+      <!-- Ilustrasi Bab III: Dua Ranting Saling Menggenggam di Bawah Hujan Emas -->
+      <g id="art-chapter-3">
+        <circle cx="110" cy="110" r="92" stroke="#C89346" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" fill="none" />
+        <!-- Awan senja & rintik hujan emas halus -->
+        <path d="M68 68 Q82 52 102 58 Q116 44 134 58 Q152 56 154 72 Q154 84 138 84 L76 84 Q62 84 68 68 Z" fill="#E8D2BE" opacity="0.72" stroke="#C89346" stroke-width="0.9" />
+        <line x1="82" y1="92" x2="77" y2="106" stroke="#C89346" stroke-width="1.3" stroke-linecap="round" opacity="0.68" />
+        <line x1="104" y1="94" x2="99" y2="112" stroke="#C89346" stroke-width="1.3" stroke-linecap="round" opacity="0.68" />
+        <line x1="126" y1="92" x2="121" y2="108" stroke="#C89346" stroke-width="1.3" stroke-linecap="round" opacity="0.68" />
+        <line x1="142" y1="96" x2="137" y2="110" stroke="#C89346" stroke-width="1.2" stroke-linecap="round" opacity="0.58" />
+        <!-- Dua ranting mawar saling melingkar kokoh di bawah hujan -->
+        <path d="M56 168 C78 156, 98 142, 110 132 C122 122, 142 128, 162 118" stroke="#4F6E51" stroke-width="2" fill="none" stroke-linecap="round" />
+        <path d="M164 168 C142 156, 122 142, 110 132 C98 122, 78 128, 58 118" stroke="#688869" stroke-width="2" fill="none" stroke-linecap="round" />
+        <ellipse cx="82" cy="148" rx="9" ry="4" transform="rotate(-24 82 148)" fill="#6C8C6D" />
+        <ellipse cx="138" cy="148" rx="9" ry="4" transform="rotate(24 138 148)" fill="#6C8C6D" />
+        <!-- Bunga persatuan di titik temu kedua ranting -->
+        <g transform="translate(110 132)">
+          <circle r="16" fill="#F2C97D" opacity="0.32" />
+          <circle r="11.5" fill="#D97E96" />
+          <circle r="6.5" fill="#8E2C47" />
+          <circle r="2.6" fill="#FFF3D4" />
+        </g>
+      </g>
+
+      <!-- Ilustrasi Bab IV: Lentera Hangat Tempat Pulang & Gapura Mawar -->
+      <g id="art-chapter-4">
+        <circle cx="110" cy="110" r="92" stroke="#C89346" stroke-width="1" stroke-dasharray="3 5" opacity="0.55" fill="none" />
+        <!-- Gapura taman melengkung hangat -->
+        <path d="M62 174 L62 104 C62 66, 158 66, 158 104 L158 174" stroke="#8A5F44" stroke-width="2.2" fill="none" stroke-linecap="round" />
+        <path d="M70 174 L70 106 C70 76, 150 76, 150 106 L150 174" stroke="#C89346" stroke-width="1" opacity="0.65" fill="none" />
+        <!-- Lentera hangat menggantung di tengah gapura (simbol tempat pulang) -->
+        <line x1="110" y1="76" x2="110" y2="96" stroke="#8A5F44" stroke-width="1.5" />
+        <circle cx="110" cy="116" r="28" fill="#F7D596" opacity="0.45" />
+        <rect x="98" y="96" width="24" height="32" rx="8" fill="#FFF4D4" stroke="#B87E32" stroke-width="1.6" />
+        <ellipse cx="110" cy="112" rx="5.5" ry="9" fill="#F2B854" />
+        <ellipse cx="110" cy="114" rx="2.5" ry="4.5" fill="#FFFDF4" />
+        <!-- Bunga mawar menghiasi puncak gapura -->
+        <g transform="translate(76 82)"><circle r="9" fill="#E38FA6" /><circle r="5" fill="#9E3753" /></g>
+        <g transform="translate(144 82)"><circle r="9" fill="#F2B396" /><circle r="5" fill="#C4684B" /></g>
+        <g transform="translate(110 68)"><circle r="10" fill="#F5DFC2" stroke="#C89346" stroke-width="0.9" /><circle r="4.5" fill="#D99B48" /></g>
+      </g>
+
+      <!-- Ilustrasi Bab V: Konstelasi Bintang, Bunga & Menua Bersama Waktu -->
+      <g id="art-chapter-5">
+        <circle cx="110" cy="110" r="92" stroke="#C89346" stroke-width="1" stroke-dasharray="3 5" opacity="0.62" fill="none" />
+        <!-- Lingkar bulan sabit emas & rasi bintang -->
+        <path d="M104 62 A24 24 0 1 0 132 98 A19 19 0 1 1 104 62 Z" fill="#E8B654" opacity="0.88" />
+        <circle cx="110" cy="112" r="56" stroke="#C89346" stroke-width="0.9" opacity="0.4" fill="none" />
+        <!-- Rangkaian bunga abadi membentuk busur di bawah -->
+        <path d="M62 138 Q110 172 158 138" stroke="#537254" stroke-width="2" fill="none" stroke-linecap="round" />
+        <ellipse cx="82" cy="152" rx="10" ry="4.2" transform="rotate(24 82 152)" fill="#6B8B6C" />
+        <ellipse cx="138" cy="152" rx="10" ry="4.2" transform="rotate(-24 138 152)" fill="#6B8B6C" />
+        <g transform="translate(110 154)">
+          <circle r="14" fill="#D97E96" />
+          <circle r="8" fill="#8E2C47" />
+          <circle r="3.2" fill="#FCE5B8" />
+        </g>
+        <g transform="translate(86 146)"><circle r="9" fill="#F3B89C" /><circle r="4.5" fill="#C66A4D" /></g>
+        <g transform="translate(134 146)"><circle r="9" fill="#F5E2C8" stroke="#C89346" stroke-width="0.8" /><circle r="4" fill="#D49844" /></g>
+        <!-- Bintang-bintang emas kecil -->
+        <path d="M138 74 L141 81 L148 84 L141 87 L138 94 L135 87 L128 84 L135 81 Z" fill="#C89346" />
+        <circle cx="156" cy="96" r="2.2" fill="#C89346" />
+        <circle cx="122" cy="64" r="2" fill="#C89346" opacity="0.8" />
+        <circle cx="72" cy="96" r="2.4" fill="#C89346" opacity="0.8" />
+      </g>
+
+      <!-- Ilustrasi Halaman Kosong Masa Depan (∞) -->
+      <g id="art-chapter-6">
+        <circle cx="110" cy="110" r="92" stroke="#C89346" stroke-width="1" stroke-dasharray="3 5" opacity="0.6" fill="none" />
+        <!-- Simbol tak terbatas (infinity) dari ranting emas -->
+        <path d="M110 110 C94 84, 58 84, 58 110 C58 136, 94 136, 110 110 C126 84, 162 84, 162 110 C162 136, 126 136, 110 110 Z"
+          stroke="#C89346" stroke-width="2.2" fill="none" />
+        <g transform="translate(110 110)">
+          <circle r="11" fill="#D97E96" />
+          <circle r="6" fill="#8E2C47" />
+          <circle r="2.4" fill="#FFF3D4" />
+        </g>
+        <circle cx="62" cy="76" r="2.4" fill="#C89346" />
+        <circle cx="158" cy="76" r="2.4" fill="#C89346" />
+        <circle cx="110" cy="62" r="3" fill="#F2C97D" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       TAHAP 1: SAMPUL BUKU HARDCOVER "OUR NEXT CHAPTER"
+       ========================================================= -->
+  <section class="cover-stage" id="coverStage" aria-label="Sampul buku Our Next Chapter">
+    <button type="button" class="book-cover-btn" id="openBookBtn" aria-label="Buka buku Our Next Chapter">
+      <div class="book-halo" aria-hidden="true"></div>
+      <div class="cover-ribbon" aria-hidden="true"></div>
+
+      <div class="hardcover-shell">
+        <div class="hardcover-inside-peek" aria-hidden="true">✦ Bab Pertama ✦</div>
+
+        <div class="hardcover-front">
+          <div class="hardcover-spine" aria-hidden="true">
+            <span class="spine-band"></span>
+            <span class="spine-band"></span>
+            <span class="spine-band"></span>
+            <span class="spine-band"></span>
+          </div>
+
+          <div class="cover-gold-frame" aria-hidden="true"></div>
+          <svg class="cover-corner-svg tl" viewBox="0 0 34 34" aria-hidden="true"><use href="#goldCornerOrn" /></svg>
+          <svg class="cover-corner-svg tr" viewBox="0 0 34 34" aria-hidden="true"><use href="#goldCornerOrn" /></svg>
+          <svg class="cover-corner-svg bl" viewBox="0 0 34 34" aria-hidden="true"><use href="#goldCornerOrn" /></svg>
+          <svg class="cover-corner-svg br" viewBox="0 0 34 34" aria-hidden="true"><use href="#goldCornerOrn" /></svg>
+
+          <div class="cover-top-ornament" aria-hidden="true">
+            <span class="cover-orn-line"></span>
+            <span>✦</span>
+            <span class="cover-orn-line"></span>
+          </div>
+
+          <svg class="cover-emblem" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.65" />
+            <circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="0.9" opacity="0.48" />
+            <!-- Mahkota mawar & bintang emas emboss -->
+            <path d="M50 22 C58 34, 61 42, 50 50 C39 42, 42 34, 50 22 Z" fill="currentColor" opacity="0.72" />
+            <path d="M50 78 C42 66, 39 58, 50 50 C61 58, 58 66, 50 78 Z" fill="currentColor" opacity="0.72" />
+            <path d="M22 50 C34 42, 42 39, 50 50 C42 61, 34 58, 22 50 Z" fill="currentColor" opacity="0.54" />
+            <path d="M78 50 C66 58, 58 61, 50 50 C58 39, 66 42, 78 50 Z" fill="currentColor" opacity="0.54" />
+            <circle cx="50" cy="50" r="6" fill="#FFF6DA" />
+          </svg>
+
+          <div class="cover-title-block">
+            <h1 class="cover-title">Our Next Chapter</h1>
+            <p class="cover-subtitle">Tentang hari-hari yang belum kita lalui, dan cerita yang masih ingin kutulis bersama kamu.</p>
+          </div>
+
+          <div class="cover-bottom-crest" aria-hidden="true">✦ 23 ✦</div>
+        </div>
+      </div>
+    </button>
+
+    <div class="cover-hint" aria-hidden="true">
+      <span>✦</span>
+      <span>Ketuk sampul untuk membuka buku</span>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TAHAP 2: BUKU TERBUKA 3D (5 BAB VERBATIM + HALAMAN KOSONG INTERAKTIF)
+       ========================================================= -->
+  <main class="reader-stage" id="readerStage" aria-label="Isi buku Our Next Chapter">
+    <header class="reader-masthead">
+      <h2 class="masthead-title">Our Next <em>Chapter</em></h2>
+      <p class="masthead-subtitle">Tentang hari-hari yang belum kita lalui, dan cerita yang masih ingin kutulis bersama kamu.</p>
+    </header>
+
+    <div class="open-book-frame" id="openBookFrame">
+      <div class="open-ribbon" aria-hidden="true"></div>
+
+      <div class="book-spread" id="bookSpread">
+        <div class="book-gutter" aria-hidden="true"></div>
+        <div class="page-turn-sheet" id="pageTurnSheet" aria-hidden="true"></div>
+
+        <!-- HALAMAN KIRI: PLAT ILUSTRASI BOTANIS -->
+        <aside class="page-left" aria-hidden="true">
+          <div class="chapter-roman">
+            <span class="chapter-roman-line"></span>
+            <span id="leftChapterLabel">BAGIAN I</span>
+            <span class="chapter-roman-line"></span>
+          </div>
+          <div class="plate-art-wrap">
+            <svg viewBox="0 0 220 220"><use id="leftArtUse" href="#art-chapter-1" /></svg>
+          </div>
+          <p class="plate-motif-caption" id="leftCaption">Menantikan hari esok bersamamu</p>
+          <span class="plate-folio-left" id="leftFolio">✦ I ✦</span>
+        </aside>
+
+        <!-- HALAMAN KANAN: PARAGRAF VERBATIM / HALAMAN KOSONG MASA DEPAN -->
+        <article class="page-right" id="pageRight">
+          <div class="mobile-chapter-head" aria-hidden="true">
+            <div class="chapter-roman">
+              <span class="chapter-roman-line"></span>
+              <span id="mobileChapterLabel">BAGIAN I</span>
+              <span class="chapter-roman-line"></span>
+            </div>
+            <div class="mobile-art-mini">
+              <svg viewBox="0 0 220 220"><use id="mobileArtUse" href="#art-chapter-1" /></svg>
+            </div>
+          </div>
+
+          <p class="chapter-text-body" id="chapterTextBody"></p>
+
+          <div class="closing-crest-row hidden" id="closingCrestRow" aria-hidden="true">
+            <span class="chapter-roman-line"></span>
+            <span>✦ ∞ ✦</span>
+            <span class="chapter-roman-line"></span>
+          </div>
+
+          <!-- Halaman Bonus 6: Halaman kosong masa depan yang bisa ditanami bunga saat diketuk -->
+          <div class="blank-future-canvas-wrap hidden" id="blankFuturePad" role="button" tabindex="0" aria-label="Halaman kosong masa depan, ketuk untuk menanam bunga">
+            <div class="blank-prompt" id="blankPrompt">
+              <div class="blank-prompt-title">Halaman Berikutnya, Milik Kita</div>
+              <p class="blank-prompt-sub">Ketuk bagian mana saja pada halaman kosong ini untuk menumbuhkan bunga bagi hari-hari yang akan kita tulis bersama.</p>
+            </div>
+          </div>
+
+          <span class="page-folio-right" id="rightFolio">01 / 05</span>
+        </article>
+      </div>
+    </div>
+
+    <!-- KONTROL BALIK HALAMAN -->
+    <nav class="book-controls" aria-label="Navigasi halaman buku">
+      <button type="button" class="turn-btn" id="prevPageBtn" disabled>
+        <span>←</span>
+        <span>Sebelumnya</span>
+      </button>
+
+      <div class="page-dots" id="pageDots" role="tablist" aria-label="Pilih halaman"></div>
+
+      <button type="button" class="turn-btn" id="nextPageBtn">
+        <span id="nextPageLabel">Halaman Berikutnya</span>
+        <span>→</span>
+      </button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      /* =========================================================
+         1. DATA 5 BAB UTAMA (100% VERBATIM) + HALAMAN KOSONG INTERAKTIF
+         ========================================================= */
+      const CHAPTERS = [
+        {
+          roman: "BAGIAN I",
+          folioLeft: "✦ I ✦",
+          folioRight: "01 / 05",
+          art: "#art-chapter-1",
+          caption: "Menantikan setiap senja dan hari esok bersamamu",
+          skyTheme: ["#583530", "#875142", "#BE7D63"],
+          text: "Ada begitu banyak halaman kosong yang belum sempat kita buka, dan begitu banyak cerita yang masih menunggu waktunya untuk dituliskan. Aku sering membayangkan hal-hal sederhana yang mungkin akan kita temui di kemudian hari; percakapan panjang yang membuat waktu lupa cara berjalan, perjalanan menuju tempat-tempat baru yang belum pernah kita jejaki, atau sekadar duduk berdua menikmati langit senja setelah melewati hari yang melelahkan. Kelak, semua hal yang hari ini baru sebatas angan akan menjelma menjadi kenangan yang bisa kita ceritakan kembali sambil tersenyum. Entah bagaimana, membayangkan semua itu bersama kamu selalu menjadi alasan paling indah mengapa aku selalu menantikan hari esok."
+        },
+        {
+          roman: "BAGIAN II",
+          folioLeft: "✦ II ✦",
+          folioRight: "02 / 05",
+          art: "#art-chapter-2",
+          caption: "Bertumbuh sesuai irama sendiri, tanpa perlu terburu-buru",
+          skyTheme: ["#4C2C33", "#7B454B", "#B87A6A"],
+          text: "Aku ingin melihat kamu tumbuh menjadi seseorang yang selama ini kamu impikan. Menyaksikan satu per satu harapan kamu menemukan jalannya, serta melihat mata indah kamu berbinar ketika sesuatu yang dahulu terasa jauh akhirnya berhasil kamu genggam. Aku ingin menjadi orang pertama yang ikut berbahagia atas setiap pencapaian kamu, sekecil apa pun itu. Namun, jika suatu hari langkah kamu terasa melambat atau perjalanan tidak berjalan sesuai rencana, aku berharap kamu tidak pernah merasa tertinggal. Hidup bukan perlombaan yang harus selalu dimenangkan, dan aku ingin kita menikmati setiap prosesnya tanpa perlu saling mendahului. Berjalanlah sesuai irama kamu sendiri, sayang. Aku pun masih sedang belajar menemukan jalanku sendiri."
+        },
+        {
+          roman: "BAGIAN III",
+          folioLeft: "✦ III ✦",
+          folioRight: "03 / 05",
+          art: "#art-chapter-3",
+          caption: "Tetap menggenggam meski langit sesekali mendung",
+          skyTheme: ["#32202B", "#4F323E", "#754C52"],
+          text: "Aku juga tahu bahwa perjalanan ke depan tidak akan selalu menawarkan langit yang cerah. Mungkin akan ada hari ketika perbedaan pendapat membuat kita terdiam, kesibukan yang membuat kita sulit saling menemani, atau badai kecil yang menguji kesabaran kita lebih dari yang pernah dibayangkan. Akan ada hal-hal yang tidak selalu mudah kita mengerti satu sama lain, juga saat-saat ketika kata-kata terasa terlalu sempit untuk menjelaskan apa yang sedang dirasakan. Namun, aku berharap kita tidak mudah melepaskan genggaman hanya karena keadaan sedang tidak ramah. Semoga kita selalu memiliki cukup kerendahan hati untuk saling mendengarkan, cukup keberanian untuk mengakui kesalahan, dan cukup kasih untuk memilih memahami sebelum menghakimi."
+        },
+        {
+          roman: "BAGIAN IV",
+          folioLeft: "✦ IV ✦",
+          folioRight: "04 / 05",
+          art: "#art-chapter-4",
+          caption: "Menghabiskan hari-hari biasa dan menjadi tempat pulang",
+          skyTheme: ["#442B22", "#6F4937", "#A47254"],
+          text: "Kelak, aku ingin kita memiliki lebih banyak cerita nyata daripada sekadar percakapan di balik layar. Aku ingin merasakan bagaimana indahnya menghabiskan hari-hari biasa bersama kamu, menyiapkan kejutan kecil, merayakan setiap keberhasilan, hingga menjadi tempat pulang ketika kamu melewati hari-hari yang ingin segera kamu lupakan. Aku ingin mengenal lebih banyak versi dari diri kamu seiring berjalannya waktu. Aku percaya manusia akan terus bertumbuh, dan mencintai kamu berarti bersedia jatuh cinta kembali pada setiap perubahan yang ada di diri kamu. Jika nanti kita menoleh ke belakang, aku berharap kita menemukan dua orang yang mungkin tidak selalu sempurna, tetapi selalu berusaha menjadi lebih baik, bukan hanya untuk satu sama lain, melainkan juga untuk diri kita masing-masing."
+        },
+        {
+          roman: "BAGIAN V",
+          folioLeft: "✦ V ✦",
+          folioRight: "05 / 05",
+          art: "#art-chapter-5",
+          caption: "Menua bersama waktu dalam cerita tentang kita",
+          skyTheme: ["#3A232D", "#6C3E44", "#B98468"],
+          isClosing: true,
+          text: "Untuk segala halaman masa depan yang belum tertulis, aku berharap nama kamu akan selalu menjadi bagian paling indah dalam ceritaku. Mari terus bertumbuh, saling menemukan, dan menua bersama waktu. Sebab, jika masih ada banyak hari esok yang bisa kupilih, aku ingin sebagian besar darinya menjadi cerita tentang kita."
+        },
+        {
+          roman: "HALAMAN BERIKUTNYA",
+          folioLeft: "✦ ∞ ✦",
+          folioRight: "∞",
+          art: "#art-chapter-6",
+          caption: "Halaman-halaman yang masih menunggu untuk kita tulis",
+          skyTheme: ["#482D2B", "#7A4F42", "#C69068"],
+          isBlankInteractive: true,
+          text: ""
+        }
+      ];
+
+      /* =========================================================
+         2. INTERAKSI BUKA SAMPUL & BALIK HALAMAN 3D
+         ========================================================= */
+      const coverStage = document.getElementById("coverStage");
+      const openBookBtn = document.getElementById("openBookBtn");
+      const bookSpread = document.getElementById("bookSpread");
+      const pageTurnSheet = document.getElementById("pageTurnSheet");
+      const leftChapterLabel = document.getElementById("leftChapterLabel");
+      const mobileChapterLabel = document.getElementById("mobileChapterLabel");
+      const leftArtUse = document.getElementById("leftArtUse");
+      const mobileArtUse = document.getElementById("mobileArtUse");
+      const leftCaption = document.getElementById("leftCaption");
+      const leftFolio = document.getElementById("leftFolio");
+      const rightFolio = document.getElementById("rightFolio");
+      const chapterTextBody = document.getElementById("chapterTextBody");
+      const closingCrestRow = document.getElementById("closingCrestRow");
+      const blankFuturePad = document.getElementById("blankFuturePad");
+      const blankPrompt = document.getElementById("blankPrompt");
+      const prevPageBtn = document.getElementById("prevPageBtn");
+      const nextPageBtn = document.getElementById("nextPageBtn");
+      const nextPageLabel = document.getElementById("nextPageLabel");
+      const pageDotsEl = document.getElementById("pageDots");
+
+      let currentIdx = 0;
+      let isBookOpened = false;
+      let isTurning = false;
+      let targetSky = CHAPTERS[0].skyTheme;
+      let plantedCount = 0;
+
+      // Buat titik indikator halaman
+      const dotEls = [];
+      CHAPTERS.forEach(function (ch, idx) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "page-dot" + (idx === 0 ? " active" : "");
+        dot.setAttribute("aria-label", ch.isBlankInteractive ? "Halaman kosong masa depan" : ("Halaman " + (idx + 1)));
+        dot.addEventListener("click", function () {
+          if (idx !== currentIdx) goToPage(idx);
+        });
+        pageDotsEl.appendChild(dot);
+        dotEls.push(dot);
+      });
+
+      function spawnGoldSparkles(cx, cy, count) {
+        const n = count || 14;
+        for (let i = 0; i < n; i++) {
+          const sp = document.createElement("span");
+          sp.className = "gold-sparkle";
+          const ang = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+          const dist = 34 + Math.random() * 82;
+          sp.style.left = cx + "px";
+          sp.style.top = cy + "px";
+          sp.style.setProperty("--sx", (Math.cos(ang) * dist).toFixed(1) + "px");
+          sp.style.setProperty("--sy", (Math.sin(ang) * dist).toFixed(1) + "px");
+          document.body.appendChild(sp);
+          setTimeout(function () { sp.remove(); }, 920);
+        }
+      }
+
+      function playPageTurnSound(isForward) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!window.__chapterAudioCtx) window.__chapterAudioCtx = new AudioCtx();
+          const ac = window.__chapterAudioCtx;
+          if (ac.state === "suspended") ac.resume();
+          const now = ac.currentTime;
+
+          // Desiran kertas lembut
+          const len = Math.floor(ac.sampleRate * 0.14);
+          const buf = ac.createBuffer(1, len, ac.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const env = Math.sin((i / len) * Math.PI);
+            ch[i] = (Math.random() * 2 - 1) * env * 0.25;
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const flt = ac.createBiquadFilter();
+          flt.type = "bandpass";
+          flt.frequency.setValueAtTime(1400, now);
+          const g = ac.createGain();
+          g.gain.setValueAtTime(0.08, now);
+          src.connect(flt); flt.connect(g); g.connect(ac.destination);
+          src.start(now);
+
+          // Nada harpa halus
+          const notes = [440, 493.88, 523.25, 587.33, 659.25, 783.99];
+          const f = notes[currentIdx % notes.length] * (isForward ? 1 : 0.94);
+          const osc = ac.createOscillator();
+          const og = ac.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, now);
+          og.gain.setValueAtTime(0.0001, now);
+          og.gain.exponentialRampToValueAtTime(0.036, now + 0.02);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+          osc.connect(og); og.connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.4);
+        } catch (e) { }
+      }
+
+      function renderChapterContent(idx) {
+        const ch = CHAPTERS[idx];
+        leftChapterLabel.textContent = ch.roman;
+        mobileChapterLabel.textContent = ch.roman;
+        leftArtUse.setAttribute("href", ch.art);
+        mobileArtUse.setAttribute("href", ch.art);
+        leftCaption.textContent = ch.caption;
+        leftFolio.textContent = ch.folioLeft;
+        rightFolio.textContent = ch.folioRight;
+        targetSky = ch.skyTheme;
+
+        if (ch.isBlankInteractive) {
+          chapterTextBody.style.display = "none";
+          closingCrestRow.classList.add("hidden");
+          blankFuturePad.classList.remove("hidden");
+        } else {
+          chapterTextBody.style.display = "block";
+          chapterTextBody.textContent = ch.text;
+          chapterTextBody.classList.toggle("is-closing", !!ch.isClosing);
+          closingCrestRow.classList.toggle("hidden", !ch.isClosing);
+          blankFuturePad.classList.add("hidden");
+        }
+
+        prevPageBtn.disabled = idx === 0;
+        nextPageBtn.disabled = idx === CHAPTERS.length - 1;
+        if (idx === CHAPTERS.length - 2) {
+          nextPageLabel.textContent = "Halaman Masa Depan";
+        } else if (idx === CHAPTERS.length - 1) {
+          nextPageLabel.textContent = "Cerita Berlanjut";
+        } else {
+          nextPageLabel.textContent = "Halaman Berikutnya";
+        }
+
+        dotEls.forEach(function (d, di) {
+          d.classList.toggle("active", di === idx);
+        });
+      }
+
+      function goToPage(nextIdx) {
+        if (isTurning || nextIdx < 0 || nextIdx >= CHAPTERS.length || nextIdx === currentIdx) return;
+        const isForward = nextIdx > currentIdx;
+        isTurning = true;
+
+        playPageTurnSound(isForward);
+        bookSpread.classList.add("swapping");
+        pageTurnSheet.classList.remove("turning-next", "turning-prev");
+        void pageTurnSheet.offsetWidth;
+        pageTurnSheet.classList.add(isForward ? "turning-next" : "turning-prev");
+
+        setTimeout(function () {
+          currentIdx = nextIdx;
+          renderChapterContent(currentIdx);
+          bookSpread.classList.remove("swapping");
+        }, 290);
+
+        setTimeout(function () {
+          pageTurnSheet.classList.remove("turning-next", "turning-prev");
+          isTurning = false;
+        }, 650);
+      }
+
+      function openBook(instant) {
+        if (isBookOpened) return;
+        isBookOpened = true;
+        renderChapterContent(0);
+
+        if (instant) {
+          coverStage.classList.add("dismissed");
+          document.body.classList.add("book-opened");
+          return;
+        }
+
+        const rect = openBookBtn.getBoundingClientRect();
+        spawnGoldSparkles(rect.left + rect.width * 0.52, rect.top + rect.height * 0.5, 18);
+        playPageTurnSound(true);
+        coverStage.classList.add("opening");
+
+        setTimeout(function () {
+          coverStage.classList.add("dismissed");
+          document.body.classList.add("book-opened");
+        }, 720);
+      }
+
+      openBookBtn.addEventListener("click", function () { openBook(false); });
+      prevPageBtn.addEventListener("click", function () { goToPage(currentIdx - 1); });
+      nextPageBtn.addEventListener("click", function () { goToPage(currentIdx + 1); });
+
+      // Dukungan tombol panah keyboard & swipe kiri/kanan di HP
+      window.addEventListener("keydown", function (e) {
+        if (!isBookOpened) return;
+        if (e.key === "ArrowRight") goToPage(currentIdx + 1);
+        else if (e.key === "ArrowLeft") goToPage(currentIdx - 1);
+      });
+
+      let touchX0 = 0;
+      let touchY0 = 0;
+      bookSpread.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) return;
+        touchX0 = e.touches[0].clientX;
+        touchY0 = e.touches[0].clientY;
+      }, { passive: true });
+
+      bookSpread.addEventListener("touchend", function (e) {
+        if (!isBookOpened || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchX0;
+        const dy = e.changedTouches[0].clientY - touchY0;
+        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0) goToPage(currentIdx + 1);
+          else goToPage(currentIdx - 1);
+        }
+      }, { passive: true });
+
+      /* =========================================================
+         3. INTERAKSI MENANAM BUNGA DI HALAMAN KOSONG MASA DEPAN (HAL. 6)
+         ========================================================= */
+      const BLOOM_SVGS = [
+        '<svg viewBox="0 0 44 44" width="44" height="44"><g transform="translate(22 22)"><circle cx="-6" cy="-5" r="7" fill="#E598AE"/><circle cx="6" cy="-5" r="7" fill="#EEA9BC"/><circle cx="6" cy="5" r="7" fill="#D57A93"/><circle cx="-6" cy="5" r="7" fill="#DC849C"/><circle r="6.5" fill="#A63F5B"/><circle r="2.2" fill="#FCE5B8"/></g></svg>',
+        '<svg viewBox="0 0 44 44" width="42" height="42"><g transform="translate(22 22)"><ellipse cx="0" cy="-8" rx="5.5" ry="7.5" fill="#F5BCA2"/><ellipse cx="0" cy="-8" rx="5.5" ry="7.5" fill="#F8CCB4" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="5.5" ry="7.5" fill="#EAA88B" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="5.5" ry="7.5" fill="#F8CCB4" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="5.5" ry="7.5" fill="#F2B498" transform="rotate(288)"/><circle r="5" fill="#CA6B4F"/><circle r="2" fill="#FFF3D4"/></g></svg>',
+        '<svg viewBox="0 0 44 44" width="40" height="40"><g transform="translate(22 22)"><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FFFDF7" stroke="#DFC8A6" stroke-width="0.6"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FAF0E1" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(45)"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FFFDF7" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(90)"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FAF0E1" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(135)"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FFFDF7" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(180)"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FAF0E1" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(225)"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FFFDF7" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(270)"/><ellipse cx="0" cy="-10" rx="3.2" ry="7" fill="#FAF0E1" stroke="#DFC8A6" stroke-width="0.6" transform="rotate(315)"/><circle r="5" fill="#E3AD46"/><circle r="2" fill="#FFF4CC"/></g></svg>',
+        '<svg viewBox="0 0 44 44" width="40" height="40"><path d="M10 34 C16 24, 24 16, 34 10" stroke="#5A7A58" stroke-width="1.6" stroke-linecap="round" fill="none"/><ellipse cx="17" cy="21" rx="6" ry="2.6" transform="rotate(-55 17 21)" fill="#73916F"/><ellipse cx="25" cy="23" rx="6" ry="2.6" transform="rotate(16 25 23)" fill="#587454"/><circle cx="34" cy="10" r="3.6" fill="#D97E96"/><circle cx="14" cy="30" r="2.2" fill="#E8B862"/></svg>'
+      ];
+
+      function plantBloomAt(clientX, clientY) {
+        const rect = blankFuturePad.getBoundingClientRect();
+        const x = Math.max(22, Math.min(rect.width - 22, clientX - rect.left));
+        const y = Math.max(22, Math.min(rect.height - 22, clientY - rect.top));
+
+        const el = document.createElement("span");
+        el.className = "planted-bloom";
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        el.style.setProperty("--r", ((Math.random() - 0.5) * 44).toFixed(0) + "deg");
+        el.innerHTML = BLOOM_SVGS[plantedCount % BLOOM_SVGS.length];
+        blankFuturePad.appendChild(el);
+
+        plantedCount++;
+        if (plantedCount >= 1) blankPrompt.classList.add("faded");
+        spawnGoldSparkles(clientX, clientY, 7);
+        playPageTurnSound(true);
+      }
+
+      blankFuturePad.addEventListener("click", function (e) {
+        plantBloomAt(e.clientX, e.clientY);
+      });
+      blankFuturePad.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const r = blankFuturePad.getBoundingClientRect();
+          plantBloomAt(r.left + r.width * (0.2 + Math.random() * 0.6), r.top + r.height * (0.2 + Math.random() * 0.6));
+        }
+      });
+
+      // Dukungan hash #open untuk pratinjau langsung
+      if (window.location.hash === "#open") {
+        openBook(true);
+      } else {
+        renderChapterContent(0);
+      }
+
+      /* =========================================================
+         4. KANVAS LANGIT SENJA DINAMIS, RANTING BUNGA & KELOPAK TERBANG
+         ========================================================= */
+      const skyCanvas = document.getElementById("chapterSkyCanvas");
+      const sCtx = skyCanvas.getContext("2d");
+      const petCanvas = document.getElementById("ambientPetalsCanvas");
+      const pCtx = petCanvas.getContext("2d");
+
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+
+      function hexToRgb(hex) {
+        const v = parseInt(hex.slice(1), 16);
+        return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+      }
+
+      let curSky = [hexToRgb("#583530"), hexToRgb("#875142"), hexToRgb("#BE7D63")];
+
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      let stars = [];
+      let petals = [];
+      let fireflies = [];
+      let cornerFlowers = [];
+
+      function populateScene() {
+        const rng = createRng(230019);
+        const isMob = w < 680;
+
+        stars = [];
+        const stCount = isMob ? 34 : 62;
+        for (let i = 0; i < stCount; i++) {
+          stars.push({
+            x: rng() * w,
+            y: rng() * h * 0.62,
+            r: 0.8 + rng() * 1.6,
+            phase: rng() * Math.PI * 2,
+            spd: 1.2 + rng() * 1.8
+          });
+        }
+
+        petals = [];
+        const pCols = ["#F5C5D2", "#F7D9BC", "#F2C97D", "#FFF0DF", "#E7A0B4"];
+        const pCount = isMob ? 14 : 24;
+        for (let i = 0; i < pCount; i++) {
+          petals.push({
+            x: rng() * w,
+            y: rng() * h,
+            vx: 8 + rng() * 14,
+            vy: 10 + rng() * 14,
+            pw: 5.5 + rng() * 5.5,
+            ph: 3.4 + rng() * 3.2,
+            rot: rng() * Math.PI * 2,
+            vrot: (rng() - 0.5) * 1.3,
+            phase: rng() * Math.PI * 2,
+            col: pCols[i % pCols.length],
+            alpha: 0.28 + rng() * 0.28
+          });
+        }
+
+        fireflies = [];
+        const fCount = isMob ? 16 : 28;
+        for (let i = 0; i < fCount; i++) {
+          fireflies.push({
+            x: rng() * w,
+            y: rng() * h,
+            r: 1.3 + rng() * 2.1,
+            vx: (rng() - 0.5) * 8,
+            vy: -4 - rng() * 8,
+            phase: rng() * Math.PI * 2
+          });
+        }
+
+        // Siluet lembut bunga-bunga taman di tepi paling bawah layar
+        cornerFlowers = [];
+        const cCount = isMob ? 18 : 34;
+        const cCols = ["#D97E96", "#F0B092", "#F2C97D", "#F9E2CE", "#BA5A76"];
+        for (let i = 0; i < cCount; i++) {
+          cornerFlowers.push({
+            nx: (i + rng() * 0.7) / cCount,
+            stemH: (isMob ? 46 : 62) + rng() * (isMob ? 44 : 68),
+            r: 8 + rng() * 9,
+            col: cCols[i % cCols.length],
+            phase: rng() * Math.PI * 2
+          });
+        }
+      }
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        [skyCanvas, petCanvas].forEach(function (cv) {
+          cv.width = Math.floor(w * dpr);
+          cv.height = Math.floor(h * dpr);
+        });
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        populateScene();
+      }
+
+      let prevTs = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - prevTs) / 1000));
+        prevTs = now;
+        const t = now * 0.001;
+
+        // Transisi warna langit lembut mengikuti bab yang sedang dibuka
+        const tgt = targetSky.map(hexToRgb);
+        const lerpK = Math.min(1, dt * 2.4);
+        for (let s = 0; s < 3; s++) {
+          for (let c = 0; c < 3; c++) {
+            curSky[s][c] += (tgt[s][c] - curSky[s][c]) * lerpK;
+          }
+        }
+        const cssCol = curSky.map(function (rgb) {
+          return "rgb(" + Math.round(rgb[0]) + "," + Math.round(rgb[1]) + "," + Math.round(rgb[2]) + ")";
+        });
+
+        const skyGrad = sCtx.createLinearGradient(0, 0, 0, h);
+        skyGrad.addColorStop(0, cssCol[0]);
+        skyGrad.addColorStop(0.52, cssCol[1]);
+        skyGrad.addColorStop(1, cssCol[2]);
+        sCtx.fillStyle = skyGrad;
+        sCtx.fillRect(0, 0, w, h);
+
+        // Aura hangat di belakang buku
+        const glow = sCtx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.48, Math.max(w, h) * 0.58);
+        glow.addColorStop(0, "rgba(255, 224, 174, 0.20)");
+        glow.addColorStop(0.55, "rgba(182, 108, 92, 0.08)");
+        glow.addColorStop(1, "rgba(24, 13, 12, 0.42)");
+        sCtx.fillStyle = glow;
+        sCtx.fillRect(0, 0, w, h);
+
+        // Bintang-bintang lembut berkelip di langit atas
+        for (let i = 0; i < stars.length; i++) {
+          const st = stars[i];
+          const tw = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * st.spd + st.phase));
+          sCtx.fillStyle = "rgba(255, 245, 218, " + (tw * 0.65).toFixed(3) + ")";
+          sCtx.beginPath();
+          sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+
+        // Siluet perbukitan taman & kuntum bunga hangat di dasar layar
+        sCtx.fillStyle = "rgba(38, 25, 23, 0.58)";
+        sCtx.beginPath();
+        sCtx.moveTo(0, h);
+        sCtx.lineTo(0, h - 54);
+        sCtx.bezierCurveTo(w * 0.28, h - 92, w * 0.72, h - 36, w, h - 72);
+        sCtx.lineTo(w, h);
+        sCtx.closePath();
+        sCtx.fill();
+
+        for (let i = 0; i < cornerFlowers.length; i++) {
+          const fl = cornerFlowers[i];
+          const bx = fl.nx * w;
+          const sway = Math.sin(t * 0.9 + fl.phase) * 5;
+          const ty = h - fl.stemH;
+          sCtx.strokeStyle = "rgba(68, 90, 66, 0.58)";
+          sCtx.lineWidth = 1.8;
+          sCtx.beginPath();
+          sCtx.moveTo(bx, h + 6);
+          sCtx.quadraticCurveTo(bx + sway * 0.5, h - fl.stemH * 0.5, bx + sway, ty);
+          sCtx.stroke();
+
+          sCtx.fillStyle = fl.col;
+          sCtx.globalAlpha = 0.56;
+          for (let p = 0; p < 5; p++) {
+            const pa = (p / 5) * Math.PI * 2 + fl.phase;
+            sCtx.beginPath();
+            sCtx.arc(bx + sway + Math.cos(pa) * fl.r * 0.45, ty + Math.sin(pa) * fl.r * 0.45, fl.r * 0.48, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+          sCtx.fillStyle = "#FCE4A6";
+          sCtx.beginPath();
+          sCtx.arc(bx + sway, ty, fl.r * 0.26, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+        sCtx.globalAlpha = 1;
+
+        // Kelopak melayang & kunang-kunang (redup halus di tengah teks saat buku terbuka)
+        pCtx.clearRect(0, 0, w, h);
+        for (let i = 0; i < petals.length; i++) {
+          const p = petals[i];
+          p.x += (p.vx + Math.sin(t * 1.1 + p.phase) * 12) * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+          if (p.y > h + 20 || p.x > w + 20) {
+            p.x = Math.random() * w * 1.1 - w * 0.1;
+            p.y = -18;
+          }
+          const centerFade = isBookOpened ? Math.min(1, Math.abs(p.x - w * 0.5) / (w * 0.44) + 0.18) : 1;
+          pCtx.save();
+          pCtx.globalAlpha = p.alpha * centerFade;
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rot);
+          pCtx.fillStyle = p.col;
+          pCtx.beginPath();
+          pCtx.moveTo(-p.pw * 0.5, 0);
+          pCtx.bezierCurveTo(-p.pw * 0.2, -p.ph, p.pw * 0.5, -p.ph * 0.85, p.pw * 0.55, 0);
+          pCtx.bezierCurveTo(p.pw * 0.45, p.ph * 0.85, -p.pw * 0.2, p.ph, -p.pw * 0.5, 0);
+          pCtx.fill();
+          pCtx.restore();
+        }
+
+        for (let i = 0; i < fireflies.length; i++) {
+          const m = fireflies[i];
+          m.x += (m.vx + Math.sin(t * 0.9 + m.phase) * 6) * dt;
+          m.y += m.vy * dt;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          if (m.x < -10) m.x = w + 10;
+          if (m.x > w + 10) m.x = -10;
+          const gl = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.2 + m.phase));
+          pCtx.save();
+          pCtx.globalAlpha = gl * 0.62;
+          const mg = pCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.4);
+          mg.addColorStop(0, "#FFF9DE");
+          mg.addColorStop(0.45, "rgba(242, 201, 125, 0.5)");
+          mg.addColorStop(1, "rgba(242, 201, 125, 0)");
+          pCtx.fillStyle = mg;
+          pCtx.beginPath();
+          pCtx.arc(m.x, m.y, m.r * 4.4, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.restore();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resizeAll();
+      window.addEventListener("resize", resizeAll);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+
+</html>
