@@ -1251,6 +1251,7 @@
     <div class="minimap-viewbox" id="minimapViewbox" aria-hidden="true"></div>
   </div>
 
+  <script src="audio-engine.js"></script>
   <script>
     (function () {
       /* =========================================================
@@ -1811,28 +1812,10 @@
         }
       }
 
-      function playSoftCardChime(idx) {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!window.__reasonAudioCtx) window.__reasonAudioCtx = new AudioCtx();
-          const ac = window.__reasonAudioCtx;
-          if (ac.state === "suspended") ac.resume();
-          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
-          const freq = scale[idx % scale.length];
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.38);
-        } catch (e) { }
+      function playSoftCardChime(idx, opening) {
+        if (window.LoveAudio) {
+          window.LoveAudio.playCardFlip(idx, opening);
+        }
       }
 
       function updateProgress(cardRect) {
@@ -1844,6 +1827,9 @@
             spawnFlipSparkles(cardRect.left + cardRect.width / 2, cardRect.top + cardRect.height / 2, 24);
           }
           launchCelebrationPetals();
+          if (window.LoveAudio) {
+            window.LoveAudio.playAllDiscovered();
+          }
         }
       }
 
@@ -1916,10 +1902,10 @@
           highestZ += 1;
           anchor.style.zIndex = String(highestZ);
 
+          playSoftCardChime(idx, willFlip);
           if (willFlip) {
             const rect = card.getBoundingClientRect();
             spawnFlipSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
-            playSoftCardChime(idx);
             if (!discoveredSet.has(idx)) {
               discoveredSet.add(idx);
               card.classList.add("discovered");
@@ -1976,6 +1962,9 @@
       let hasUserExplored = false;
       gardenViewport.addEventListener("scroll", function () {
         updateMinimapViewbox();
+        if (isScattered && window.LoveAudio) {
+          window.LoveAudio.onGardenPan();
+        }
         if (isScattered && !hasUserExplored) {
           const cx = (WORLD_W - gardenViewport.clientWidth) * 0.5;
           const cy = (WORLD_H - gardenViewport.clientHeight) * 0.5;
@@ -2057,73 +2046,15 @@
       }
 
       function playGlassTing() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!window.__reasonAudioCtx) window.__reasonAudioCtx = new AudioCtx();
-          const ac = window.__reasonAudioCtx;
-          if (ac.state === "suspended") ac.resume();
-          const now = ac.currentTime;
-          const osc = ac.createOscillator();
-          const gain = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(1760, now);
-          osc.frequency.exponentialRampToValueAtTime(1920, now + 0.08);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.01);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-          osc.connect(gain);
-          gain.connect(ac.destination);
-          osc.start(now);
-          osc.stop(now + 0.30);
-        } catch (e) { }
+        if (window.LoveAudio) {
+          window.LoveAudio.playGlassTing();
+        }
       }
 
       function playBottleShatterSound() {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!window.__reasonAudioCtx) window.__reasonAudioCtx = new AudioCtx();
-          const ac = window.__reasonAudioCtx;
-          if (ac.state === "suspended") ac.resume();
-          const now = ac.currentTime;
-
-          const bufLen = Math.floor(ac.sampleRate * 0.24);
-          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let i = 0; i < bufLen; i++) {
-            const env = Math.pow(1 - i / bufLen, 2.2);
-            data[i] = (Math.random() * 2 - 1) * env;
-          }
-          const src = ac.createBufferSource();
-          src.buffer = buf;
-          const bp = ac.createBiquadFilter();
-          bp.type = "highpass";
-          bp.frequency.setValueAtTime(2400, now);
-          const ng = ac.createGain();
-          ng.gain.setValueAtTime(0.18, now);
-          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-          src.connect(bp);
-          bp.connect(ng);
-          ng.connect(ac.destination);
-          src.start(now);
-
-          const bellFreqs = [1318.5, 1567.98, 1760.0, 2093.0, 2349.3, 2637.0];
-          bellFreqs.forEach(function (f, idx) {
-            const t0 = now + idx * 0.032;
-            const osc = ac.createOscillator();
-            const gain = ac.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(f, t0);
-            gain.gain.setValueAtTime(0.0001, t0);
-            gain.gain.exponentialRampToValueAtTime(0.052, t0 + 0.015);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
-            osc.connect(gain);
-            gain.connect(ac.destination);
-            osc.start(t0);
-            osc.stop(t0 + 0.44);
-          });
-        } catch (e) { }
+        if (window.LoveAudio) {
+          window.LoveAudio.playBottleShatter();
+        }
       }
 
       /* =========================================================
@@ -2615,6 +2546,9 @@
 
       if (window.location.hash === "#scattered") {
         revealScatteredWorld(true);
+        if (window.LoveAudio) window.LoveAudio.startScene("reasons");
+      } else {
+        if (window.LoveAudio) window.LoveAudio.startScene("bottle");
       }
 
       window.addEventListener("resize", resizeOverlays);

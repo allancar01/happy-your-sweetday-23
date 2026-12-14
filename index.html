@@ -856,6 +856,7 @@
     <canvas id="petalsOverlayCanvas" aria-hidden="true"></canvas>
   </section>
 
+  <script src="audio-engine.js"></script>
   <script>
     (function () {
       const CANDLE_COUNT = 23;
@@ -1397,50 +1398,11 @@
       }
 
       /* =========================================================
-         5. MELODI ULANG TAHUN RINGAN (PURE WEB AUDIO API)
+         5. MELODI ULANG TAHUN ROMANTIS (LOVE AUDIO ENGINE)
          ========================================================= */
       function playCelebrationChime() {
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          audioCtx = audioCtx || new AudioContextClass();
-          if (audioCtx.state === "suspended") {
-            audioCtx.resume();
-          }
-
-          // Potongan melodi "Happy Birthday" lembut dengan nada lonceng hangat
-          const notes = [
-            { f: 392.00, t: 0.00, d: 0.22 }, // G4
-            { f: 392.00, t: 0.24, d: 0.22 }, // G4
-            { f: 440.00, t: 0.48, d: 0.42 }, // A4
-            { f: 392.00, t: 0.94, d: 0.42 }, // G4
-            { f: 523.25, t: 1.40, d: 0.42 }, // C5
-            { f: 493.88, t: 1.86, d: 0.78 }, // B4
-            { f: 392.00, t: 2.75, d: 0.22 }, // G4
-            { f: 392.00, t: 2.99, d: 0.22 }, // G4
-            { f: 440.00, t: 3.23, d: 0.42 }, // A4
-            { f: 392.00, t: 3.69, d: 0.42 }, // G4
-            { f: 587.33, t: 4.15, d: 0.42 }, // D5
-            { f: 523.25, t: 4.61, d: 0.85 }  // C5
-          ];
-
-          const now = audioCtx.currentTime + 0.05;
-          notes.forEach(function (n) {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(n.f, now + n.t);
-
-            gain.gain.setValueAtTime(0.0001, now + n.t);
-            gain.gain.exponentialRampToValueAtTime(0.11, now + n.t + 0.03);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
-
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + n.t);
-            osc.stop(now + n.t + n.d + 0.04);
-          });
-        } catch (err) {
-          // Abaikan jika audio diblokir oleh kebijakan browser
+        if (window.LoveAudio) {
+          window.LoveAudio.startCelebration();
         }
       }
 
@@ -1466,6 +1428,7 @@
       function launchRocket() {
         const w = window.innerWidth;
         const h = window.innerHeight;
+        if (window.LoveAudio) window.LoveAudio.playFireworkLaunch();
         rockets.push({
           x: w * (0.15 + Math.random() * 0.7),
           y: h + 10,
@@ -1477,6 +1440,7 @@
       }
 
       function explodeRocket(x, y, baseColor) {
+        if (window.LoveAudio) window.LoveAudio.playFireworkBurst();
         const count = 44 + Math.floor(Math.random() * 26);
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
@@ -3585,6 +3549,7 @@
           const deltaRotY = dx * sensitivity;
           bouquetState.rotY += deltaRotY;
           bouquetState.velY = deltaRotY;
+          if (window.LoveAudio) window.LoveAudio.onBouquetSpin(deltaRotY);
 
           // Sedikit kemiringan vertikal halus yang tetap kembali anggun
           bouquetState.targetRotX = Math.max(-0.08, Math.min(0.36, bouquetState.targetRotX + dy * 0.0022));
@@ -3615,6 +3580,7 @@
             if (targetHref) {
               e.preventDefault();
               isNavigatingToCard = true;
+              if (window.LoveAudio) window.LoveAudio.playCardOpen();
               ensureGardenHash();
               try {
                 sessionStorage.setItem("bouquetRotY", String(bouquetState.rotY));
@@ -3642,8 +3608,10 @@
         // Dukungan scroll horizontal trackpad/mouse & tombol panah kiri/kanan
         pageTwo.addEventListener("wheel", function (e) {
           const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-          bouquetState.velY += delta * 0.00028;
+          const dRot = delta * 0.00028;
+          bouquetState.velY += dRot;
           bouquetState.lastInteractionTime = performance.now();
+          if (window.LoveAudio) window.LoveAudio.onBouquetSpin(dRot * 2.4);
         }, { passive: true });
 
         window.addEventListener("keydown", function (e) {
@@ -3651,9 +3619,11 @@
           if (e.key === "ArrowLeft") {
             bouquetState.velY -= 0.032;
             bouquetState.lastInteractionTime = performance.now();
+            if (window.LoveAudio) window.LoveAudio.onBouquetSpin(0.05);
           } else if (e.key === "ArrowRight") {
             bouquetState.velY += 0.032;
             bouquetState.lastInteractionTime = performance.now();
+            if (window.LoveAudio) window.LoveAudio.onBouquetSpin(0.05);
           }
         });
       }
@@ -3730,6 +3700,7 @@
         }
         bouquetState.lastInteractionTime = performance.now();
         startGardenLoop();
+        if (window.LoveAudio) window.LoveAudio.startScene("garden");
       }
 
       /* =========================================================
@@ -3752,7 +3723,10 @@
           } else {
             resizeGardenCanvases();
             startGardenLoop();
+            if (window.LoveAudio) window.LoveAudio.startScene("garden");
           }
+        } else if (!candlesBlown && window.LoveAudio) {
+          window.LoveAudio.startScene("candle");
         }
       });
 
@@ -3770,6 +3744,7 @@
         }
         goToNextPage(true);
       } else {
+        if (window.LoveAudio) window.LoveAudio.startScene("candle");
         autoInitMicrophone();
       }
     })();

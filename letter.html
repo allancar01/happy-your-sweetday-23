@@ -1068,8 +1068,10 @@
     </div>
   </main>
 
+  <script src="audio-engine.js"></script>
   <script>
     (function () {
+      if (window.LoveAudio) window.LoveAudio.startScene("letter");
       const envelopeStage = document.getElementById("envelopeStage");
       const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
       const waxSeal = document.getElementById("waxSeal");
@@ -1124,6 +1126,7 @@
 
         const sealRect = waxSeal.getBoundingClientRect();
         spawnSealSparkles(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2);
+        if (window.LoveAudio) window.LoveAudio.playEnvelopeOpen();
 
         envelopeStage.classList.add("opening");
         setTimeout(function () {

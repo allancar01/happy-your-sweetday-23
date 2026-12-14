@@ -1241,8 +1241,12 @@
     </nav>
   </main>
 
+  <script src="audio-engine.js"></script>
   <script>
     (function () {
+      if (window.LoveAudio) {
+        window.LoveAudio.startScene("chapter");
+      }
       /* =========================================================
          1. DATA 5 BAB UTAMA (100% VERBATIM) + HALAMAN KOSONG INTERAKTIF
          ========================================================= */
@@ -1364,46 +1368,10 @@
         }
       }
 
-      function playPageTurnSound(isForward) {
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          if (!window.__chapterAudioCtx) window.__chapterAudioCtx = new AudioCtx();
-          const ac = window.__chapterAudioCtx;
-          if (ac.state === "suspended") ac.resume();
-          const now = ac.currentTime;
-
-          // Desiran kertas lembut
-          const len = Math.floor(ac.sampleRate * 0.14);
-          const buf = ac.createBuffer(1, len, ac.sampleRate);
-          const ch = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) {
-            const env = Math.sin((i / len) * Math.PI);
-            ch[i] = (Math.random() * 2 - 1) * env * 0.25;
-          }
-          const src = ac.createBufferSource();
-          src.buffer = buf;
-          const flt = ac.createBiquadFilter();
-          flt.type = "bandpass";
-          flt.frequency.setValueAtTime(1400, now);
-          const g = ac.createGain();
-          g.gain.setValueAtTime(0.08, now);
-          src.connect(flt); flt.connect(g); g.connect(ac.destination);
-          src.start(now);
-
-          // Nada harpa halus
-          const notes = [440, 493.88, 523.25, 587.33, 659.25, 783.99];
-          const f = notes[currentIdx % notes.length] * (isForward ? 1 : 0.94);
-          const osc = ac.createOscillator();
-          const og = ac.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(f, now);
-          og.gain.setValueAtTime(0.0001, now);
-          og.gain.exponentialRampToValueAtTime(0.036, now + 0.02);
-          og.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-          osc.connect(og); og.connect(ac.destination);
-          osc.start(now); osc.stop(now + 0.4);
-        } catch (e) { }
+      function playPageTurnSound(isForward, pageIdx) {
+        if (window.LoveAudio) {
+          window.LoveAudio.playPageTurn(isForward, pageIdx !== undefined ? pageIdx : currentIdx);
+        }
       }
 
       function renderChapterContent(idx) {
@@ -1442,6 +1410,10 @@
         dotEls.forEach(function (d, di) {
           d.classList.toggle("active", di === idx);
         });
+
+        if (window.LoveAudio) {
+          window.LoveAudio.setChapterMood(idx);
+        }
       }
 
       function goToPage(nextIdx) {
@@ -1449,7 +1421,7 @@
         const isForward = nextIdx > currentIdx;
         isTurning = true;
 
-        playPageTurnSound(isForward);
+        playPageTurnSound(isForward, nextIdx);
         bookSpread.classList.add("swapping");
         pageTurnSheet.classList.remove("turning-next", "turning-prev");
         void pageTurnSheet.offsetWidth;
@@ -1480,7 +1452,9 @@
 
         const rect = openBookBtn.getBoundingClientRect();
         spawnGoldSparkles(rect.left + rect.width * 0.52, rect.top + rect.height * 0.5, 18);
-        playPageTurnSound(true);
+        if (window.LoveAudio) {
+          window.LoveAudio.playBookOpen();
+        }
         coverStage.classList.add("opening");
 
         setTimeout(function () {
@@ -1544,7 +1518,9 @@
         plantedCount++;
         if (plantedCount >= 1) blankPrompt.classList.add("faded");
         spawnGoldSparkles(clientX, clientY, 7);
-        playPageTurnSound(true);
+        if (window.LoveAudio) {
+          window.LoveAudio.playBloomPlant(plantedCount);
+        }
       }
 
       blankFuturePad.addEventListener("click", function (e) {

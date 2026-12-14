@@ -1325,8 +1325,10 @@
     </button>
   </div>
 
+  <script src="audio-engine.js"></script>
   <script>
     (function () {
+      if (window.LoveAudio) window.LoveAudio.startScene("memories");
       /* =========================================================
          1. DATA LENGKAP 25 FOTO (15 MEMORI BERDUA + 10 FOTO SOLO)
          ========================================================= */
@@ -1479,6 +1481,7 @@
           if (loveBtn.classList.contains("loved")) {
             const rect = loveBtn.getBoundingClientRect();
             spawnHeartBurst(rect.left + rect.width / 2, rect.top);
+            if (window.LoveAudio) window.LoveAudio.playHeartChime();
           }
           return;
         }
@@ -1517,6 +1520,7 @@
       function openLightbox(index) {
         currentLightboxIdx = (index + ALL_PHOTOS.length) % ALL_PHOTOS.length;
         updateLightboxSlide();
+        if (window.LoveAudio) window.LoveAudio.playPhotoOpen();
         isLightboxOpen = true;
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
@@ -1553,6 +1557,7 @@
       function stepLightbox(delta) {
         currentLightboxIdx = (currentLightboxIdx + delta + ALL_PHOTOS.length) % ALL_PHOTOS.length;
         updateLightboxSlide();
+        if (window.LoveAudio) window.LoveAudio.playPhotoStep();
       }
 
       lbClose.addEventListener("click", function () { closeLightbox(false); });
