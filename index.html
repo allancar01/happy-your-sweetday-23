@@ -936,7 +936,7 @@
     <div class="stem-cards-layer" id="stemCardsLayer">
       <a href="letter.html" class="stem-card" data-card="letter" draggable="false">A Letter for You</a>
       <a href="memories.html" class="stem-card" data-card="memories" draggable="false">Our Little Memories</a>
-      <button type="button" class="stem-card" data-card="reasons">Little Things I Love About You</button>
+      <a href="reasons.html" class="stem-card" data-card="reasons" draggable="false">Little Things I Love About You</a>
       <button type="button" class="stem-card" data-card="chapter">Our Next Chapter</button>
     </div>
     <canvas id="petalsOverlayCanvas" aria-hidden="true"></canvas>
@@ -1462,7 +1462,7 @@
       function ensureGardenHash() {
         const targetHash = window.location.hash === "#garden-180" ? "#garden-180" : "#garden";
         const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
-        const targetUrl = isHttp ? ("?v=3" + targetHash) : targetHash;
+        const targetUrl = isHttp ? ("?v=4" + targetHash) : targetHash;
         const currentUrl = (isHttp ? window.location.search : "") + window.location.hash;
         if (currentUrl !== targetUrl) {
           try {

@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Things I Love About You — Annisa's 23rd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    :root {
+      /* Palet Taman Pagi Embun, Wisteria & Padang Bunga Sunlit (berbeda total dari taman senja awal) */
+      --sky-top: #B8D4DF;
+      --sky-mid: #D8EAE1;
+      --sky-glow: #F8F1DB;
+      --meadow-top: #4B7E5C;
+      --meadow-mid: #315D43;
+      --meadow-deep: #1E3E2E;
+
+      /* Kertas Kartu Botanis */
+      --card-ivory: #FFFDF8;
+      --card-cream: #F8EFE0;
+      --card-back-top: #FFFDF9;
+      --card-back-bot: #F5EADA;
+      --ink-deep: #25382B;
+      --ink-body: #324638;
+      --ink-soft: #5D7464;
+
+      /* Aksen Botanis & Emas */
+      --gold: #C7923E;
+      --gold-bright: #F0C975;
+      --wisteria: #8D6DBB;
+      --sakura: #D97E9A;
+      --sky-bloom: #5E9DC8;
+      --buttercup: #DFA232;
+      --sage: #5A8767;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: clip;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 30%, var(--meadow-top) 62%, var(--meadow-deep) 100%);
+      color: var(--ink-body);
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body:not(.is-scattered) {
+      height: 100dvh;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* =========================================================
+       KANVAS TAMAN BUNGA PAGI BERLAPIS & EFEK PECAHAN KACA
+       ========================================================= */
+    #gardenBgCanvas,
+    #petalsFxCanvas,
+    #shatterFxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #gardenBgCanvas {
+      z-index: 1;
+    }
+
+    #petalsFxCanvas {
+      z-index: 35;
+    }
+
+    #shatterFxCanvas {
+      z-index: 65;
+    }
+
+    /* =========================================================
+       TAHAP 1: BOTOL HARAPAN & PALU SETENGAH UKURAN DI TAMAN BUNGA
+       ========================================================= */
+    .bottle-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2rem);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bottle-stage.shaking {
+      animation: impactShake 0.24s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes impactShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-7px, 4px, 0) rotate(-0.5deg); }
+      45% { transform: translate3d(8px, -4px, 0) rotate(0.5deg); }
+      70% { transform: translate3d(-4px, 2px, 0); }
+    }
+
+    .bottle-stage.shattered {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bottle-stage.dismissed {
+      display: none;
+    }
+
+    .stage-title-wrap {
+      text-align: center;
+      margin-bottom: clamp(0.9rem, 2.6vh, 1.8rem);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .stage-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.68);
+      border: 1px solid rgba(199, 146, 62, 0.38);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #46624D;
+      font-size: clamp(0.68rem, 1.8vw, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      box-shadow: 0 6px 18px rgba(30, 62, 46, 0.08);
+    }
+
+    .stage-heading {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 6.2vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: #213B2C;
+      text-shadow: 0 2px 18px rgba(255, 252, 244, 0.85);
+    }
+
+    .stage-heading em {
+      font-style: italic;
+      color: #6B4D96;
+      font-weight: 500;
+    }
+
+    /* Panggung Botol & Palu (Proporsi Palu = Persis 50% Tinggi Botol) */
+    .bottle-altar {
+      --bottle-h: clamp(228px, 40vh, 326px);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(0.65rem, 2.6vw, 1.8rem);
+      padding: 0 clamp(1.2rem, 4vw, 2.8rem) clamp(14px, 2.4vh, 22px);
+      margin-top: clamp(0.2rem, 1vh, 0.6rem);
+    }
+
+    /* Alas lumut & cahaya lembut tempat botol dan palu bertumpu di taman */
+    .garden-pedestal {
+      position: absolute;
+      left: 50%;
+      bottom: -2px;
+      transform: translateX(-50%);
+      width: min(86vw, 430px);
+      height: clamp(34px, 5.2vh, 48px);
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(255, 250, 228, 0.46) 0%, rgba(78, 126, 90, 0.34) 48%, rgba(24, 54, 38, 0) 76%);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .bottle-aura {
+      position: absolute;
+      left: 43%;
+      top: 48%;
+      transform: translate(-50%, -50%);
+      width: calc(var(--bottle-h) * 1.15);
+      height: calc(var(--bottle-h) * 1.15);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 246, 212, 0.62) 0%, rgba(212, 244, 236, 0.24) 45%, transparent 72%);
+      filter: blur(12px);
+      pointer-events: none;
+      animation: bottleAuraPulse 3.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes bottleAuraPulse {
+      from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    /* Kontainer Botol Kaca Berisi 20 Kartu */
+    .bottle-wrap {
+      position: relative;
+      z-index: 4;
+      height: var(--bottle-h);
+      width: calc(var(--bottle-h) * 0.705);
+      transform-origin: 50% 88%;
+      animation: bottleFloat 4.4s ease-in-out infinite;
+      transition: transform 0.22s ease, opacity 0.14s ease;
+    }
+
+    @keyframes bottleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .bottle-wrap.primed {
+      animation: bottleTing 0.34s ease;
+    }
+
+    @keyframes bottleTing {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-3.2deg) scale(1.02); }
+      60% { transform: rotate(2.4deg) scale(0.99); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .bottle-wrap.broken {
+      opacity: 0;
+      transform: scale(1.16);
+      animation: none;
+    }
+
+    .bottle-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 18px 26px rgba(20, 48, 36, 0.26));
+    }
+
+    /* Retakan halus kaca saat ketukan pertama */
+    .bottle-cracks {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .bottle-wrap.primed .bottle-cracks {
+      opacity: 0.78;
+    }
+
+    /* Kartu-kartu mungil di dalam botol sedikit bergoyang lembut */
+    .mini-cards-group {
+      transform-origin: 120px 235px;
+      animation: innerCardsSway 5.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes innerCardsSway {
+      from { transform: rotate(-1.2deg) translateY(0); }
+      to { transform: rotate(1.2deg) translateY(-2px); }
+    }
+
+    /* Palu Kayu & Kuningan — PERSIS SETENGAH UKURAN BOTOL (50% tinggi botol) */
+    .mallet-wrap {
+      position: relative;
+      z-index: 6;
+      height: calc(var(--bottle-h) * 0.48);
+      width: calc(var(--bottle-h) * 0.375);
+      margin-bottom: 4px;
+      transform-origin: 68% 92%;
+      animation: malletIdle 3.4s ease-in-out infinite;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    @keyframes malletIdle {
+      0%, 100% { transform: rotate(9deg) translateY(0); }
+      50% { transform: rotate(13deg) translateY(-4px); }
+    }
+
+    /* Ketukan pertama: palu bersiap mengayun */
+    .mallet-wrap.primed {
+      animation: none;
+      transform: rotate(28deg) translate(6px, -16px);
+    }
+
+    /* Ketukan kedua: palu mengayun mantap memecahkan botol! */
+    .mallet-wrap.striking {
+      animation: malletStrike 0.62s cubic-bezier(0.25, 0.88, 0.32, 1) forwards;
+    }
+
+    @keyframes malletStrike {
+      0% {
+        transform: rotate(28deg) translate(8px, -18px);
+        opacity: 1;
+      }
+      28% {
+        transform: rotate(52deg) translate(16px, -36px) scale(1.06);
+        opacity: 1;
+      }
+      46% {
+        transform: translate(calc(var(--bottle-h) * -0.34), calc(var(--bottle-h) * -0.18)) rotate(-58deg) scale(1.1);
+        opacity: 1;
+      }
+      66% {
+        transform: translate(calc(var(--bottle-h) * -0.22), calc(var(--bottle-h) * -0.22)) rotate(-34deg) scale(1.04);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(var(--bottle-h) * -0.10), calc(var(--bottle-h) * -0.05)) rotate(-10deg) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    .mallet-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 12px 18px rgba(24, 44, 32, 0.28));
+    }
+
+    /* Label Instruksi: "Ketuk layar dua kali untuk memecahkan botol" */
+    .tap-label-wrap {
+      margin-top: clamp(1.1rem, 3.2vh, 2rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .tap-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: clamp(0.68rem, 1.9vw, 0.88rem) clamp(1.25rem, 3.6vw, 1.9rem);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 253, 248, 0.92) 0%, rgba(249, 240, 224, 0.88) 100%);
+      border: 1.5px solid rgba(199, 146, 62, 0.56);
+      box-shadow:
+        0 14px 32px rgba(20, 48, 34, 0.22),
+        0 0 0 4px rgba(255, 253, 248, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #264030;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.02rem, 3.2vw, 1.32rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-align: center;
+      animation: labelSoftPulse 2.8s ease-in-out infinite;
+    }
+
+    .tap-label.primed {
+      border-color: #8D6DBB;
+      background: linear-gradient(135deg, #FFFDF9 0%, #F4ECFA 100%);
+      box-shadow:
+        0 14px 34px rgba(107, 77, 150, 0.28),
+        0 0 0 6px rgba(179, 146, 220, 0.28);
+      transform: scale(1.04);
+      animation: none;
+    }
+
+    @keyframes labelSoftPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .tap-pulse-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      flex: 0 0 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #E3B04E, #B47824);
+    }
+
+    .tap-pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(199, 146, 62, 0.72);
+      animation: dotRing 1.9s ease-out infinite;
+    }
+
+    @keyframes dotRing {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .tap-second-cue {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: #FFFBF0;
+      text-shadow: 0 2px 10px rgba(20, 44, 30, 0.55);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .tap-second-cue.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Efek riak cahaya di titik ketukan layar */
+    .tap-ripple {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 245, 212, 0.92);
+      box-shadow: 0 0 16px rgba(240, 201, 117, 0.75);
+      pointer-events: none;
+      z-index: 70;
+      transform: translate(-50%, -50%) scale(0.3);
+      animation: rippleOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rippleOut {
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.3); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(4.2); }
+    }
+
+    /* =========================================================
+       TAHAP 2: TAMAN BUNGA VERTIKAL & 20 KARTU TERSEBAR (3D FLIP)
+       ========================================================= */
+    .meadow-stage {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      min-height: 100dvh;
+      overflow-x: clip;
+      padding: clamp(2.8rem, 7vh, 4.8rem) clamp(0.95rem, 3.6vw, 2.4rem) clamp(5rem, 11vh, 7.5rem);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(28px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.is-scattered .meadow-stage {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Lencana progres mungil melayang di pojok kanan atas */
+    .progress-pill {
+      position: fixed;
+      top: clamp(0.85rem, 2.2vw, 1.35rem);
+      right: clamp(0.85rem, 2.4vw, 1.5rem);
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.92rem;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.86);
+      border: 1px solid rgba(199, 146, 62, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 26px rgba(20, 48, 34, 0.18);
+      color: #294534;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(0.92rem, 2.4vw, 1.06rem);
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+
+    body.is-scattered .progress-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .progress-pill.complete {
+      background: linear-gradient(135deg, #FFF8E3 0%, #F9E5B4 100%);
+      border-color: #C7923E;
+      color: #5C3A0F;
+      box-shadow: 0 12px 28px rgba(199, 146, 62, 0.36);
+    }
+
+    .progress-flower {
+      color: #8D6DBB;
+      font-size: 0.95rem;
+    }
+
+    .progress-pill.complete .progress-flower {
+      color: #C7923E;
+    }
+
+    /* Header Pembuka Padang Bunga */
+    .meadow-header {
+      max-width: 720px;
+      margin: 0 auto clamp(2.4rem, 5.8vh, 4rem);
+      text-align: center;
+      padding: clamp(1.3rem, 3vw, 2rem) clamp(1.1rem, 3.2vw, 2.1rem);
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(255, 253, 248, 0.82) 0%, rgba(246, 241, 230, 0.72) 100%);
+      border: 1px solid rgba(199, 146, 62, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow:
+        0 20px 48px rgba(22, 50, 36, 0.14),
+        inset 0 0 0 6px rgba(255, 253, 248, 0.5);
+    }
+
+    .meadow-crest {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.75rem;
+      color: var(--gold);
+    }
+
+    .meadow-crest-line {
+      width: clamp(32px, 8vw, 62px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .meadow-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.05rem, 6.2vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--ink-deep);
+      margin-bottom: 0.75rem;
+    }
+
+    .meadow-title em {
+      font-style: italic;
+      color: #6B4D96;
+      font-weight: 500;
+    }
+
+    .meadow-subtitle {
+      font-size: clamp(0.88rem, 2.4vw, 1.02rem);
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .scroll-cue {
+      margin-top: 1rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      color: #6B4D96;
+      opacity: 0.78;
+      animation: cueBob 2.2s ease-in-out infinite;
+    }
+
+    @keyframes cueBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* =========================================================
+       HAMPARAN 20 KARTU TERSEBAR ORGANIK (SCATTERED FIELD)
+       ========================================================= */
+    .scattered-field {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.5rem, 4.4vw, 3.8rem);
+      row-gap: clamp(2rem, 5vh, 3.8rem);
+      align-items: start;
+    }
+
+    /* Slot tiap kartu agar jatuh tersebar alami di atas taman bunga */
+    .card-slot {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: var(--offset-y, 0px);
+      padding-left: var(--offset-l, 0px);
+      padding-right: var(--offset-r, 0px);
+      opacity: 0;
+      transform: translate3d(var(--fly-x, 0px), var(--fly-y, 40px), 0) scale(0.86);
+      transition:
+        opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-slot.landed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .card-slot.instant {
+      transition: none !important;
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Kartu ke-20 (Penutup Istimewa: Tentang Diri Kamu, Seluruhnya) */
+    .card-slot.finale-slot {
+      grid-column: 1 / -1;
+      padding-top: clamp(1.2rem, 3.5vh, 2.6rem);
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    /* Ranting bunga kecil yang menyembul di sekitar kartu agar terasa jatuh di taman nyata */
+    .slot-bloom-accent {
+      position: absolute;
+      width: clamp(54px, 8vw, 82px);
+      height: clamp(54px, 8vw, 82px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 12px rgba(20, 44, 30, 0.18));
+    }
+
+    .slot-bloom-accent.pos-tl { top: calc(var(--offset-y, 0px) - 20px); left: -12px; transform: rotate(-16deg); }
+    .slot-bloom-accent.pos-tr { top: calc(var(--offset-y, 0px) - 22px); right: -10px; transform: scaleX(-1) rotate(-14deg); }
+    .slot-bloom-accent.pos-bl { bottom: -18px; left: -10px; transform: rotate(-108deg); }
+    .slot-bloom-accent.pos-br { bottom: -18px; right: -10px; transform: rotate(78deg); }
+
+    /* =========================================================
+       KARTU 3D DUA SISI (DEPAN: JUDUL · BELAKANG: ISI LENGKAP)
+       ========================================================= */
+    .reason-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 470px;
+      perspective: 1400px;
+      cursor: pointer;
+      outline: none;
+      transform: rotate(var(--tilt, 0deg));
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .card-slot.finale-slot .reason-card {
+      max-width: 570px;
+    }
+
+    .reason-card:hover {
+      transform: rotate(0deg) translateY(-6px);
+      z-index: 6;
+    }
+
+    .reason-card.flipped {
+      transform: rotate(0deg) translateY(-3px);
+      z-index: 8;
+    }
+
+    .reason-card:focus-visible .card-face {
+      box-shadow: 0 0 0 3px #F0C975, 0 22px 48px rgba(18, 42, 30, 0.32);
+    }
+
+    /* Grid stack: front & back menempati sel 1/1 agar tinggi kartu SELALU muat teks utuh tanpa terpotong! */
+    .card-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      width: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.76s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reason-card.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      grid-area: 1 / 1;
+      position: relative;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      border: 1.5px solid rgba(199, 146, 62, 0.52);
+      box-shadow:
+        0 20px 44px rgba(15, 38, 26, 0.28),
+        0 4px 12px rgba(15, 38, 26, 0.14),
+        inset 0 0 0 7px rgba(255, 253, 249, 0.78),
+        inset 0 0 0 8px rgba(199, 146, 62, 0.24);
+    }
+
+    /* SISI DEPAN: TAMPIL PERTAMA KALI (JUDUL + ORNAMEN BUNGA PRES) */
+    .card-front {
+      transform: rotateY(0deg) translateZ(1px);
+      background:
+        radial-gradient(circle at 50% 0%, var(--accent-soft, rgba(179, 146, 220, 0.22)) 0%, transparent 56%),
+        radial-gradient(circle at 12% 94%, rgba(240, 201, 117, 0.18) 0%, transparent 48%),
+        linear-gradient(162deg, var(--card-ivory) 0%, var(--card-cream) 100%);
+      padding: clamp(1.8rem, 4.2vw, 2.6rem) clamp(1.45rem, 3.6vw, 2.3rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.9rem;
+      min-height: 250px;
+    }
+
+    /* Watermark bunga tipis di latar belakang sisi depan */
+    .front-watermark {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -36px;
+      bottom: -36px;
+      opacity: 0.085;
+      color: var(--accent-col, var(--wisteria));
+      pointer-events: none;
+    }
+
+    .card-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(199, 146, 62, 0.36);
+      color: var(--accent-col, var(--wisteria));
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+
+    .front-flower-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--accent-col, var(--wisteria));
+      filter: drop-shadow(0 3px 8px rgba(34, 58, 42, 0.12));
+    }
+
+    .card-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.52rem, 4.1vw, 2.02rem);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--ink-deep);
+      max-width: 19ch;
+    }
+
+    .front-divider {
+      width: 78px;
+      height: 12px;
+      color: var(--gold);
+      opacity: 0.8;
+    }
+
+    .flip-cue {
+      margin-top: 0.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      font-family: "Lora", Georgia, serif;
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--ink-soft);
+      opacity: 0.84;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .reason-card:hover .flip-cue {
+      color: var(--accent-col, var(--wisteria));
+      transform: translateY(-1px);
+    }
+
+    /* Penanda mungil jika kartu sudah pernah dibuka */
+    .opened-mark {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      font-size: 0.82rem;
+      color: var(--gold);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+
+    .reason-card.discovered .opened-mark {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+
+    /* SISI BELAKANG: ISI TULISAN LENGKAP (100% VERBATIM & NYAMAN DIBACA) */
+    .card-back {
+      transform: rotateY(180deg) translateZ(1px);
+      background:
+        radial-gradient(circle at 88% 12%, var(--accent-soft, rgba(179, 146, 220, 0.18)) 0%, transparent 48%),
+        radial-gradient(circle at 10% 92%, rgba(240, 201, 117, 0.16) 0%, transparent 46%),
+        linear-gradient(170deg, var(--card-back-top) 0%, var(--card-back-bot) 100%);
+      padding: clamp(1.5rem, 3.6vw, 2.2rem) clamp(1.35rem, 3.4vw, 2.15rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      gap: 0.78rem;
+    }
+
+    .back-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.62rem;
+      border-bottom: 1px solid rgba(199, 146, 62, 0.28);
+    }
+
+    .back-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.14rem, 3vw, 1.38rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--accent-col, #6B4D96);
+      line-height: 1.24;
+    }
+
+    .back-num {
+      flex: 0 0 auto;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+    }
+
+    .card-body-text {
+      font-family: "Lora", Georgia, "Times New Roman", serif;
+      font-size: clamp(0.92rem, 2.35vw, 1.02rem);
+      line-height: 1.8;
+      color: var(--ink-body);
+      text-align: left;
+    }
+
+    .back-footer {
+      margin-top: 0.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-soft);
+      font-size: 0.75rem;
+      font-style: italic;
+      opacity: 0.75;
+    }
+
+    /* Aksen khusus Kartu #20 (Finale Emas) */
+    .reason-card.is-finale .card-face {
+      border: 1.8px solid rgba(199, 146, 62, 0.82);
+      box-shadow:
+        0 24px 56px rgba(14, 34, 24, 0.34),
+        0 0 36px rgba(240, 201, 117, 0.26),
+        inset 0 0 0 8px rgba(255, 253, 248, 0.84),
+        inset 0 0 0 9.5px rgba(199, 146, 62, 0.42);
+    }
+
+    .reason-card.is-finale .card-front {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(240, 201, 117, 0.32) 0%, transparent 56%),
+        radial-gradient(circle at 15% 88%, rgba(217, 126, 154, 0.18) 0%, transparent 48%),
+        linear-gradient(162deg, #FFFDF8 0%, #F9EDD7 100%);
+    }
+
+    /* Percikan kilau emas saat kartu dibalik */
+    .flip-sparkle {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFFDF2 0%, #F0C975 55%, transparent 100%);
+      pointer-events: none;
+      z-index: 80;
+      animation: sparklePop 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sparklePop {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1);
+      }
+    }
+
+    /* Penutup Lembut di Dasar Padang Bunga */
+    .meadow-footer {
+      max-width: 560px;
+      margin: clamp(3.5rem, 8vh, 5.5rem) auto 0;
+      text-align: center;
+      padding: 1.5rem 1.4rem;
+      border-radius: 22px;
+      background: rgba(255, 253, 248, 0.14);
+      border: 1px solid rgba(255, 250, 236, 0.24);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #FBF5E8;
+    }
+
+    .meadow-footer-line {
+      width: 96px;
+      height: 1px;
+      margin: 0 auto 0.9rem;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
+    .meadow-footer p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.2rem, 3.6vw, 1.58rem);
+      font-style: italic;
+      line-height: 1.48;
+      color: #FFFDF8;
+      text-shadow: 0 2px 12px rgba(14, 34, 24, 0.38);
+    }
+
+    /* =========================================================
+       RESPONSIVE HP & TABLET (SEINDAH & SENYAMAN DESKTOP)
+       ========================================================= */
+    @media (max-width: 780px) {
+      .scattered-field {
+        grid-template-columns: 1fr;
+        row-gap: 1.65rem;
+      }
+
+      .card-slot {
+        padding-top: 0 !important;
+        padding-left: var(--mob-l, 0px) !important;
+        padding-right: var(--mob-r, 0px) !important;
+      }
+
+      .reason-card {
+        max-width: 94%;
+        transform: rotate(var(--mob-tilt, 0deg));
+      }
+
+      .card-slot.finale-slot .reason-card {
+        max-width: 100%;
+      }
+
+      .slot-bloom-accent {
+        width: 50px;
+        height: 50px;
+      }
+
+      .slot-bloom-accent.pos-tl,
+      .slot-bloom-accent.pos-bl {
+        left: 2px;
+      }
+
+      .slot-bloom-accent.pos-tr,
+      .slot-bloom-accent.pos-br {
+        right: 2px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .bottle-altar {
+        --bottle-h: clamp(206px, 37vh, 265px);
+        gap: 0.75rem;
+      }
+
+      .card-face {
+        border-radius: 17px;
+        box-shadow:
+          0 16px 34px rgba(15, 38, 26, 0.26),
+          inset 0 0 0 5px rgba(255, 253, 249, 0.78),
+          inset 0 0 0 6px rgba(199, 146, 62, 0.24);
+      }
+
+      .card-front {
+        min-height: 220px;
+        padding: 1.55rem 1.2rem;
+      }
+
+      .card-back {
+        padding: 1.35rem 1.2rem;
+      }
+
+      .card-body-text {
+        font-size: 0.91rem;
+        line-height: 1.76;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bottle-wrap,
+      .mallet-wrap,
+      .tap-label,
+      .scroll-cue,
+      .bottle-aura {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Kanvas Taman Bunga Pagi Wisteria & Padang Bunga Sunlit -->
+  <canvas id="gardenBgCanvas" aria-hidden="true"></canvas>
+  <canvas id="petalsFxCanvas" aria-hidden="true"></canvas>
+  <canvas id="shatterFxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Definisi Aset SVG Bunga Pres & Ornamen Kartu -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <!-- Motif 1: Wisteria -->
+      <g id="motif-wisteria">
+        <path d="M22 6 C22 14, 22 24, 22 36" stroke="#5A8767" stroke-width="1.4" stroke-linecap="round" fill="none" />
+        <ellipse cx="17" cy="14" rx="4.6" ry="3.2" transform="rotate(-24 17 14)" fill="#9E7FD0" />
+        <ellipse cx="27" cy="14" rx="4.6" ry="3.2" transform="rotate(24 27 14)" fill="#B598E2" />
+        <ellipse cx="18" cy="21" rx="4.2" ry="3" transform="rotate(-18 18 21)" fill="#B598E2" />
+        <ellipse cx="26" cy="21" rx="4.2" ry="3" transform="rotate(18 26 21)" fill="#C9B2EE" />
+        <ellipse cx="20" cy="28" rx="3.4" ry="2.6" fill="#C9B2EE" />
+        <ellipse cx="24" cy="28" rx="3.4" ry="2.6" fill="#DFD0F7" />
+        <circle cx="22" cy="34" r="2.6" fill="#EFE7FB" />
+        <ellipse cx="14" cy="9" rx="5.5" ry="2.3" transform="rotate(-25 14 9)" fill="#6C9977" />
+        <ellipse cx="30" cy="9" rx="5.5" ry="2.3" transform="rotate(25 30 9)" fill="#6C9977" />
+      </g>
+
+      <!-- Motif 2: Sakura -->
+      <g id="motif-sakura">
+        <g transform="translate(22 22)">
+          <path d="M0 -14 C4 -14, 6 -7, 0 -2 C-6 -7, -4 -14, 0 -14 Z" fill="#F4B6C9" />
+          <path d="M0 -14 C4 -14, 6 -7, 0 -2 C-6 -7, -4 -14, 0 -14 Z" fill="#F8C7D6" transform="rotate(72)" />
+          <path d="M0 -14 C4 -14, 6 -7, 0 -2 C-6 -7, -4 -14, 0 -14 Z" fill="#F2AFC4" transform="rotate(144)" />
+          <path d="M0 -14 C4 -14, 6 -7, 0 -2 C-6 -7, -4 -14, 0 -14 Z" fill="#FAD2DF" transform="rotate(216)" />
+          <path d="M0 -14 C4 -14, 6 -7, 0 -2 C-6 -7, -4 -14, 0 -14 Z" fill="#F4B6C9" transform="rotate(288)" />
+          <circle r="3.4" fill="#E8B454" />
+          <circle r="1.4" fill="#FFF7DA" />
+        </g>
+      </g>
+
+      <!-- Motif 3: Forget-Me-Not (Bunga Biru Langit) -->
+      <g id="motif-bluebell">
+        <g transform="translate(22 22)">
+          <circle cx="0" cy="-9" r="5.5" fill="#89C0E5" />
+          <circle cx="8.6" cy="-2.8" r="5.5" fill="#9DCEF0" />
+          <circle cx="5.3" cy="7.3" r="5.5" fill="#7CB5DC" />
+          <circle cx="-5.3" cy="7.3" r="5.5" fill="#9DCEF0" />
+          <circle cx="-8.6" cy="-2.8" r="5.5" fill="#89C0E5" />
+          <circle r="4.2" fill="#FFFDF4" />
+          <circle r="2.4" fill="#F0BF4C" />
+        </g>
+      </g>
+
+      <!-- Motif 4: Buttercup Emas -->
+      <g id="motif-buttercup">
+        <g transform="translate(22 22)">
+          <ellipse cx="0" cy="-9" rx="5.6" ry="7.2" fill="#F8D264" />
+          <ellipse cx="0" cy="-9" rx="5.6" ry="7.2" fill="#FCE085" transform="rotate(60)" />
+          <ellipse cx="0" cy="-9" rx="5.6" ry="7.2" fill="#F3C54D" transform="rotate(120)" />
+          <ellipse cx="0" cy="-9" rx="5.6" ry="7.2" fill="#FCE085" transform="rotate(180)" />
+          <ellipse cx="0" cy="-9" rx="5.6" ry="7.2" fill="#F8D264" transform="rotate(240)" />
+          <ellipse cx="0" cy="-9" rx="5.6" ry="7.2" fill="#F3C54D" transform="rotate(300)" />
+          <circle r="4.4" fill="#C97F26" />
+          <circle r="2" fill="#FFF3C2" />
+        </g>
+      </g>
+
+      <!-- Motif 5: Ranting Daun & Kuncup -->
+      <g id="motif-botanical">
+        <path d="M10 34 C16 24, 24 16, 34 10" stroke="#5A8767" stroke-width="1.6" stroke-linecap="round" fill="none" />
+        <ellipse cx="17" cy="21" rx="6.2" ry="2.8" transform="rotate(-55 17 21)" fill="#78A785" />
+        <ellipse cx="25" cy="23" rx="6" ry="2.7" transform="rotate(16 25 23)" fill="#5F8D6C" />
+        <ellipse cx="24" cy="14" rx="5.2" ry="2.4" transform="rotate(-48 24 14)" fill="#89B694" />
+        <circle cx="34" cy="10" r="3.6" fill="#E89CB4" />
+        <circle cx="34" cy="10" r="1.4" fill="#FFF4D4" />
+        <circle cx="14" cy="30" r="2.2" fill="#F0C975" />
+      </g>
+
+      <!-- Bunga Sudut Kecil Menyembul di Padang -->
+      <g id="meadowBloomCluster">
+        <path d="M12 68 C22 48, 36 32, 58 18" stroke="#4D7D5B" stroke-width="2" fill="none" stroke-linecap="round" />
+        <ellipse cx="28" cy="48" rx="10" ry="4.5" transform="rotate(-55 28 48)" fill="#629370" />
+        <ellipse cx="42" cy="39" rx="9" ry="4" transform="rotate(14 42 39)" fill="#78A886" />
+        <g transform="translate(56 20)">
+          <circle cx="0" cy="-8" r="6" fill="#C4ACEB" />
+          <circle cx="7.5" cy="-2" r="6" fill="#D5C2F3" />
+          <circle cx="4.5" cy="6.5" r="6" fill="#B598E2" />
+          <circle cx="-4.5" cy="6.5" r="6" fill="#D5C2F3" />
+          <circle cx="-7.5" cy="-2" r="6" fill="#C4ACEB" />
+          <circle r="3.8" fill="#FCE292" />
+        </g>
+        <g transform="translate(26 24) scale(0.72)">
+          <circle cx="0" cy="-7.5" r="5.5" fill="#F9CDD9" />
+          <circle cx="7" cy="-2" r="5.5" fill="#FFE4EC" />
+          <circle cx="4.2" cy="6" r="5.5" fill="#F3B8C8" />
+          <circle cx="-4.2" cy="6" r="5.5" fill="#FFE4EC" />
+          <circle cx="-7" cy="-2" r="5.5" fill="#F9CDD9" />
+          <circle r="3.5" fill="#E9B349" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- =========================================================
+       TAHAP 1: BOTOL HARAPAN & PALU (KETUK DUA KALI)
+       ========================================================= -->
+  <section class="bottle-stage" id="bottleStage" aria-label="Botol berisi 20 kartu alasan">
+    <header class="stage-title-wrap">
+      <div class="stage-kicker">
+        <span>✦</span>
+        <span>20 Alasan Untukmu</span>
+        <span>✦</span>
+      </div>
+      <h1 class="stage-heading">Little Things I <em>Love</em> About You</h1>
+    </header>
+
+    <div class="bottle-altar" id="bottleAltar">
+      <div class="bottle-aura" aria-hidden="true"></div>
+      <div class="garden-pedestal" aria-hidden="true"></div>
+
+      <!-- BOTOL KACA BERISI KARTU-KARTU DI DALAMNYA -->
+      <div class="bottle-wrap" id="bottleWrap">
+        <svg class="bottle-svg" viewBox="0 0 240 340" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="glassBodyGrad" x1="0.1" y1="0" x2="0.92" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62" />
+              <stop offset="28%" stop-color="#DDF5F1" stop-opacity="0.34" />
+              <stop offset="68%" stop-color="#B9E3DC" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#88C3BB" stop-opacity="0.50" />
+            </linearGradient>
+            <radialGradient id="innerWarmGlow" cx="50%" cy="64%" r="48%">
+              <stop offset="0%" stop-color="#FFF4C8" stop-opacity="0.72" />
+              <stop offset="62%" stop-color="#FFE6B8" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#FFE6B8" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="corkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B07A48" />
+              <stop offset="38%" stop-color="#D8A772" />
+              <stop offset="76%" stop-color="#C08952" />
+              <stop offset="100%" stop-color="#8E5D33" />
+            </linearGradient>
+            <linearGradient id="glassShine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82" />
+              <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.06" />
+            </linearGradient>
+            <clipPath id="bottleInteriorClip">
+              <path d="M95 92 C94 114, 54 128, 44 166 C34 204, 34 274, 46 300 C56 320, 84 324, 120 324 C156 324, 184 320, 194 300 C206 274, 206 204, 196 166 C186 128, 146 114, 145 92 Z" />
+            </clipPath>
+          </defs>
+
+          <!-- Bayangan lembut dasar botol di taman -->
+          <ellipse cx="120" cy="328" rx="76" ry="11" fill="#1D402F" opacity="0.28" />
+
+          <!-- Latar belakang kaca bagian belakang -->
+          <path
+            d="M92 48 L92 92 C92 115, 48 128, 38 168 C27 210, 28 280, 42 306 C53 326, 82 330, 120 330 C158 330, 187 326, 198 306 C212 280, 213 210, 202 168 C192 128, 148 115, 148 92 L148 48 Z"
+            fill="url(#glassBodyGrad)" />
+
+          <!-- Cahaya hangat keemasan dari kartu-kartu di dalam botol -->
+          <g clip-path="url(#bottleInteriorClip)">
+            <rect x="26" y="92" width="188" height="236" fill="url(#innerWarmGlow)" />
+
+            <!-- KUMPULAN KARTU-KARTU WARNA PASTEL DI DALAM BOTOL -->
+            <g class="mini-cards-group">
+              <!-- Lapisan belakang kartu-kartu -->
+              <rect x="48" y="250" width="52" height="34" rx="5" transform="rotate(-18 74 267)" fill="#F9E0E8" stroke="#C89346" stroke-width="1" />
+              <rect x="134" y="246" width="54" height="35" rx="5" transform="rotate(22 161 263)" fill="#E6DCF7" stroke="#C89346" stroke-width="1" />
+              <rect x="86" y="266" width="56" height="36" rx="5" transform="rotate(6 114 284)" fill="#FFF4D6" stroke="#C89346" stroke-width="1" />
+              <rect x="44" y="274" width="54" height="34" rx="5" transform="rotate(14 71 291)" fill="#DFF0F8" stroke="#C89346" stroke-width="1" />
+              <rect x="138" y="274" width="52" height="34" rx="5" transform="rotate(-14 164 291)" fill="#FFFDF7" stroke="#C89346" stroke-width="1" />
+
+              <!-- Lapisan tengah kartu-kartu -->
+              <rect x="64" y="218" width="54" height="35" rx="5" transform="rotate(24 91 235)" fill="#FFFDF8" stroke="#C89346" stroke-width="1.1" />
+              <rect x="116" y="216" width="54" height="35" rx="5" transform="rotate(-26 143 233)" fill="#FCE7EE" stroke="#C89346" stroke-width="1.1" />
+              <rect x="46" y="226" width="46" height="30" rx="4.5" transform="rotate(-32 69 241)" fill="#EDE4FA" stroke="#C89346" stroke-width="1" />
+              <rect x="148" y="226" width="46" height="30" rx="4.5" transform="rotate(34 171 241)" fill="#FEF1CF" stroke="#C89346" stroke-width="1" />
+              <rect x="92" y="236" width="56" height="36" rx="5" transform="rotate(-7 120 254)" fill="#FFFDF9" stroke="#C89346" stroke-width="1.2" />
+              <line x1="103" y1="248" x2="137" y2="244" stroke="#D5A65A" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+              <line x1="105" y1="256" x2="133" y2="253" stroke="#8D6DBB" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+
+              <!-- Lapisan atas kartu-kartu (mengintip mendekati bahu botol) -->
+              <rect x="74" y="184" width="52" height="34" rx="5" transform="rotate(-15 100 201)" fill="#FFF8E8" stroke="#C89346" stroke-width="1.1" />
+              <line x1="84" y1="196" x2="112" y2="190" stroke="#C89346" stroke-width="1" opacity="0.6" />
+              <rect x="118" y="188" width="50" height="33" rx="5" transform="rotate(19 143 204)" fill="#E3F2FA" stroke="#C89346" stroke-width="1.1" />
+              <rect x="52" y="196" width="46" height="30" rx="4.5" transform="rotate(12 75 211)" fill="#FFFDF9" stroke="#C89346" stroke-width="1" />
+              <rect x="142" y="198" width="44" height="30" rx="4.5" transform="rotate(-22 164 213)" fill="#F9DCE6" stroke="#C89346" stroke-width="1" />
+              <rect x="92" y="160" width="48" height="30" rx="5" transform="rotate(8 116 175)" fill="#F2EAFC" stroke="#C89346" stroke-width="1.1" />
+              <circle cx="116" cy="175" r="3" fill="#D97E9A" opacity="0.8" />
+
+              <!-- Gulungan kartu mini & kilau bintang di dalam botol -->
+              <rect x="64" y="282" width="52" height="32" rx="5" transform="rotate(-10 90 298)" fill="#FFFDF9" stroke="#C89346" stroke-width="1.1" />
+              <rect x="112" y="284" width="54" height="32" rx="5" transform="rotate(11 139 300)" fill="#FDE9EF" stroke="#C89346" stroke-width="1.1" />
+              <circle cx="76" cy="150" r="2.6" fill="#FFF8D2" />
+              <circle cx="158" cy="162" r="2.4" fill="#FFF8D2" />
+              <circle cx="122" cy="138" r="3" fill="#FFF8D2" />
+              <circle cx="62" cy="212" r="2.2" fill="#FFF8D2" />
+              <circle cx="176" cy="242" r="2.5" fill="#FFF8D2" />
+            </g>
+          </g>
+
+          <!-- Dasar kaca tebal yang berkilau -->
+          <path
+            d="M44 298 C56 320, 86 324, 120 324 C154 324, 184 320, 196 298 C194 316, 166 329, 120 329 C74 329, 46 316, 44 298 Z"
+            fill="#8DC6BE" opacity="0.52" />
+
+          <!-- Garis kontur kaca apoteker & kilau refleksi depan -->
+          <path
+            d="M92 48 L92 92 C92 115, 48 128, 38 168 C27 210, 28 280, 42 306 C53 326, 82 330, 120 330 C158 330, 187 326, 198 306 C212 280, 213 210, 202 168 C192 128, 148 115, 148 92 L148 48"
+            stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.82" fill="none" />
+          <path
+            d="M90 48 L90 92 C90 114, 46 127, 36 168 C25 211, 26 281, 40 307 C52 328, 82 332, 120 332 C158 332, 188 328, 200 307 C214 281, 215 211, 204 168 C194 127, 150 114, 150 92 L150 48"
+            stroke="#538D86" stroke-width="1.3" stroke-opacity="0.55" fill="none" />
+
+          <!-- Kilau kaca melengkung kiri & kanan -->
+          <path d="M56 164 C47 196, 46 254, 56 294" stroke="url(#glassShine)" stroke-width="8" stroke-linecap="round" />
+          <path d="M68 154 C62 174, 60 202, 62 224" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65" />
+          <path d="M186 172 C194 206, 194 256, 184 292" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+
+          <!-- Bibir kaca leher botol -->
+          <rect x="84" y="42" width="72" height="12" rx="6" fill="#E6F8F5" fill-opacity="0.72" stroke="#FFFFFF" stroke-width="1.6" />
+          <rect x="84" y="42" width="72" height="12" rx="6" stroke="#629B94" stroke-width="1" stroke-opacity="0.55" />
+
+          <!-- Tutup gabus alami (Cork Stopper) -->
+          <path d="M97 16 Q120 11 143 16 L140 44 Q120 48 100 44 Z" fill="url(#corkGrad)" stroke="#7F512B" stroke-width="1.2" />
+          <ellipse cx="120" cy="16" rx="23" ry="4.5" fill="#DFB27D" stroke="#9D6B3C" stroke-width="1" />
+          <circle cx="110" cy="27" r="1.4" fill="#7D4E28" opacity="0.45" />
+          <circle cx="127" cy="23" r="1.2" fill="#7D4E28" opacity="0.4" />
+          <circle cx="131" cy="34" r="1.5" fill="#7D4E28" opacity="0.42" />
+          <circle cx="115" cy="37" r="1.1" fill="#7D4E28" opacity="0.38" />
+
+          <!-- Tali rami & tag mini "20" + bunga kecil di leher botol -->
+          <path d="M89 72 Q120 80 151 72" stroke="#C5965F" stroke-width="3.4" stroke-linecap="round" fill="none" />
+          <path d="M89 78 Q120 86 151 78" stroke="#A87946" stroke-width="2.4" stroke-linecap="round" fill="none" />
+          <!-- Pita menjuntai & label mini -->
+          <path d="M120 82 Q132 98 144 114" stroke="#B68750" stroke-width="1.6" fill="none" />
+          <g transform="translate(136 106) rotate(14)">
+            <rect x="0" y="0" width="26" height="32" rx="4" fill="#FFFDF6" stroke="#C7923E" stroke-width="1.1" />
+            <circle cx="13" cy="5.5" r="2" fill="#C7923E" />
+            <text x="13" y="23" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="13" font-weight="700" fill="#5D3E1C">20</text>
+          </g>
+          <!-- Bunga wisteria-sakura kecil terikat di leher -->
+          <g transform="translate(101 64) scale(0.56)">
+            <use href="#motif-sakura" />
+          </g>
+
+          <!-- Retakan kaca halus (tampak pada ketukan pertama sebelum pecah) -->
+          <g class="bottle-cracks" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round">
+            <path d="M164 198 L142 208 L128 196 L112 204" />
+            <path d="M142 208 L138 228 L122 242" />
+            <path d="M142 208 L160 222" />
+            <path d="M128 196 L132 178" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- PALU KAYU & KUNINGAN — UKURAN PERSIS SETENGAH BOTOL (50% TINGGI BOTOL) -->
+      <div class="mallet-wrap" id="malletWrap">
+        <svg class="mallet-svg" viewBox="0 0 130 170" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="handleWood" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#6B4226" />
+              <stop offset="35%" stop-color="#A86E42" />
+              <stop offset="68%" stop-color="#8A5630" />
+              <stop offset="100%" stop-color="#53311B" />
+            </linearGradient>
+            <linearGradient id="malletHeadWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C28A57" />
+              <stop offset="42%" stop-color="#9A6238" />
+              <stop offset="100%" stop-color="#663B1E" />
+            </linearGradient>
+            <linearGradient id="brassBand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FCE5A2" />
+              <stop offset="48%" stop-color="#D9A445" />
+              <stop offset="100%" stop-color="#9D6B22" />
+            </linearGradient>
+          </defs>
+
+          <!-- Bayangan alas palu -->
+          <ellipse cx="68" cy="162" rx="28" ry="6" fill="#1D402F" opacity="0.28" />
+
+          <!-- Gagang kayu kenari berlekuk elegan -->
+          <path
+            d="M59 54 L73 54 C74 86, 76 124, 78 152 C78 158, 73 162, 66 162 C59 162, 54 158, 54 152 C56 124, 58 86, 59 54 Z"
+            fill="url(#handleWood)" stroke="#482916" stroke-width="1.5" />
+          <!-- Cincin emas penahan gagang -->
+          <rect x="57" y="56" width="18" height="8" rx="2.5" fill="url(#brassBand)" stroke="#7F5418" stroke-width="1" />
+          <rect x="55" y="148" width="22" height="9" rx="4" fill="url(#brassBand)" stroke="#7F5418" stroke-width="1" />
+          <!-- Kilau serat kayu gagang -->
+          <path d="M63 72 L61 140" stroke="#DFB184" stroke-width="1.8" stroke-linecap="round" opacity="0.45" />
+
+          <!-- Kepala palu berbentuk silinder kayu + cincin kuningan pengkilap -->
+          <rect x="18" y="16" width="96" height="42" rx="10" fill="url(#malletHeadWood)" stroke="#4B2B17" stroke-width="1.8" />
+          <!-- Sabuk kuningan kiri, tengah & kanan -->
+          <rect x="20" y="16" width="12" height="42" rx="5" fill="url(#brassBand)" stroke="#7F5418" stroke-width="1.1" />
+          <rect x="100" y="16" width="12" height="42" rx="5" fill="url(#brassBand)" stroke="#7F5418" stroke-width="1.1" />
+          <rect x="59" y="16" width="14" height="42" rx="2" fill="url(#brassBand)" opacity="0.88" stroke="#7F5418" stroke-width="1" />
+          <!-- Kilau atas kepala palu -->
+          <path d="M26 23 L106 23" stroke="#FFF4D0" stroke-width="2.4" stroke-linecap="round" opacity="0.52" />
+          <!-- Ornamen ukiran kecil di tengah kuningan -->
+          <circle cx="66" cy="37" r="3.6" fill="#FFF7DC" stroke="#8C5D1B" stroke-width="1" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- LABEL INSTRUKSI WAJIB -->
+    <div class="tap-label-wrap">
+      <div class="tap-label" id="tapLabel">
+        <span class="tap-pulse-dot" aria-hidden="true"></span>
+        <span>Ketuk layar dua kali untuk memecahkan botol</span>
+      </div>
+      <span class="tap-second-cue" id="tapSecondCue" aria-live="polite">Ketuk sekali lagi...</span>
+    </div>
+  </section>
+
+  <!-- LENCANA PROGRES KARTU TERBUKA -->
+  <div class="progress-pill" id="progressPill" aria-live="polite">
+    <span class="progress-flower" aria-hidden="true">✿</span>
+    <span id="progressText">0 / 20</span>
+  </div>
+
+  <!-- =========================================================
+       TAHAP 2: TAMAN BUNGA VERTIKAL DENGAN 20 KARTU TERSEBAR
+       ========================================================= -->
+  <main class="meadow-stage" id="meadowStage" aria-label="20 kartu alasan Little Things I Love About You">
+    <header class="meadow-header">
+      <div class="meadow-crest" aria-hidden="true">
+        <span class="meadow-crest-line"></span>
+        <span>✿</span>
+        <span class="meadow-crest-line"></span>
+      </div>
+      <h1 class="meadow-title">Little Things I <em>Love</em> About You</h1>
+      <p class="meadow-subtitle">
+        20 kartu telah tersebar di sepanjang taman bunga ini — gulir ke bawah dan ketuk tiap kartu untuk membaliknya.
+      </p>
+      <div class="scroll-cue" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </div>
+    </header>
+
+    <section class="scattered-field" id="scatteredField" aria-label="Daftar 20 kartu alasan"></section>
+
+    <footer class="meadow-footer">
+      <div class="meadow-footer-line" aria-hidden="true"></div>
+      <p>“Dua puluh kartu kecil di taman ini hanyalah awal dari ribuan alasan lainnya untuk terus mencintaimu.”</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      /* =========================================================
+         1. DATA 20 KARTU (100% VERBATIM SESUAI TULISAN ASLI)
+         ========================================================= */
+      const REASONS = [
+        {
+          title: "Tentang Senyuman Kamu",
+          text: "Aku menyukai senyum kamu, bukan hanya karena ia begitu indah dipandang, tetapi karena ada sesuatu yang selalu berhasil menenangkan hati ini setiap kali ia hadir. Seolah-olah dunia yang tadinya begitu berisik mendadak tahu caranya untuk diam, dan badai di kepala langsung reda hanya karena lengkungan manis di bibir kamu."
+        },
+        {
+          title: "Tentang Tawa Kamu",
+          text: "Aku suka mendengar tawa kamu, tawa yang begitu indah dan sungguh mempesona, layaknya melodi paling merdu yang pernah diciptakan semesta. Apalagi ketika aku mengetahui bahwa aku berhasil menjadi salah satu alasan di balik tawa kamu, sayaaangg."
+        },
+        {
+          title: "Tentang Cara Kamu Bercerita",
+          text: "Aku menyukai cara kamu bercerita tentang hal-hal kecil. Tentang apa yang terjadi hari ini, sesuatu yang membuat kamu kesal, atau hal sederhana yang tiba-tiba terlintas di pikiran kamu. Entah mengapa, mendengarkan dunia kamu, selalu terasa seperti membaca buku favorit yang tidak pernah ingin kututup halamannya."
+        },
+        {
+          title: "Tentang Indahnya Mata yang Kamu Miliki",
+          text: "Ada banyak hal yang tidak selalu mampu kamu ungkapkan melalui kata-kata, tetapi terkadang mata indah itu memiliki magis dalam menceritakan semuanya. Ketika kamu merasakan kebahagiaan, mata itu memancarkan keindahannya lebih dari permainya panorama Tuhan."
+        },
+        {
+          title: "Tentang Sisi Manja Kamu",
+          text: "Aku menyukai sisi kecil dari diri kamu yang terkadang ingin diperhatikan, dimanja, dan disayangi lebih banyak. Rasanya seperti menemukan sisi paling lembut dari sebuah permata yang hanya mau berkilau di hadapanku. Ada kebahagiaan tersendiri ketika kamu merasa cukup aman untuk menjatuhkan semua pertahanan dan menunjukkan sisi itu kepadaku."
+        },
+        {
+          title: "Tentang Keteguhan Kamu",
+          text: "Aku mengagumi cara kamu bertahan, bahkan ketika angin kehidupan berhembus begitu kencang dan tidak semua hal berjalan sesuai keinginan kamu. Mungkin kamu sendiri tidak selalu menyadari seberapa jauh kaki kamu telah melangkah, tetapi aku melihat ada cahaya kekuatan yang tumbuh diam-diam di dalam diri kamu, seteguh karang yang tetap indah meski berkali-kali dihantam ombak."
+        },
+        {
+          title: "Tentang Perhatian Kecil Kamu",
+          text: "Aku menyukai cara kamu mengingat hal-hal sederhana tentangku. Sesuatu yang mungkin pernah kusebutkan sambil lalu, tetapi ternyata kamu simpan rapi di dalam ingatan kamu seperti harta karun kecil. Dari kamu, aku belajar bahwa kasih sayang paling tulus sering kali tidak datang dengan gemuruh besar, melainkan lewat hal-hal kecil yang menghangatkan jiwa."
+        },
+        {
+          title: "Tentang Cerewetnya Kamu",
+          text: "Aku bahkan menyukai saat-saat kamu begitu banyak bicara, mengomel tentang sesuatu, atau menceritakan kejadian yang panjang lebar. Bagi telingaku, celotehan kamu bukan kebisingan, melainkan nyanyian kehidupan yang membuat hariku terasa penuh. Jika boleh memilih, aku lebih suka tenggelam dalam ribuan cerita kamu daripada kehilangan kesempatan untuk mendengarnya."
+        },
+        {
+          title: "Tentang Keunikan Kamu",
+          text: "Aku menyukai segala hal kecil yang membuat kamu berbeda dari siapa pun di muka bumi ini. Kebiasaan kamu, cara berpikir kamu, hal-hal yang kamu sukai, bahkan keanehan-keanehan yang mungkin tidak pernah kamu anggap istimewa. Bagiku, kamu adalah mahakarya yang tidak ada duanya, bagian dari semesta yang tidak akan pernah kutukar dengan apa pun."
+        },
+        {
+          title: "Tentang Suara Kamu",
+          text: "Ada ketenangan yang sulit kujelaskan setiap kali mendengar suara kamu. Ia bekerja seperti pelukan hangat yang memeluk lelahku dari jauh. Bahkan percakapan tentang hal-hal paling sederhana sekalipun terasa begitu magis, karena setelah hari yang panjang dan melelahkan, suara kamu adalah rumah tempatku ingin selalu pulang."
+        },
+        {
+          title: "Tentang Kesederhanaan Kamu",
+          text: "Aku suka bagaimana diri kamu bisa menemukan kebahagiaan dari hal-hal sederhana. Kamu seperti matahari pagi yang tidak perlu berusaha keras untuk membuat dunia terasa hangat. Kamu mengingatkanku bahwa hidup tidak selalu membutuhkan kemewahan untuk terasa luar biasa. Cukup dengan menikmati detik-detik kecil bersama kamu, semuanya sudah terasa begitu sempurna."
+        },
+        {
+          title: "Tentang Mimpi Kamu",
+          text: "Aku menyukai cara kamu memeluk harapan, bahkan untuk hal-hal yang mungkin masih terasa jauh di ujung cakrawala. Ada pesona yang begitu memikat ketika melihat kamu memperjuangkan apa yang kamu impikan. Aku berharap kamu tidak pernah kehilangan keberanian untuk terbang mengejarnya, dan izinkan aku selalu menjadi langit yang mendukung sayap kamu."
+        },
+        {
+          title: "Tentang Ketidaksempurnaan Kamu",
+          text: "Aku tidak hanya jatuh cinta pada bagian-bagian diri kamu yang mudah dicintai. Aku juga ingin memeluk sisi-sisi yang mungkin sulit kamu terima sendiri. Sebab, bagiku, mencintai kamu bukan tentang mencari sosok tanpa cela, melainkan menyadari bahwa bahkan retakan kecil pada diri kamu pun tetap memancarkan cahaya yang indah secara utuh."
+        },
+        {
+          title: "Tentang Cara Kamu Peduli",
+          text: "Aku menyukai bagaimana kamu menunjukkan kepedulian, terkadang melalui hal-hal yang bahkan tidak kamu sadari. Ada kehangatan lembut yang selalu mengalir dari cara kamu memperhatikan orang-orang yang kamu sayangi, layaknya embun pagi yang diam-diam menyejukkan. Aku merasa menjadi orang paling beruntung karena pernah dan terus menerima kehangatan itu dari kamu."
+        },
+        {
+          title: "Tentang Spontanitas Kamu",
+          text: "Aku menyukai kejutan-kejutan kecil yang lahir begitu saja dari diri kamu. Sesuatu yang tiba-tiba kamu katakan, ide yang mendadak muncul, atau tingkah lucu yang membuatku tersenyum tanpa persiapan. Bersama kamu, hari-hari biasa selalu punya sihirnya sendiri untuk berubah menjadi kenangan yang tidak akan pernah pudar oleh waktu."
+        },
+        {
+          title: "Tentang Cara Kamu Menjadi Diri Sendiri",
+          text: "Aku paling suka ketika kamu tidak perlu memakai topeng apa pun di hadapanku. Ketika kamu bebas tertawa lepas, mengeluh, menangis, atau sekadar diam menjadi diri kamu sendiri. Tidak ada satu pun versi dari diri kamu yang perlu kamu sembunyikan, karena di mataku, diri kamu yang paling jujur adalah keindahan yang paling layak mendapatkan seluruh kasih sayaaanggku."
+        },
+        {
+          title: "Tentang Kehadiran Kamu",
+          text: "Aku menyukai kenyataan bahwa di antara miliaran jiwa yang berjalan di bawah langit yang sama, semesta memilih untuk mempertemukanku dengan kamu. Kehadiran kamu seperti oase di tengah gurun yang membuat hari-hari berat terasa lebih ringan, dan mengubah hal-hal yang dulunya hampa menjadi penuh makna."
+        },
+        {
+          title: "Tentang Cara Kamu Menghadapi Dunia",
+          text: "Aku mengagumi cara kamu menari bersama hidup dan segala hal yang datang bersamanya. Ada hari ketika semangat kamu menyala seterang api, ada pula hari ketika bahu kamu terasa begitu berat menahan dunia. Namun, dalam setiap musim kehidupan kamu itu, selalu ada sesuatu dalam diri kamu yang membuatku ingin terus menggenggam tangan kamu lebih erat."
+        },
+        {
+          title: "Tentang Hal-Hal yang Belum Kuketahui dari Kamu",
+          text: "Aku menyukai kenyataan bahwa masih ada begitu banyak bab tentang kamu yang belum kubaca. Masih ada cerita yang belum kamu bagikan, tempat yang belum kita jejaki bersama, dan sisi diri kamu yang kelak akan kukenal. Rasanya begitu membahagiakan mengetahui bahwa di masa depan, aku masih punya ribuan alasan baru untuk jatuh cinta lagi dan lagi kepada kamu."
+        },
+        {
+          title: "Tentang Diri Kamu, Seluruhnya",
+          text: "Jika suatu hari aku diminta menyebutkan satu alasan mengapa aku begitu menyayangi kamu, mungkin aku akan kehabisan kata. Sebab, mencintai kamu bukan hanya tentang satu bintang, melainkan tentang seluruh langit malam yang memeluknya. Ada begitu banyak bagian kecil dalam diri kamu yang jika disatukan, membentuk satu alasan paling indah: aku menyayangi kamu, semata-mata karena kamu adalah kamu, sayaaangg."
+        }
+      ];
+
+      const CARD_THEMES = [
+        { motif: "#motif-wisteria", col: "#7454A6", soft: "rgba(179, 146, 220, 0.24)" },
+        { motif: "#motif-sakura", col: "#B95879", soft: "rgba(244, 182, 201, 0.26)" },
+        { motif: "#motif-bluebell", col: "#447FA8", soft: "rgba(137, 192, 229, 0.25)" },
+        { motif: "#motif-buttercup", col: "#B87E1E", soft: "rgba(248, 210, 100, 0.24)" },
+        { motif: "#motif-botanical", col: "#457554", soft: "rgba(137, 182, 148, 0.24)" }
+      ];
+
+      // Pola sebaran organik (bervariasi sudut, jarak vertikal & geseran horizontal di taman bunga)
+      const SCATTER_PRESETS = [
+        { tilt: -2.8, oy: 6, ol: 0, or: 20, mobTilt: -1.6, mobL: 0, mobR: 18, bloom: "pos-tl" },
+        { tilt: 2.5, oy: 54, ol: 18, or: 0, mobTilt: 1.5, mobL: 18, mobR: 0, bloom: "pos-tr" },
+        { tilt: 2.1, oy: 12, ol: 24, or: 0, mobTilt: -1.3, mobL: 4, mobR: 14, bloom: "pos-br" },
+        { tilt: -2.4, oy: 48, ol: 0, or: 16, mobTilt: 1.7, mobL: 16, mobR: 2, bloom: "pos-bl" },
+        { tilt: -1.9, oy: 4, ol: 10, or: 10, mobTilt: -1.5, mobL: 0, mobR: 16, bloom: "pos-tr" },
+        { tilt: 3.0, oy: 58, ol: 14, or: 0, mobTilt: 1.4, mobL: 14, mobR: 0, bloom: "pos-tl" },
+        { tilt: 1.8, oy: 14, ol: 0, or: 22, mobTilt: -1.8, mobL: 2, mobR: 18, bloom: "pos-bl" },
+        { tilt: -2.6, oy: 44, ol: 20, or: 0, mobTilt: 1.3, mobL: 18, mobR: 0, bloom: "pos-br" }
+      ];
+
+      /* =========================================================
+         2. RENDER 20 KARTU 3D FLIP TERSEBAR DI PADANG BUNGA
+         ========================================================= */
+      const scatteredField = document.getElementById("scatteredField");
+      const progressPill = document.getElementById("progressPill");
+      const progressText = document.getElementById("progressText");
+      const discoveredSet = new Set();
+      let celebratedAll = false;
+
+      function padTwo(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function spawnFlipSparkles(cx, cy, count) {
+        const total = count || 10;
+        for (let i = 0; i < total; i++) {
+          const sp = document.createElement("span");
+          sp.className = "flip-sparkle";
+          const ang = (i / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+          const dist = 30 + Math.random() * 64;
+          sp.style.left = cx + "px";
+          sp.style.top = cy + "px";
+          sp.style.setProperty("--dx", (Math.cos(ang) * dist).toFixed(1) + "px");
+          sp.style.setProperty("--dy", (Math.sin(ang) * dist).toFixed(1) + "px");
+          document.body.appendChild(sp);
+          setTimeout(function () { sp.remove(); }, 860);
+        }
+      }
+
+      function playSoftCardChime(idx) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!window.__reasonAudioCtx) window.__reasonAudioCtx = new AudioCtx();
+          const ac = window.__reasonAudioCtx;
+          if (ac.state === "suspended") ac.resume();
+          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          const freq = scale[idx % scale.length];
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } catch (e) { }
+      }
+
+      function updateProgress(cardRect) {
+        progressText.textContent = discoveredSet.size + " / " + REASONS.length;
+        if (discoveredSet.size === REASONS.length && !celebratedAll) {
+          celebratedAll = true;
+          progressPill.classList.add("complete");
+          if (cardRect) {
+            spawnFlipSparkles(cardRect.left + cardRect.width / 2, cardRect.top + cardRect.height / 2, 24);
+          }
+          launchCelebrationPetals();
+        }
+      }
+
+      const cardSlotEls = [];
+
+      REASONS.forEach(function (item, idx) {
+        const isFinale = idx === REASONS.length - 1;
+        const theme = CARD_THEMES[idx % CARD_THEMES.length];
+        const preset = SCATTER_PRESETS[idx % SCATTER_PRESETS.length];
+        const numLabel = padTwo(idx + 1);
+
+        const slot = document.createElement("div");
+        slot.className = "card-slot" + (isFinale ? " finale-slot" : "");
+        slot.style.setProperty("--offset-y", isFinale ? "24px" : preset.oy + "px");
+        slot.style.setProperty("--offset-l", isFinale ? "0px" : preset.ol + "px");
+        slot.style.setProperty("--offset-r", isFinale ? "0px" : preset.or + "px");
+        slot.style.setProperty("--mob-l", isFinale ? "0px" : preset.mobL + "px");
+        slot.style.setProperty("--mob-r", isFinale ? "0px" : preset.mobR + "px");
+        slot.style.setProperty("--fly-x", ((idx % 2 === 0 ? -1 : 1) * (24 + (idx % 3) * 14)) + "px");
+        slot.style.setProperty("--fly-y", (34 + (idx % 4) * 10) + "px");
+
+        // Ranting bunga kecil yang menyembul di tepi kartu
+        const bloomSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        bloomSvg.setAttribute("class", "slot-bloom-accent " + preset.bloom);
+        bloomSvg.setAttribute("viewBox", "0 0 80 80");
+        bloomSvg.setAttribute("aria-hidden", "true");
+        bloomSvg.innerHTML = '<use href="#meadowBloomCluster" />';
+        slot.appendChild(bloomSvg);
+
+        const card = document.createElement("article");
+        card.className = "reason-card" + (isFinale ? " is-finale" : "");
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-pressed", "false");
+        card.setAttribute("aria-label", item.title + ". Ketuk untuk membalik kartu.");
+        card.style.setProperty("--tilt", isFinale ? "0deg" : preset.tilt + "deg");
+        card.style.setProperty("--mob-tilt", isFinale ? "0deg" : preset.mobTilt + "deg");
+        card.style.setProperty("--accent-col", isFinale ? "#B47A20" : theme.col);
+        card.style.setProperty("--accent-soft", isFinale ? "rgba(240, 201, 117, 0.28)" : theme.soft);
+
+        card.innerHTML =
+          '<div class="card-inner">' +
+            '<div class="card-face card-front">' +
+              '<span class="opened-mark" aria-hidden="true">✦</span>' +
+              '<svg class="front-watermark" viewBox="0 0 44 44" aria-hidden="true"><use href="' + theme.motif + '" /></svg>' +
+              '<span class="card-num-badge"><span>✦</span><span>' + numLabel + '</span><span>✦</span></span>' +
+              '<svg class="front-flower-icon" viewBox="0 0 44 44" aria-hidden="true"><use href="' + theme.motif + '" /></svg>' +
+              '<h2 class="card-title">' + item.title + '</h2>' +
+              '<svg class="front-divider" viewBox="0 0 90 12" fill="none" aria-hidden="true">' +
+                '<path d="M4 6 L34 6 M56 6 L86 6" stroke="currentColor" stroke-width="1" opacity="0.65" />' +
+                '<circle cx="45" cy="6" r="2.6" fill="currentColor" />' +
+              '</svg>' +
+              '<span class="flip-cue">Ketuk untuk membalik ↻</span>' +
+            '</div>' +
+            '<div class="card-face card-back">' +
+              '<div class="back-header">' +
+                '<h3 class="back-title">' + item.title + '</h3>' +
+                '<span class="back-num">' + numLabel + '</span>' +
+              '</div>' +
+              '<p class="card-body-text">' + item.text + '</p>' +
+              '<div class="back-footer">' +
+                '<span>✿ Little Things I Love About You</span>' +
+                '<span>Ketuk untuk balik ↺</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+        function toggleFlip() {
+          const willFlip = !card.classList.contains("flipped");
+          card.classList.toggle("flipped", willFlip);
+          card.setAttribute("aria-pressed", willFlip ? "true" : "false");
+
+          if (willFlip) {
+            const rect = card.getBoundingClientRect();
+            spawnFlipSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+            playSoftCardChime(idx);
+            if (!discoveredSet.has(idx)) {
+              discoveredSet.add(idx);
+              card.classList.add("discovered");
+              updateProgress(rect);
+            }
+          }
+        }
+
+        card.addEventListener("click", toggleFlip);
+        card.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        slot.appendChild(card);
+        scatteredField.appendChild(slot);
+        cardSlotEls.push(slot);
+      });
+
+      /* =========================================================
+         3. INTERAKSI KETUK LAYAR DUA KALI -> PALU PECAHKAN BOTOL
+         ========================================================= */
+      const bottleStage = document.getElementById("bottleStage");
+      const bottleWrap = document.getElementById("bottleWrap");
+      const malletWrap = document.getElementById("malletWrap");
+      const tapLabel = document.getElementById("tapLabel");
+      const tapSecondCue = document.getElementById("tapSecondCue");
+
+      let isShattering = false;
+      let isScattered = false;
+      let lastTapTime = 0;
+      let primeResetTimer = null;
+
+      function spawnTapRipple(x, y) {
+        const r = document.createElement("span");
+        r.className = "tap-ripple";
+        r.style.left = x + "px";
+        r.style.top = y + "px";
+        document.body.appendChild(r);
+        setTimeout(function () { r.remove(); }, 680);
+      }
+
+      function playGlassTing() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!window.__reasonAudioCtx) window.__reasonAudioCtx = new AudioCtx();
+          const ac = window.__reasonAudioCtx;
+          if (ac.state === "suspended") ac.resume();
+          const now = ac.currentTime;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1760, now);
+          osc.frequency.exponentialRampToValueAtTime(1920, now + 0.08);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.055, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now);
+          osc.stop(now + 0.30);
+        } catch (e) { }
+      }
+
+      function playBottleShatterSound() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!window.__reasonAudioCtx) window.__reasonAudioCtx = new AudioCtx();
+          const ac = window.__reasonAudioCtx;
+          if (ac.state === "suspended") ac.resume();
+          const now = ac.currentTime;
+
+          // 1. Percikan kristal kaca (noise band-pass tinggi sangat singkat)
+          const bufLen = Math.floor(ac.sampleRate * 0.24);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufLen; i++) {
+            const env = Math.pow(1 - i / bufLen, 2.2);
+            data[i] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+          const bp = ac.createBiquadFilter();
+          bp.type = "highpass";
+          bp.frequency.setValueAtTime(2400, now);
+          const ng = ac.createGain();
+          ng.gain.setValueAtTime(0.18, now);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          src.connect(bp);
+          bp.connect(ng);
+          ng.connect(ac.destination);
+          src.start(now);
+
+          // 2. Gemerincing kristal & kilau kartu yang berhamburan keluar
+          const bellFreqs = [1318.5, 1567.98, 1760.0, 2093.0, 2349.3, 2637.0];
+          bellFreqs.forEach(function (f, idx) {
+            const t0 = now + idx * 0.032;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(f, t0);
+            gain.gain.setValueAtTime(0.0001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.052, t0 + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.44);
+          });
+        } catch (e) { }
+      }
+
+      /* =========================================================
+         4. KANVAS FISIKA PECAHAN KACA & 20 KARTU TERLEMPAR KELUAR
+         ========================================================= */
+      const shatterCanvas = document.getElementById("shatterFxCanvas");
+      const sCtx = shatterCanvas.getContext("2d");
+      let shatterParticles = [];
+      let shatterCards = [];
+      let shockwaves = [];
+      let shatterActive = false;
+
+      function triggerShatterExplosion(cx, cy) {
+        shatterParticles = [];
+        shatterCards = [];
+        shockwaves = [{ x: cx, y: cy, r: 12, maxR: Math.min(window.innerWidth, window.innerHeight) * 0.56, alpha: 0.92 }];
+
+        // 48 serpihan kaca berkilau
+        for (let i = 0; i < 48; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 180 + Math.random() * 520;
+          const sz = 6 + Math.random() * 14;
+          shatterParticles.push({
+            x: cx + (Math.random() - 0.5) * 44,
+            y: cy + (Math.random() - 0.5) * 70,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 140,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 14,
+            sz: sz,
+            pts: [
+              [-sz * 0.6, -sz * 0.3],
+              [sz * 0.55, -sz * 0.45],
+              [sz * 0.3, sz * 0.55],
+              [-sz * 0.4, sz * 0.35]
+            ],
+            col: i % 3 === 0 ? "rgba(255,255,255,0.88)" : (i % 3 === 1 ? "rgba(196,240,234,0.82)" : "rgba(255,244,210,0.85)"),
+            alpha: 1,
+            life: 0.72 + Math.random() * 0.35
+          });
+        }
+
+        // 20 kartu terbang terpental ke segala penjuru taman!
+        const cardCols = ["#FFFDF8", "#F9E0E8", "#E9E0FA", "#DFF0F8", "#FFF3D2"];
+        for (let i = 0; i < 20; i++) {
+          const spreadAng = -Math.PI * 0.92 + (i / 19) * Math.PI * 0.84 + (Math.random() - 0.5) * 0.25;
+          const spd = 340 + Math.random() * 520;
+          shatterCards.push({
+            x: cx + (Math.random() - 0.5) * 34,
+            y: cy + (Math.random() - 0.5) * 56,
+            vx: Math.cos(spreadAng) * spd * (i % 2 === 0 ? 1.12 : 0.92),
+            vy: Math.sin(spreadAng) * spd - 140,
+            w: 36 + Math.random() * 16,
+            h: 48 + Math.random() * 18,
+            rot: (Math.random() - 0.5) * 1.4,
+            vrot: (Math.random() - 0.5) * 7.5,
+            flipPhase: Math.random() * Math.PI * 2,
+            flipSpeed: 4 + Math.random() * 6,
+            col: cardCols[i % cardCols.length],
+            alpha: 1,
+            age: 0,
+            maxAge: 0.95 + Math.random() * 0.28
+          });
+        }
+
+        shatterActive = true;
+      }
+
+      function revealScatteredCards(instant) {
+        isScattered = true;
+        document.body.classList.add("is-scattered");
+        bottleStage.classList.add("shattered");
+
+        if (instant) {
+          bottleStage.classList.add("dismissed");
+          cardSlotEls.forEach(function (slot) {
+            slot.classList.add("instant", "landed");
+          });
+          return;
+        }
+
+        setTimeout(function () {
+          bottleStage.classList.add("dismissed");
+          shatterActive = false;
+          sCtx.clearRect(0, 0, vw, vh);
+        }, 720);
+
+        // Kartu-kartu mendarat bergelombang saat terlihat di viewport
+        function landVisibleSlots() {
+          const vh = window.innerHeight || 900;
+          cardSlotEls.forEach(function (slot, idx) {
+            if (slot.classList.contains("landed")) return;
+            const r = slot.getBoundingClientRect();
+            if (r.top < vh + 140) {
+              setTimeout(function () {
+                slot.classList.add("landed");
+              }, idx < 6 ? idx * 75 : 40);
+            }
+          });
+        }
+
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                en.target.classList.add("landed");
+                io.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.02, rootMargin: "140px 0px 140px 0px" });
+          cardSlotEls.forEach(function (slot) { io.observe(slot); });
+        } else {
+          cardSlotEls.forEach(function (slot) { slot.classList.add("landed"); });
+        }
+
+        window.addEventListener("scroll", landVisibleSlots, { passive: true });
+        setTimeout(landVisibleSlots, 120);
+        setTimeout(function () {
+          // Pastikan semua kartu di atas selalu mendarat sempurna
+          cardSlotEls.slice(0, 4).forEach(function (s) { s.classList.add("landed"); });
+        }, 650);
+      }
+
+      function executeBottleBreak() {
+        if (isShattering || isScattered) return;
+        isShattering = true;
+        clearTimeout(primeResetTimer);
+
+        bottleWrap.classList.remove("primed");
+        tapLabel.classList.remove("primed");
+        tapSecondCue.classList.remove("show");
+        malletWrap.classList.remove("primed");
+        malletWrap.classList.add("striking");
+
+        // Momen tumbukan tepat ketika kepala palu menghantam sisi kaca botol (~285ms)
+        setTimeout(function () {
+          const rect = bottleWrap.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5;
+          const cy = rect.top + rect.height * 0.58;
+
+          bottleStage.classList.add("shaking");
+          bottleWrap.classList.add("broken");
+          playBottleShatterSound();
+          triggerShatterExplosion(cx, cy);
+        }, 285);
+
+        // Setelah pecahan kaca & 20 kartu berhamburan, masuk ke padang bunga vertikal!
+        setTimeout(function () {
+          window.scrollTo({ top: 0, behavior: "auto" });
+          revealScatteredCards(false);
+        }, 980);
+      }
+
+      function handleStageTap(clientX, clientY) {
+        if (isShattering || isScattered) return;
+        const now = performance.now();
+        spawnTapRipple(clientX, clientY);
+
+        if (lastTapTime > 0 && (now - lastTapTime) <= 650) {
+          // KETUKAN KEDUA -> PECAHKAN BOTOL!
+          lastTapTime = 0;
+          executeBottleBreak();
+        } else {
+          // KETUKAN PERTAMA -> ANTISIPASI PALU + RETAK HALUS + TING!
+          lastTapTime = now;
+          clearTimeout(primeResetTimer);
+          bottleWrap.classList.remove("primed");
+          void bottleWrap.offsetWidth;
+          bottleWrap.classList.add("primed");
+          malletWrap.classList.add("primed");
+          tapLabel.classList.add("primed");
+          tapSecondCue.classList.add("show");
+          playGlassTing();
+
+          primeResetTimer = setTimeout(function () {
+            if (!isShattering) {
+              bottleWrap.classList.remove("primed");
+              malletWrap.classList.remove("primed");
+              tapLabel.classList.remove("primed");
+              tapSecondCue.classList.remove("show");
+              lastTapTime = 0;
+            }
+          }, 900);
+        }
+      }
+
+      // Gunakan pointerup + backup dblclick agar super responsif di HP maupun desktop
+      bottleStage.addEventListener("pointerup", function (e) {
+        if (e.button !== undefined && e.button !== 0 && e.pointerType === "mouse") return;
+        handleStageTap(e.clientX, e.clientY);
+      });
+      bottleStage.addEventListener("dblclick", function () {
+        if (!isShattering && !isScattered) {
+          executeBottleBreak();
+        }
+      });
+
+      // Dukungan hash #scattered untuk pratinjau langsung
+      if (window.location.hash === "#scattered") {
+        revealScatteredCards(true);
+      }
+
+      /* =========================================================
+         5. TAMAN BUNGA PAGI WISTERIA, SAKURA, BLUEBELL & KUPU-KUPU
+            (2D CANVAS LUKIS YANG BERBEDA TOTAL DARI TAMAN AWAL)
+         ========================================================= */
+      const bgCanvas = document.getElementById("gardenBgCanvas");
+      const bgCtx = bgCanvas.getContext("2d");
+      const fxCanvas = document.getElementById("petalsFxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+
+      let vw = 1280;
+      let vh = 800;
+
+      function createRng(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(s ^ (s >>> 15), 1 | s);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const flowerSprites = {};
+      function buildBotanicalSprites() {
+        function mk(sz) {
+          const c = document.createElement("canvas");
+          c.width = sz; c.height = sz;
+          return c;
+        }
+
+        // 1. Sakura 5 kelopak (berlekuk halus di ujung kelopak)
+        function makeSakura(c1, c2, sz) {
+          const c = mk(sz), g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.42;
+          for (let i = 0; i < 5; i++) {
+            const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+            g.save();
+            g.translate(cx, cy);
+            g.rotate(a);
+            const gr = g.createLinearGradient(0, 0, 0, -R);
+            gr.addColorStop(0, c1);
+            gr.addColorStop(1, c2);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.moveTo(0, -2);
+            g.bezierCurveTo(-R * 0.42, -R * 0.35, -R * 0.44, -R * 0.92, -R * 0.1, -R);
+            g.lineTo(0, -R * 0.86);
+            g.lineTo(R * 0.1, -R);
+            g.bezierCurveTo(R * 0.44, -R * 0.92, R * 0.42, -R * 0.35, 0, -2);
+            g.fill();
+            g.restore();
+          }
+          g.fillStyle = "#F0BE52";
+          g.beginPath(); g.arc(cx, cy, R * 0.18, 0, Math.PI * 2); g.fill();
+          return c;
+        }
+
+        // 2. Forget-me-not / Sky-blue hydrangea floret
+        function makeBluebell(c1, c2, sz) {
+          const c = mk(sz), g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.36;
+          for (let i = 0; i < 5; i++) {
+            const a = (i / 5) * Math.PI * 2;
+            const px = cx + Math.cos(a) * R * 0.56;
+            const py = cy + Math.sin(a) * R * 0.56;
+            const gr = g.createRadialGradient(px, py, 1, px, py, R * 0.56);
+            gr.addColorStop(0, c2);
+            gr.addColorStop(1, c1);
+            g.fillStyle = gr;
+            g.beginPath(); g.arc(px, py, R * 0.52, 0, Math.PI * 2); g.fill();
+          }
+          g.fillStyle = "#FFFDF4";
+          g.beginPath(); g.arc(cx, cy, R * 0.32, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#F2BF4C";
+          g.beginPath(); g.arc(cx, cy, R * 0.19, 0, Math.PI * 2); g.fill();
+          return c;
+        }
+
+        // 3. Buttercup / Golden Poppy berlapis hangat
+        function makeButtercup(c1, c2, sz) {
+          const c = mk(sz), g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.40;
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2;
+            g.save();
+            g.translate(cx, cy);
+            g.rotate(a);
+            const gr = g.createRadialGradient(0, -R * 0.45, 2, 0, -R * 0.5, R * 0.58);
+            gr.addColorStop(0, c2);
+            gr.addColorStop(1, c1);
+            g.fillStyle = gr;
+            g.beginPath();
+            g.ellipse(0, -R * 0.48, R * 0.36, R * 0.52, 0, 0, Math.PI * 2);
+            g.fill();
+            g.restore();
+          }
+          g.fillStyle = "#C67D24";
+          g.beginPath(); g.arc(cx, cy, R * 0.24, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#FFF5CC";
+          g.beginPath(); g.arc(cx - 2, cy - 2, R * 0.10, 0, Math.PI * 2); g.fill();
+          return c;
+        }
+
+        // 4. White Cosmos 8 kelopak halus
+        function makeCosmos(sz) {
+          const c = mk(sz), g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.42;
+          for (let i = 0; i < 8; i++) {
+            const a = (i / 8) * Math.PI * 2;
+            g.save();
+            g.translate(cx, cy);
+            g.rotate(a);
+            g.fillStyle = i % 2 === 0 ? "#FFFFFF" : "#F8F3E8";
+            g.beginPath();
+            g.ellipse(0, -R * 0.54, R * 0.24, R * 0.46, 0, 0, Math.PI * 2);
+            g.fill();
+            g.restore();
+          }
+          g.fillStyle = "#EBB344";
+          g.beginPath(); g.arc(cx, cy, R * 0.22, 0, Math.PI * 2); g.fill();
+          return c;
+        }
+
+        // 5. Hydrangea Cluster (kumpulan kelopak biru-ungu pastel lembut)
+        function makeHydrangea(baseCol, hiCol, sz) {
+          const c = mk(sz), g = c.getContext("2d");
+          const cx = sz / 2, cy = sz / 2, R = sz * 0.38;
+          const rng = createRng(771);
+          for (let i = 0; i < 14; i++) {
+            const a = rng() * Math.PI * 2;
+            const d = Math.sqrt(rng()) * R * 0.62;
+            const fx = cx + Math.cos(a) * d;
+            const fy = cy + Math.sin(a) * d;
+            const fr = R * (0.20 + rng() * 0.12);
+            for (let p = 0; p < 4; p++) {
+              const pa = (p / 4) * Math.PI * 2 + a;
+              g.fillStyle = p % 2 === 0 ? baseCol : hiCol;
+              g.beginPath();
+              g.ellipse(fx + Math.cos(pa) * fr * 0.6, fy + Math.sin(pa) * fr * 0.6, fr * 0.56, fr * 0.42, pa, 0, Math.PI * 2);
+              g.fill();
+            }
+            g.fillStyle = "#FFF9DE";
+            g.beginPath(); g.arc(fx, fy, 1.8, 0, Math.PI * 2); g.fill();
+          }
+          return c;
+        }
+
+        flowerSprites.sakura = makeSakura("#EA8DA9", "#FFEBF2", 78);
+        flowerSprites.bluebell = makeBluebell("#63A4D1", "#CBE7F9", 72);
+        flowerSprites.lilac = makeBluebell("#8D6EBC", "#E3D6FA", 72);
+        flowerSprites.buttercup = makeButtercup("#E8AE36", "#FFF0A6", 74);
+        flowerSprites.cosmos = makeCosmos(74);
+        flowerSprites.hydrangeaBlue = makeHydrangea("#7EB7DE", "#CBE6F8", 96);
+        flowerSprites.hydrangeaLilac = makeHydrangea("#A78AD6", "#E5D9FA", 96);
+      }
+
+      let wisteriaVines = [];
+      let meadowFlowers = [];
+      let farWilds = [];
+      let driftingPetals = [];
+      let butterflies = [];
+      let fireflies = [];
+      let celebrationPetals = [];
+
+      function populateGarden() {
+        const rng = createRng(23052026);
+        const isMobile = vw < 680;
+
+        // 1. Tirai bunga Wisteria melengkung di sisi kiri & kanan agar judul tengah lega
+        wisteriaVines = [];
+        const vineCount = isMobile ? 12 : 22;
+        for (let i = 0; i < vineCount; i++) {
+          const nx = (i + 0.5) / vineCount + (rng() - 0.5) * 0.03;
+          const edgeBoost = Math.pow(Math.abs(nx - 0.5) * 2, 1.85);
+          const len = (isMobile ? 28 : 34) + edgeBoost * (isMobile ? 135 : 210) + rng() * 24;
+          wisteriaVines.push({
+            nx: nx,
+            len: len,
+            buds: Math.max(2, Math.floor(len / 13)),
+            hueType: i % 3,
+            phase: rng() * Math.PI * 2,
+            swayAmp: 5 + rng() * 7
+          });
+        }
+
+        // 2. Bunga liar lembut di bukit tengah
+        farWilds = [];
+        const farKeys = ["bluebell", "lilac", "cosmos", "buttercup", "sakura"];
+        const farCount = isMobile ? 36 : 68;
+        for (let i = 0; i < farCount; i++) {
+          farWilds.push({
+            nx: rng(),
+            ny: 0.56 + rng() * 0.19,
+            sprite: farKeys[Math.floor(rng() * farKeys.length)],
+            scale: 0.24 + rng() * 0.24,
+            phase: rng() * Math.PI * 2
+          });
+        }
+
+        // 3. Padang bunga depan yang rimbun & melambai lembut
+        meadowFlowers = [];
+        const foreKeys = ["hydrangeaBlue", "hydrangeaLilac", "sakura", "buttercup", "cosmos", "bluebell", "lilac"];
+        const foreCount = isMobile ? 28 : 54;
+        for (let i = 0; i < foreCount; i++) {
+          const nx = (i + rng() * 0.85) / foreCount;
+          const depth = rng();
+          meadowFlowers.push({
+            nx: nx,
+            depth: depth,
+            stemH: (isMobile ? 74 : 98) + depth * (isMobile ? 72 : 112),
+            curve: (rng() - 0.5) * 32,
+            sprite: foreKeys[Math.floor(rng() * foreKeys.length)],
+            scale: (isMobile ? 0.52 : 0.66) + depth * 0.42,
+            phase: rng() * Math.PI * 2,
+            swaySpeed: 0.8 + rng() * 0.7,
+            swayAmp: 4 + rng() * 7,
+            stemCol: depth > 0.5 ? "#2B563D" : "#3E6F50"
+          });
+        }
+        meadowFlowers.sort(function (a, b) { return a.depth - b.depth; });
+
+        // 4. Kelopak sakura & wisteria melayang lembut
+        driftingPetals = [];
+        const pCols = ["#F9D2DF", "#E4D6FA", "#D0EAFA", "#FFF3C7", "#FFFFFF"];
+        const pCount = isMobile ? 18 : 30;
+        for (let i = 0; i < pCount; i++) {
+          driftingPetals.push({
+            x: rng() * vw,
+            y: rng() * vh,
+            vx: 10 + rng() * 16,
+            vy: 12 + rng() * 16,
+            w: 5.5 + rng() * 5.5,
+            h: 3.4 + rng() * 3.4,
+            rot: rng() * Math.PI * 2,
+            vrot: (rng() - 0.5) * 1.4,
+            phase: rng() * Math.PI * 2,
+            col: pCols[i % pCols.length],
+            alpha: 0.42 + rng() * 0.34
+          });
+        }
+
+        // 5. Kupu-kupu pastel lembut terbang anggun melintasi taman
+        butterflies = [];
+        const bCols = [
+          ["#F7E29C", "#FFF6D6"],
+          ["#C9B2F0", "#EFE6FF"],
+          ["#A6D8F5", "#E4F4FF"]
+        ];
+        const bCount = isMobile ? 3 : 5;
+        for (let i = 0; i < bCount; i++) {
+          butterflies.push({
+            x: rng() * vw,
+            y: vh * (0.18 + rng() * 0.55),
+            vx: (rng() > 0.5 ? 1 : -1) * (24 + rng() * 22),
+            vyBase: (rng() - 0.5) * 10,
+            sz: 7.5 + rng() * 4,
+            phase: rng() * Math.PI * 2,
+            flapSpeed: 8.5 + rng() * 4,
+            cols: bCols[i % bCols.length]
+          });
+        }
+
+        // 6. Serbuk cahaya matahari & kunang-kunang lembut
+        fireflies = [];
+        const fCount = isMobile ? 20 : 36;
+        for (let i = 0; i < fCount; i++) {
+          fireflies.push({
+            x: rng() * vw,
+            y: rng() * vh,
+            r: 1.4 + rng() * 2.4,
+            vx: (rng() - 0.5) * 8,
+            vy: -5 - rng() * 9,
+            phase: rng() * Math.PI * 2
+          });
+        }
+      }
+
+      function launchCelebrationPetals() {
+        const cols = ["#F9D2DF", "#E4D6FA", "#F8DC88", "#CBE7F9", "#FFFFFF"];
+        for (let i = 0; i < 42; i++) {
+          celebrationPetals.push({
+            x: Math.random() * vw,
+            y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 48,
+            vy: 68 + Math.random() * 78,
+            w: 7 + Math.random() * 6,
+            h: 4.5 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 3.5,
+            col: cols[i % cols.length],
+            alpha: 0.9
+          });
+        }
+      }
+
+      function resizeAll() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+
+        [bgCanvas, fxCanvas, shatterCanvas].forEach(function (cv) {
+          cv.width = Math.floor(vw * dpr);
+          cv.height = Math.floor(vh * dpr);
+        });
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        populateGarden();
+      }
+
+      function drawGarden(t, dt) {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+        const scrollRatio = isScattered ? Math.max(0, Math.min(1, (window.scrollY || 0) / maxScroll)) : 0;
+
+        // 1. Langit pagi lembut yang perlahan makin teduh zamrud saat scroll makin dalam ke taman
+        const skyGrad = bgCtx.createLinearGradient(0, 0, 0, vh);
+        if (scrollRatio < 0.01) {
+          skyGrad.addColorStop(0, "#B7D5E2");
+          skyGrad.addColorStop(0.32, "#DCECE3");
+          skyGrad.addColorStop(0.56, "#F8F1DA");
+          skyGrad.addColorStop(0.76, "#5C8F6C");
+          skyGrad.addColorStop(1, "#254A36");
+        } else {
+          skyGrad.addColorStop(0, "#A9CCD8");
+          skyGrad.addColorStop(0.24, "#CFE3D7");
+          skyGrad.addColorStop(0.50, "#6E9F7C");
+          skyGrad.addColorStop(0.78, "#356348");
+          skyGrad.addColorStop(1, "#1D3B2B");
+        }
+        bgCtx.fillStyle = skyGrad;
+        bgCtx.fillRect(0, 0, vw, vh);
+
+        // 2. Berkas sinar matahari pagi diagonal lembut
+        bgCtx.save();
+        for (let b = 0; b < 4; b++) {
+          const bx = vw * (0.16 + b * 0.24) + Math.sin(t * 0.25 + b) * 18;
+          const beamW = vw * (0.14 + (b % 2) * 0.06);
+          const bg = bgCtx.createLinearGradient(bx, 0, bx - 70, vh * 0.85);
+          bg.addColorStop(0, "rgba(255, 250, 224, " + (0.26 - scrollRatio * 0.12).toFixed(3) + ")");
+          bg.addColorStop(1, "rgba(255, 250, 224, 0)");
+          bgCtx.fillStyle = bg;
+          bgCtx.beginPath();
+          bgCtx.moveTo(bx - beamW * 0.5, 0);
+          bgCtx.lineTo(bx + beamW * 0.5, 0);
+          bgCtx.lineTo(bx + beamW * 0.25 - 90, vh);
+          bgCtx.lineTo(bx - beamW * 0.75 - 90, vh);
+          bgCtx.closePath();
+          bgCtx.fill();
+        }
+        bgCtx.restore();
+
+        // 3. Bukit-bukit padang rumput berlapis (bergeser parallax halus saat scroll)
+        const hillShift = scrollRatio * 42;
+        bgCtx.fillStyle = "#6E9D7B";
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, vh * 0.62 - hillShift);
+        bgCtx.bezierCurveTo(vw * 0.26, vh * 0.51 - hillShift, vw * 0.66, vh * 0.66 - hillShift, vw, vh * 0.56 - hillShift);
+        bgCtx.lineTo(vw, vh);
+        bgCtx.lineTo(0, vh);
+        bgCtx.closePath();
+        bgCtx.fill();
+
+        const hill2Grad = bgCtx.createLinearGradient(0, vh * 0.56, 0, vh);
+        hill2Grad.addColorStop(0, "#4B7E5C");
+        hill2Grad.addColorStop(0.52, "#305B42");
+        hill2Grad.addColorStop(1, "#1C3B2B");
+        bgCtx.fillStyle = hill2Grad;
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, vh * 0.66 - hillShift * 0.65);
+        bgCtx.bezierCurveTo(vw * 0.34, vh * 0.60 - hillShift * 0.65, vw * 0.70, vh * 0.72 - hillShift * 0.65, vw, vh * 0.64 - hillShift * 0.65);
+        bgCtx.lineTo(vw, vh);
+        bgCtx.lineTo(0, vh);
+        bgCtx.closePath();
+        bgCtx.fill();
+
+        // 4. Bunga liar di perbukitan jauh
+        for (let i = 0; i < farWilds.length; i++) {
+          const fw = farWilds[i];
+          const sp = flowerSprites[fw.sprite];
+          if (!sp) continue;
+          const x = fw.nx * vw + Math.sin(t * 0.9 + fw.phase) * 2.5;
+          const y = fw.ny * vh - hillShift * 0.55;
+          const sz = sp.width * fw.scale;
+          bgCtx.globalAlpha = 0.72;
+          bgCtx.drawImage(sp, x - sz / 2, y - sz / 2, sz, sz);
+        }
+        bgCtx.globalAlpha = 1;
+
+        // 5. Tirai Wisteria menjuntai lembut di tepi atas layar
+        const wPalettes = [
+          ["#8C6BC2", "#B89EE4", "#DFD2F8"],
+          ["#A17FD0", "#CCB5EE", "#ECE3FC"],
+          ["#7CA7D6", "#B2D3F0", "#DEEFFC"]
+        ];
+        for (let i = 0; i < wisteriaVines.length; i++) {
+          const v = wisteriaVines[i];
+          const pal = wPalettes[v.hueType];
+          const baseX = v.nx * vw;
+          const sway = Math.sin(t * 0.85 + v.phase) * v.swayAmp;
+
+          bgCtx.save();
+          bgCtx.strokeStyle = "#4F7E5C";
+          bgCtx.lineWidth = 1.8;
+          bgCtx.beginPath();
+          bgCtx.moveTo(baseX, -6);
+          bgCtx.quadraticCurveTo(baseX + sway * 0.45, v.len * 0.5, baseX + sway, v.len);
+          bgCtx.stroke();
+
+          // Daun kecil di pangkal atas wisteria
+          bgCtx.fillStyle = "#5B8D68";
+          bgCtx.beginPath();
+          bgCtx.ellipse(baseX - 9, 14, 11, 4.5, -0.45, 0, Math.PI * 2);
+          bgCtx.ellipse(baseX + 9, 16, 11, 4.5, 0.45, 0, Math.PI * 2);
+          bgCtx.fill();
+
+          for (let b = 0; b < v.buds; b++) {
+            const bt = (b + 1) / (v.buds + 1);
+            const it = 1 - bt;
+            const bx = it * it * baseX + 2 * it * bt * (baseX + sway * 0.45) + bt * bt * (baseX + sway);
+            const by = bt * v.len;
+            const rad = (1 - bt * 0.55) * 9.5;
+            bgCtx.fillStyle = pal[b % 3];
+            bgCtx.beginPath();
+            bgCtx.ellipse(bx - rad * 0.45, by, rad * 0.65, rad * 0.52, -0.3, 0, Math.PI * 2);
+            bgCtx.ellipse(bx + rad * 0.45, by + 2, rad * 0.62, rad * 0.5, 0.3, 0, Math.PI * 2);
+            bgCtx.fill();
+          }
+          bgCtx.restore();
+        }
+
+        // 6. Padang bunga depan (Hydrangea, Sakura, Buttercup, Cosmos, Forget-me-not)
+        for (let i = 0; i < meadowFlowers.length; i++) {
+          const fl = meadowFlowers[i];
+          const bx = fl.nx * vw;
+          const by = vh + 14;
+          const sway = Math.sin(t * fl.swaySpeed + fl.phase) * fl.swayAmp;
+          const tipX = bx + fl.curve + sway;
+          const tipY = by - fl.stemH;
+          const cx = bx + fl.curve * 0.45 + sway * 0.45;
+          const cy = by - fl.stemH * 0.52;
+
+          bgCtx.save();
+          bgCtx.strokeStyle = fl.stemCol;
+          bgCtx.lineWidth = Math.max(1.5, 2.6 * fl.scale);
+          bgCtx.lineCap = "round";
+          bgCtx.beginPath();
+          bgCtx.moveTo(bx, by);
+          bgCtx.quadraticCurveTo(cx, cy, tipX, tipY);
+          bgCtx.stroke();
+
+          // Daun batang rimbun
+          const lx = (bx + cx + tipX) / 3;
+          const ly = (by + cy + tipY) / 3 + fl.stemH * 0.08;
+          bgCtx.fillStyle = fl.stemCol;
+          bgCtx.beginPath();
+          bgCtx.ellipse(lx - 9 * fl.scale, ly, 13 * fl.scale, 4.8 * fl.scale, -0.58, 0, Math.PI * 2);
+          bgCtx.ellipse(lx + 9 * fl.scale, ly - 5 * fl.scale, 12 * fl.scale, 4.5 * fl.scale, 0.58, 0, Math.PI * 2);
+          bgCtx.fill();
+
+          const sp = flowerSprites[fl.sprite];
+          if (sp) {
+            const sz = sp.width * fl.scale;
+            bgCtx.translate(tipX, tipY);
+            bgCtx.rotate(sway * 0.015);
+            bgCtx.drawImage(sp, -sz / 2, -sz / 2, sz, sz);
+          }
+          bgCtx.restore();
+        }
+
+        // 7. Layer depan: kelopak terbang, kupu-kupu pastel, dan serbuk cahaya emas
+        fxCtx.clearRect(0, 0, vw, vh);
+
+        for (let i = 0; i < driftingPetals.length; i++) {
+          const p = driftingPetals[i];
+          p.x += (p.vx + Math.sin(t * 1.1 + p.phase) * 14) * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+          if (p.y > vh + 20 || p.x > vw + 20) {
+            p.x = Math.random() * vw * 1.1 - vw * 0.1;
+            p.y = -18;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = p.alpha * (isScattered ? 0.62 : 0.9);
+          fxCtx.translate(p.x, p.y);
+          fxCtx.rotate(p.rot);
+          fxCtx.fillStyle = p.col;
+          fxCtx.beginPath();
+          fxCtx.moveTo(-p.w * 0.5, 0);
+          fxCtx.bezierCurveTo(-p.w * 0.2, -p.h, p.w * 0.5, -p.h * 0.8, p.w * 0.55, 0);
+          fxCtx.bezierCurveTo(p.w * 0.45, p.h * 0.8, -p.w * 0.2, p.h, -p.w * 0.5, 0);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // Kelopak perayaan ketika 20/20 kartu selesai dibuka
+        for (let i = celebrationPetals.length - 1; i >= 0; i--) {
+          const cp = celebrationPetals[i];
+          cp.x += (cp.vx + Math.sin(t * 2.4 + i) * 26) * dt;
+          cp.y += cp.vy * dt;
+          cp.rot += cp.vrot * dt;
+          if (cp.y > vh + 30) {
+            celebrationPetals.splice(i, 1);
+            continue;
+          }
+          fxCtx.save();
+          fxCtx.globalAlpha = cp.alpha;
+          fxCtx.translate(cp.x, cp.y);
+          fxCtx.rotate(cp.rot);
+          fxCtx.fillStyle = cp.col;
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, cp.w * 0.6, cp.h * 0.55, 0, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // Kupu-kupu pastel lembut
+        for (let i = 0; i < butterflies.length; i++) {
+          const bf = butterflies[i];
+          bf.x += bf.vx * dt;
+          bf.y += (bf.vyBase + Math.sin(t * 1.9 + bf.phase) * 22) * dt;
+          if (bf.x < -40) bf.x = vw + 36;
+          if (bf.x > vw + 40) bf.x = -36;
+          if (bf.y < 50) bf.y = 50;
+          if (bf.y > vh * 0.78) bf.y = vh * 0.78;
+
+          const wingScale = 0.26 + 0.74 * Math.abs(Math.sin(t * bf.flapSpeed + bf.phase));
+          const dir = bf.vx >= 0 ? 1 : -1;
+          fxCtx.save();
+          fxCtx.translate(bf.x, bf.y);
+          fxCtx.scale(dir, 1);
+          fxCtx.rotate(Math.sin(t * 2 + bf.phase) * 0.14);
+          fxCtx.globalAlpha = isScattered ? 0.65 : 0.88;
+
+          // Sayap atas & bawah
+          fxCtx.fillStyle = bf.cols[0];
+          fxCtx.beginPath();
+          fxCtx.ellipse(-bf.sz * 0.35 * wingScale, -bf.sz * 0.36, bf.sz * 0.85 * wingScale, bf.sz * 0.58, -0.4, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.fillStyle = bf.cols[1];
+          fxCtx.beginPath();
+          fxCtx.ellipse(-bf.sz * 0.25 * wingScale, bf.sz * 0.32, bf.sz * 0.62 * wingScale, bf.sz * 0.44, 0.35, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.fillStyle = "#5B4A3F";
+          fxCtx.beginPath();
+          fxCtx.ellipse(0, 0, 1.3, bf.sz * 0.52, 0.2, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // Serbuk cahaya matahari / kunang-kunang
+        for (let i = 0; i < fireflies.length; i++) {
+          const m = fireflies[i];
+          m.x += (m.vx + Math.sin(t * 0.9 + m.phase) * 6) * dt;
+          m.y += m.vy * dt;
+          if (m.y < -10) { m.y = vh + 10; m.x = Math.random() * vw; }
+          if (m.x < -10) m.x = vw + 10;
+          if (m.x > vw + 10) m.x = -10;
+
+          const glow = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.3 + m.phase));
+          fxCtx.save();
+          fxCtx.globalAlpha = glow * 0.72;
+          const mg = fxCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 4.5);
+          mg.addColorStop(0, "#FFFDF0");
+          mg.addColorStop(0.45, "rgba(248, 218, 134, 0.52)");
+          mg.addColorStop(1, "rgba(248, 218, 134, 0)");
+          fxCtx.fillStyle = mg;
+          fxCtx.beginPath();
+          fxCtx.arc(m.x, m.y, m.r * 4.5, 0, Math.PI * 2);
+          fxCtx.fill();
+          fxCtx.restore();
+        }
+
+        // 8. Animasi pecahan kaca & 20 kartu yang terpental saat botol dipecahkan
+        if (shatterActive) {
+          sCtx.clearRect(0, 0, vw, vh);
+          let aliveCount = 0;
+
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 7.5);
+            sw.alpha -= dt * 1.9;
+            if (sw.alpha <= 0) {
+              shockwaves.splice(i, 1);
+              continue;
+            }
+            aliveCount++;
+            sCtx.save();
+            sCtx.globalAlpha = sw.alpha;
+            sCtx.strokeStyle = "#FFF7DC";
+            sCtx.lineWidth = 3.5;
+            sCtx.beginPath();
+            sCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+            sCtx.stroke();
+            sCtx.restore();
+          }
+
+          for (let i = shatterParticles.length - 1; i >= 0; i--) {
+            const p = shatterParticles[i];
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 880 * dt;
+            p.vx *= 0.985;
+            p.rot += p.vrot * dt;
+            p.life -= dt;
+            if (p.life <= 0) {
+              shatterParticles.splice(i, 1);
+              continue;
+            }
+            aliveCount++;
+            sCtx.save();
+            sCtx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.3));
+            sCtx.translate(p.x, p.y);
+            sCtx.rotate(p.rot);
+            sCtx.fillStyle = p.col;
+            sCtx.strokeStyle = "rgba(255,255,255,0.92)";
+            sCtx.lineWidth = 1;
+            sCtx.beginPath();
+            sCtx.moveTo(p.pts[0][0], p.pts[0][1]);
+            for (let k = 1; k < p.pts.length; k++) sCtx.lineTo(p.pts[k][0], p.pts[k][1]);
+            sCtx.closePath();
+            sCtx.fill();
+            sCtx.stroke();
+            sCtx.restore();
+          }
+
+          for (let i = shatterCards.length - 1; i >= 0; i--) {
+            const c = shatterCards[i];
+            c.age += dt;
+            if (c.age >= c.maxAge) {
+              shatterCards.splice(i, 1);
+              continue;
+            }
+            aliveCount++;
+            c.x += c.vx * dt;
+            c.y += c.vy * dt;
+            c.vy += 520 * dt;
+            c.vx *= 0.99;
+            c.rot += c.vrot * dt;
+            c.flipPhase += c.flipSpeed * dt;
+
+            const fadeOut = c.age > c.maxAge * 0.65 ? (1 - (c.age - c.maxAge * 0.65) / (c.maxAge * 0.35)) : 1;
+            const scaleX = Math.max(0.18, Math.abs(Math.cos(c.flipPhase)));
+
+            sCtx.save();
+            sCtx.globalAlpha = Math.max(0, fadeOut);
+            sCtx.translate(c.x, c.y);
+            sCtx.rotate(c.rot);
+            sCtx.scale(scaleX, 1);
+            sCtx.fillStyle = c.col;
+            sCtx.strokeStyle = "#C7923E";
+            sCtx.lineWidth = 1.6;
+            sCtx.beginPath();
+            sCtx.roundRect(-c.w / 2, -c.h / 2, c.w, c.h, 6);
+            sCtx.fill();
+            sCtx.stroke();
+            // Garis tulisan mini di kartu terbang
+            sCtx.strokeStyle = "rgba(141, 109, 187, 0.55)";
+            sCtx.lineWidth = 1.3;
+            sCtx.beginPath();
+            sCtx.moveTo(-c.w * 0.28, -4);
+            sCtx.lineTo(c.w * 0.28, -4);
+            sCtx.moveTo(-c.w * 0.22, 4);
+            sCtx.lineTo(c.w * 0.22, 4);
+            sCtx.stroke();
+            sCtx.restore();
+          }
+
+          if (aliveCount === 0) {
+            shatterActive = false;
+            sCtx.clearRect(0, 0, vw, vh);
+          }
+        }
+      }
+
+      let prevTs = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - prevTs) / 1000));
+        prevTs = now;
+        drawGarden(now * 0.001, dt);
+        requestAnimationFrame(animate);
+      }
+
+      buildBotanicalSprites();
+      resizeAll();
+      window.addEventListener("resize", resizeAll);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+
+</html>

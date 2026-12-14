@@ -424,7 +424,7 @@
 
     .polaroid-card {
       background: var(--paper-card);
-      padding: clamp(10px, 1.8vw, 15px) clamp(10px, 1.8vw, 15px) clamp(26px, 4vw, 38px);
+      padding: clamp(10px, 1.8vw, 15px) clamp(10px, 1.8vw, 15px) clamp(24px, 3.6vw, 34px);
       border-radius: 6px;
       border: 1px solid rgba(212, 161, 86, 0.25);
       box-shadow:
@@ -442,16 +442,6 @@
       position: relative;
       overflow: hidden;
       border-radius: 3px;
-    }
-
-    .polaroid-note {
-      margin-top: 0.85rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: "Caveat", "Cormorant Garamond", cursive;
-      font-size: clamp(1.08rem, 2.4vw, 1.32rem);
-      color: var(--ink-soft);
     }
 
     .dinner-triptych {
@@ -514,18 +504,6 @@
       overflow: hidden;
     }
 
-    .cinema-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.7rem 0.35rem 0.15rem;
-      color: var(--gold-bright);
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: clamp(0.9rem, 2.2vw, 1.05rem);
-      letter-spacing: 0.04em;
-    }
-
     /* --- STORY 02: MAIMOON DATE (Royal Heritage Postcard Collage: 3 Landscape 4:3 + 2 Portrait 3:4) --- */
     .maimoon-grid {
       display: grid;
@@ -554,18 +532,6 @@
       position: relative;
       border-radius: 6px;
       overflow: hidden;
-    }
-
-    .postcard-footer {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0.65rem 0.2rem 0.1rem;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 0.98rem;
-      font-style: italic;
-      color: var(--ink-soft);
-      text-align: center;
     }
 
     .maimoon-item-1 { grid-column: 1 / 8; }
@@ -715,7 +681,7 @@
       break-inside: avoid;
       margin-bottom: clamp(1rem, 2.2vw, 1.75rem);
       background: linear-gradient(165deg, rgba(255, 251, 246, 0.98) 0%, rgba(247, 236, 222, 0.96) 100%);
-      padding: clamp(9px, 1.4vw, 13px) clamp(9px, 1.4vw, 13px) clamp(14px, 2vw, 18px);
+      padding: clamp(9px, 1.4vw, 13px);
       border-radius: 14px;
       border: 1px solid rgba(242, 201, 125, 0.45);
       box-shadow:
@@ -746,21 +712,6 @@
 
     .muse-card:hover .muse-img-wrap img {
       transform: scale(1.03);
-    }
-
-    .muse-meta {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 0.72rem 0.2rem 0;
-      text-align: center;
-    }
-
-    .muse-caption {
-      font-family: "Caveat", "Cormorant Garamond", cursive;
-      font-size: clamp(1.06rem, 2.3vw, 1.24rem);
-      color: var(--ink-soft);
-      line-height: 1.2;
     }
 
     /* Penutup romantis halaman */
@@ -1019,7 +970,7 @@
 
       .muse-card {
         margin-bottom: 0.75rem;
-        padding: 7px 7px 11px;
+        padding: 7px;
         border-radius: 11px;
       }
 
@@ -1136,10 +1087,6 @@
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
             </div>
-            <div class="polaroid-note">
-              <span>Malam favoritku bersamamu</span>
-              <span>🤍</span>
-            </div>
           </article>
 
           <!-- Triptych 3 Foto Vertikal (9:16 utuh tanpa terpotong) -->
@@ -1180,10 +1127,6 @@
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
             </div>
-            <div class="cinema-bar">
-              <span>Sweet evening frame</span>
-              <span>Dinner Date</span>
-            </div>
           </article>
         </div>
       </section>
@@ -1204,9 +1147,6 @@
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
             </div>
-            <div class="postcard-footer">
-              <span>Langkah berdua yang selalu manis</span>
-            </div>
           </article>
 
           <!-- Portrait 3:4 -->
@@ -1217,9 +1157,6 @@
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
             </div>
-            <div class="postcard-footer">
-              <span>Senyum favorit</span>
-            </div>
           </article>
 
           <!-- Landscape 4:3 -->
@@ -1229,9 +1166,6 @@
               <button type="button" class="love-tap" aria-label="Sukai foto">
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
-            </div>
-            <div class="postcard-footer">
-              <span>Cerita sore itu</span>
             </div>
           </article>
 
@@ -1244,9 +1178,6 @@
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
             </div>
-            <div class="postcard-footer">
-              <span>Berdua selalu cukup</span>
-            </div>
           </article>
 
           <!-- Landscape 4:3 -->
@@ -1256,9 +1187,6 @@
               <button type="button" class="love-tap" aria-label="Sukai foto">
                 <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
               </button>
-            </div>
-            <div class="postcard-footer">
-              <span>Kenangan indah kita</span>
             </div>
           </article>
         </div>
@@ -1403,16 +1331,16 @@
          1. DATA LENGKAP 25 FOTO (15 MEMORI BERDUA + 10 FOTO SOLO)
          ========================================================= */
       const COUPLE_PHOTOS = [
-        { src: "image/dinner_date_1.jpeg", caption: "Dinner Date · Malam hangat bersamamu" },
-        { src: "image/dinner_date_2.jpeg", caption: "Dinner Date · Tawa yang selalu aku rindukan" },
-        { src: "image/dinner_date_3.jpeg", caption: "Dinner Date · Momen kecil penuh bahagia" },
-        { src: "image/dinner_date_4.jpeg", caption: "Dinner Date · Senyum manis di hadapanku" },
-        { src: "image/dinner_date_5.jpeg", caption: "Dinner Date · Cerita malam yang tak terlupa" },
-        { src: "image/maimoon_date_1.jpeg", caption: "Maimoon Date · Langkah berdua di hari cerah" },
-        { src: "image/maimoon_date_2.jpeg", caption: "Maimoon Date · Senyum favoritku" },
-        { src: "image/maimoon_date_3.jpeg", caption: "Maimoon Date · Berdua selalu terasa cukup" },
-        { src: "image/maimoon_date_4.jpeg", caption: "Maimoon Date · Cerita sore yang hangat" },
-        { src: "image/maimoon_date_5.jpeg", caption: "Maimoon Date · Kenangan manis kita" },
+        { src: "image/dinner_date_1.jpeg", caption: "Dinner Date" },
+        { src: "image/dinner_date_2.jpeg", caption: "Dinner Date" },
+        { src: "image/dinner_date_3.jpeg", caption: "Dinner Date" },
+        { src: "image/dinner_date_4.jpeg", caption: "Dinner Date" },
+        { src: "image/dinner_date_5.jpeg", caption: "Dinner Date" },
+        { src: "image/maimoon_date_1.jpeg", caption: "Maimoon Date" },
+        { src: "image/maimoon_date_2.jpeg", caption: "Maimoon Date" },
+        { src: "image/maimoon_date_3.jpeg", caption: "Maimoon Date" },
+        { src: "image/maimoon_date_4.jpeg", caption: "Maimoon Date" },
+        { src: "image/maimoon_date_5.jpeg", caption: "Maimoon Date" },
         { src: "image/studio_photo_date_1.jpeg", caption: "Studio Photo Date" },
         { src: "image/studio_photo_date_2.jpeg", caption: "Studio Photo Date" },
         { src: "image/studio_photo_date_3.jpeg", caption: "Studio Photo Date" },
@@ -1421,23 +1349,23 @@
       ];
 
       const SOLO_PHOTOS = [
-        { src: "image_s/image_1.jpeg", w: 900, h: 1600, note: "Cantik yang selalu menenangkan" },
-        { src: "image_s/image_2.jpeg", w: 899, h: 1599, note: "Manisnya kamu setiap hari" },
-        { src: "image_s/image_3.jpeg", w: 3264, h: 2448, note: "Senyum yang paling aku suka" },
-        { src: "image_s/image_4.jpeg", w: 1599, h: 899, note: "Pemandangan terindahku" },
-        { src: "image_s/image_5.jpeg", w: 1200, h: 1600, note: "Anggun & selalu memikat" },
-        { src: "image_s/image_6.jpeg", w: 900, h: 1600, note: "Gemasnya kesayanganku" },
-        { src: "image_s/image_7.jpeg", w: 900, h: 1600, note: "Bikin jatuh cinta terus-terusan" },
-        { src: "image_s/image_8.jpeg", w: 900, h: 1600, note: "Favoritku di segala suasana" },
-        { src: "image_s/image_9.jpeg", w: 1524, h: 858, note: "Cahaya paling hangat di hariku" },
-        { src: "image_s/image_10.jpeg", w: 1200, h: 1600, note: "Selalu jadi yang paling spesial" }
+        { src: "image_s/image_1.jpeg", w: 900, h: 1600 },
+        { src: "image_s/image_2.jpeg", w: 899, h: 1599 },
+        { src: "image_s/image_3.jpeg", w: 3264, h: 2448 },
+        { src: "image_s/image_4.jpeg", w: 1599, h: 899 },
+        { src: "image_s/image_5.jpeg", w: 1200, h: 1600 },
+        { src: "image_s/image_6.jpeg", w: 900, h: 1600 },
+        { src: "image_s/image_7.jpeg", w: 900, h: 1600 },
+        { src: "image_s/image_8.jpeg", w: 900, h: 1600 },
+        { src: "image_s/image_9.jpeg", w: 1524, h: 858 },
+        { src: "image_s/image_10.jpeg", w: 1200, h: 1600 }
       ];
 
       const ALL_PHOTOS = COUPLE_PHOTOS.concat(
         SOLO_PHOTOS.map(function (p) {
           return {
             src: p.src,
-            caption: "My Favorite View · " + p.note
+            caption: "My Favorite View"
           };
         })
       );
@@ -1458,9 +1386,6 @@
           '<button type="button" class="love-tap" aria-label="Sukai foto">' +
           '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>' +
           "</button>" +
-          "</div>" +
-          '<div class="muse-meta">' +
-          '<span class="muse-caption">' + item.note + "</span>" +
           "</div>";
 
         soloGrid.appendChild(card);
