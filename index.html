@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <title>Selamat Ulang Tahun ke-23, Annisa Nur Azizah</title>
   <style>
     :root {
@@ -614,6 +613,9 @@
       position: absolute;
       left: 0;
       top: 0;
+      display: inline-block;
+      text-decoration: none;
+      -webkit-user-drag: none;
       padding: clamp(0.42rem, 1.15vw, 0.64rem) clamp(0.72rem, 1.85vw, 1.08rem);
       max-width: min(42vw, 205px);
       border: 1px solid rgba(212, 168, 98, 0.76);
@@ -932,8 +934,8 @@
     <div class="bouquet-halo" aria-hidden="true"></div>
     <canvas id="bouquetCanvas" aria-label="Buket bunga 3D yang dapat diputar ke kanan dan kiri"></canvas>
     <div class="stem-cards-layer" id="stemCardsLayer">
-      <button type="button" class="stem-card" data-card="letter">A Letter for You</button>
-      <button type="button" class="stem-card" data-card="memories">Our Little Memories</button>
+      <a href="letter.html" class="stem-card" data-card="letter" draggable="false">A Letter for You</a>
+      <a href="memories.html" class="stem-card" data-card="memories" draggable="false">Our Little Memories</a>
       <button type="button" class="stem-card" data-card="reasons">Little Things I Love About You</button>
       <button type="button" class="stem-card" data-card="chapter">Our Next Chapter</button>
     </div>
@@ -1458,11 +1460,15 @@
       }
 
       function ensureGardenHash() {
-        if (window.location.hash !== "#garden" && window.location.hash !== "#garden-180") {
+        const targetHash = window.location.hash === "#garden-180" ? "#garden-180" : "#garden";
+        const isHttp = window.location.protocol === "http:" || window.location.protocol === "https:";
+        const targetUrl = isHttp ? ("?v=3" + targetHash) : targetHash;
+        const currentUrl = (isHttp ? window.location.search : "") + window.location.hash;
+        if (currentUrl !== targetUrl) {
           try {
-            history.replaceState({ page: "garden" }, "", "#garden");
+            history.replaceState({ page: "garden" }, "", targetUrl);
           } catch (e) {
-            window.location.replace(window.location.href.split("#")[0] + "#garden");
+            window.location.replace(window.location.href.split("#")[0] + targetHash);
           }
         }
       }
@@ -3711,27 +3717,25 @@
           bouquetCanvas.classList.remove("dragging");
         }
 
-        const CARD_PAGES = {
-          letter: "letter.html",
-          memories: "memories.html"
-        };
-
         let isNavigatingToCard = false;
 
         bouquetCanvas.addEventListener("pointerdown", onPointerDown);
-        stemCardEls.forEach(function (btn, idx) {
-          btn.addEventListener("pointerdown", onPointerDown);
-          btn.addEventListener("click", function (e) {
+        stemCardEls.forEach(function (cardEl, idx) {
+          cardEl.addEventListener("pointerdown", onPointerDown);
+          cardEl.addEventListener("dragstart", function (e) {
+            e.preventDefault();
+          });
+          cardEl.addEventListener("click", function (e) {
             if (isNavigatingToCard || bouquetState.dragDistance > 8) {
               e.preventDefault();
               return;
             }
-            const cardKey = btn.getAttribute("data-card");
             const cardInfo = STEM_CARDS[idx];
             if (!cardInfo) return;
 
-            const targetPage = CARD_PAGES[cardKey || cardInfo.key];
-            if (targetPage) {
+            const targetHref = cardEl.getAttribute("href");
+            if (targetHref) {
+              e.preventDefault();
               isNavigatingToCard = true;
               ensureGardenHash();
               try {
@@ -3739,8 +3743,8 @@
               } catch (err) { }
               pageTwo.classList.add("leaving");
               setTimeout(function () {
-                window.location.href = targetPage;
-              }, 260);
+                window.location.assign(targetHref);
+              }, 220);
             } else {
               openCardModal(cardInfo.label);
             }
@@ -3753,6 +3757,7 @@
           bouquetState.pointerId = null;
           bouquetState.dragDistance = 0;
           bouquetState.modalOpen = false;
+          bouquetState.lastInteractionTime = performance.now();
           closeCardModal();
         });
 
